@@ -1,6 +1,7 @@
 """Okunabilirlik analizörü testleri: cümle ayırma, hece sayma ve elle hesaplanmış formül örnekleri."""
 import math
 import unittest
+from pathlib import Path
 import unittest.mock
 
 from dkds.analiz.okunabilirlik import (
@@ -506,7 +507,12 @@ class TekrarEdenDiziTest(unittest.TestCase):
         self.assertIsNone(tekrar_eden_dizi("ve ve ve ve ve ve ve ve"))  # örtüşen pencereler aynı dizi değil
 
     def test_cikarim_suphesi_nedenleri(self):
-        self.assertEqual(cikarim_suphesi("herhangi bir metin", -0.1), "negatif_puan")
+        # Ateşman < 0 tek başına şüphe değil (sürüm 6); kopya katman ya da 12 kelimelik tekrar kanıt sayılır
+        self.assertIsNone(cikarim_suphesi("herhangi bir metin", -0.1))
+        self.assertEqual(cikarim_suphesi("herhangi bir metin", -0.1, kopya_sayfasi=True), "kopya_katman")
+        on_iki = "a b c d e f g h i j k l "
+        self.assertEqual(cikarim_suphesi(on_iki + on_iki, -5.0), "tekrar")
+        self.assertIsNone(cikarim_suphesi("a b c d e f g h i j x a b c d e f g h i j y", -5.0))  # 10 kelime yetmez
         self.assertEqual(cikarim_suphesi("a b c d e f g h i j a b c d e f g h i j", 50.0), "tekrar")
         self.assertIsNone(cikarim_suphesi("kısa bir metin", 0.0))  # 0 tam sınırda: şüphe yok
 
@@ -517,18 +523,27 @@ class CikarimSuphesiTest(unittest.TestCase):
     def sonuc(self, paragraflar, sinif=5):
         return OkunabilirlikAnalizoru(sinif=sinif, referans=REFERANS).incele(paragraflar)
 
-    def test_negatif_puanli_birim_cikarim_sorunu_olarak_raporlanir(self):
+    def test_negatif_puanli_tekrarsiz_birim_okunabilirlik_bulgusudur(self):
+        # sosyal5 s.128 gibi gerçek aşırı uzun cümle: kanıt yoksa sınıf üstü bulgu (sürüm 6)
         s = self.sonuc([paragraf(KOLAY, no=1), paragraf(UZUN_CUMLE, no=2)])
+        self.assertEqual([(b.paragraf, b.tur) for b in s.bulgular], [(2, "sinif_ustu")])
+        self.assertEqual(s.ozet["cikarim_suphesi_birim"], 0)
+
+    def test_kopya_katman_sayfasindaki_negatif_birim_cikarim_sorunudur(self):
+        s = OkunabilirlikAnalizoru(sinif=5, referans=REFERANS).incele(
+            [paragraf(KOLAY, no=1), paragraf(UZUN_CUMLE, no=2)], kopya_sayfalari=[1])
         self.assertEqual([(b.paragraf, b.kriter, b.tur) for b in s.bulgular],
                          [(2, "okunabilirlik", "cikarim_sorunu")])
         b = s.bulgular[0]
         self.assertEqual(b.guven, 0.3)
         self.assertIn("Olası metin çıkarma sorunu, okunabilirlik bulgusu değil.", b.aciklama)
-        self.assertIn("Ateşman puanı -82,2 (0'ın altında)", b.aciklama)
+        self.assertIn("Ateşman puanı -82,2 (0'ın altında", b.aciklama)
+        self.assertIn("kopya metin katmanı temizlendi", b.aciklama)
         self.assertNotIn("sinif_ustu", {x.tur for x in s.bulgular})
 
     def test_cikarim_suphesi_olcume_ve_orana_girmez(self):
-        s = self.sonuc([paragraf(KOLAY, no=1), paragraf(UZUN_CUMLE, no=2), paragraf(ZOR, no=3)])
+        s = OkunabilirlikAnalizoru(sinif=5, referans=REFERANS).incele(
+            [paragraf(KOLAY, no=1), paragraf(UZUN_CUMLE, no=2), paragraf(ZOR, no=3)], kopya_sayfalari=[1])
         o = s.ozet
         self.assertEqual((o["birim_sayisi"], o["cikarim_suphesi_birim"]), (2, 1))
         self.assertEqual((o["isaretlenen_birim"], o["isaretlenen_oran"]), (1, 0.5))  # yalnızca ZOR sayılır
@@ -557,7 +572,10 @@ class CikarimSuphesiTest(unittest.TestCase):
     def test_birim_alanlari(self):
         birimler, _ = OkunabilirlikAnalizoru(5, referans=REFERANS).birimleri_olustur(
             [paragraf(UZUN_CUMLE, no=1), paragraf(KOLAY, no=2)])
-        self.assertEqual([(b.suphe, b.olculebilir) for b in birimler], [("negatif_puan", False), (None, True)])
+        self.assertEqual([(b.suphe, b.olculebilir) for b in birimler], [(None, True), (None, True)])
+        birimler, _ = OkunabilirlikAnalizoru(5, referans=REFERANS).birimleri_olustur(
+            [paragraf(UZUN_CUMLE, no=1), paragraf(KOLAY, no=2)], kopya_sayfalari=[1])
+        self.assertEqual([(b.suphe, b.olculebilir) for b in birimler], [("kopya_katman", False), (None, True)])
 
 
 class BolmeNoktasiTest(unittest.TestCase):
@@ -587,6 +605,50 @@ class BolmeNoktasiTest(unittest.TestCase):
 
     def test_aday_yoksa_none(self):
         self.assertIsNone(bolme_noktasi("Okulumuzdaki öğretmenlerin çocuklarımıza kazandırmaya çalıştıkları davranışlar."))
+
+
+class SozlukVeAdListesiTest(unittest.TestCase):
+    """Sürüm 6: tek maddelik sözlükçe paragrafları ve ad listeleri ölçüm dışı (negatif puanlı birim artık bulgu olabildiği
+    için fen3 s.152, biyoloji9 s.159-160 sözlük sayfaları ve fen3 s.3 yazar kurulu yanlış alarm üretiyordu)."""
+
+    def test_tek_maddelik_sozluk_paragrafi(self):
+        for metin in ("arşiv : Belge veya yazıların saklandığı yer.", "anaerobik: Oksijensiz ortamda yaşayabilen.",
+                      ": Bilişim sistemlerinde kişiler ve kurumlar arasında oluşturulan iletişim ortamı."):
+            with self.subTest(metin=metin):
+                self.assertEqual(atlama_nedeni(metin), "sozluk")
+
+    def test_ad_listesi(self):
+        self.assertEqual(atlama_nedeni("Editör Prof. Dr. Yasemin ÖZDEM YILMAZ Dr. Öğr. Üyesi Zülfiye Melis DEMİR "
+                                       "Çoklu Ortam Tasarımcısı Dr. Halil KARDEŞ"), "ad_listesi")
+
+    def test_ozel_isim_yogun_duzyazi_olculur(self):
+        # fen7 s.29 biyografi gibi: büyük harfli sözcük oranı yüksek ama %75'in altında
+        self.assertIsNone(atlama_nedeni("Öğrenim hayatına Alman Mektebinde başlamış ve sırasıyla İstanbul Kız Lisesi, "
+                                        "Şişli Lisan Mektebi ve Robert Kolej'de okumuştur."))
+        self.assertIsNone(atlama_nedeni("Ali eve geldi. Okul kapandı ve herkes dışarı çıktı."))
+
+
+@unittest.skipUnless(Path("veri/sosyalbilgiler5.pdf").exists() and Path("veri/turkce5.pdf").exists(),
+                     "gerçek kitaplar (veri/) yok")
+class NegatifPuanGercekKitaplarTest(unittest.TestCase):
+    """sosyal5 s.125 ve s.128 gerçek aşırı uzun cümle: bulgu; turkce5 s.68 kopya katmanlı: çıkarım sorunu."""
+
+    @staticmethod
+    def bulgular(kitap):
+        from dkds.cikarim import pdf_oku
+
+        cs = pdf_oku(f"veri/{kitap}.pdf", ocr=False)
+        return OkunabilirlikAnalizoru(5).incele(cs.paragraflar, cs.kopya_katman_sayfalari).bulgular
+
+    def test_sosyal5_uzun_cumleler_bulgu(self):
+        turler = {b.sayfa: b.tur for b in self.bulgular("sosyalbilgiler5") if b.sayfa in (125, 128)}
+        self.assertEqual(turler, {125: "sinif_ustu", 128: "sinif_ustu"})
+
+    def test_turkce5_kopya_katman_cikarim_sorunu(self):
+        bulgular = self.bulgular("turkce5")
+        self.assertEqual({b.tur for b in bulgular if b.sayfa == 68}, {"cikarim_sorunu"})
+        # s.122: kopya temizliğinden sonra sayfada ölçülecek 40 kelimelik gövde metni kalmadı; bulgu da yok
+        self.assertEqual([b for b in bulgular if b.sayfa == 122], [])
 
 
 if __name__ == "__main__":

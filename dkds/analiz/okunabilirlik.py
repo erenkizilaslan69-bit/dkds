@@ -243,7 +243,7 @@ INCELENEN_TURLER = {"govde"}
 # Ölçümü değiştiren her düzenlemede (cümle ayırma, hece/kelime sayımı, birim oluşturma,
 # atlama kuralları, formüller) artırılır. referans.json bu sürümle üretilir; sürüm
 # uyuşmazsa referans yeniden üretilmelidir: python -m dkds referans (bkz. README).
-OLCUM_SURUMU = 5  # 5: ulusal metin sayfaları ölçüm dışı; 2: form/künye atlanıyor; 3: kopya metin katmanı temizleniyor, çıkarım şüphesi birimleri ölçüm dışı; 4: satır sonu yumuşak tire birleştiriliyor
+OLCUM_SURUMU = 6  # 6: Ateşman < 0 tek başına çıkarım şüphesi değil (tekrar/kopya katman kanıtı gerekir); 5: ulusal metin sayfaları ölçüm dışı; 2: form/künye atlanıyor; 3: kopya metin katmanı temizleniyor, çıkarım şüphesi birimleri ölçüm dışı; 4: satır sonu yumuşak tire birleştiriliyor
 
 # Bundan az kelimeli gövde paragrafları aynı sayfadaki komşu gövde paragraflarıyla
 # birleştirilerek değerlendirilir; çok kısa metinde formüller güvenilir sonuç vermez.
@@ -263,6 +263,9 @@ ISARETSIZ_EN_AZ_KELIME = 4
 # ödev maddesinde; fen7 "…sistemini oluşturan yapı ve organların…" soruları); kopya katmanlar ise
 # satırları bütün olarak tekrarlar.
 TEKRAR_EN_AZ_KELIME = 10
+# Ateşman'ı 0'ın altındaki birimde tekrar kanıtı için daha uzun dizi aranır: uzun gerçek metin ifade yineleyebilir
+# (sosyal5 s.125 görev metni aynı 10 kelimelik ifadeyi iki cümlede kullanır)
+NEGATIF_TEKRAR_EN_AZ_KELIME = 12
 EN_ZOR_PARAGRAF_SAYISI = 10
 EN_UZUN_KELIME_SAYISI = 4
 SORUNLU_METIN_EN_FAZLA = 240
@@ -344,9 +347,16 @@ def _kisalt(metin: str, kelime_sayisi: int, sondan: bool = False) -> str:
 # Bir paragrafta en az 3 madde varsa paragraf sözlükçedir (başında "A-B-C-Ç" gibi harf başlığı olabilir).
 _SOZLUK_MADDESI = re.compile(
     r"(?:^|[.;?!]\s+)(?:[A-ZÇĞİÖŞÜ](?:-[A-ZÇĞİÖŞÜ])+\s+)?"
-    r"[a-zçğıöşüâîû][\w’'-]*(?:\s+[a-zçğıöşüâîû][\w’'-]*){0,2}:\s"
+    r"[a-zçğıöşüâîû][\w’'-]*(?:\s+[a-zçğıöşüâîû][\w’'-]*){0,2}\s?:\s"
 )
 SOZLUK_EN_AZ_MADDE = 3
+# Tek maddelik sözlükçe paragrafı: küçük harfli madde başıyla ("arşiv : Belge…", "anaerobik: Oksijensiz…") ya da madde
+# başı ayrı bloğa düşmüş tanımla (": Bilişim sistemlerinde…") başlar. Kısa paragraflar birimde birleştiği için tek tek
+# yakalanmazsa sözlük sayfası bütünüyle (fen3 s.152, biyoloji9 s.159-160) ölçüme giriyordu.
+_SOZLUK_PARAGRAFI = re.compile(r"^\s*(?:[a-zçğıöşüâîû][\w’'-]*(?:\s+[a-zçğıöşüâîû][\w’'-]*){0,2}\s?)?:\s")
+# Ad listesi (künye, yazar kurulu): kelimelerin çoğu büyük harfle başlıyorsa düzyazı değildir (fen3 s.3).
+AD_LISTESI_ORANI = 0.75  # 0,6 özel isim yoğun düzyazıyı da (fen7 s.29 biyografi, sosyal5 s.24 haber) atlıyordu
+AD_LISTESI_EN_AZ_KELIME = 12  # kısa diyaloglar ("Sena: Önce … Samet: Haklısın.") cümle başı büyük harfle dolu
 
 
 # Form / etkinlik künyesi: "Adı : Rol Kartları Amacı : … Beceri : … Süre : 2 ders saati". Alan adından
@@ -361,10 +371,13 @@ def atlama_nedeni(metin: str) -> str | None:
     """Paragraf okunabilirlik ölçümüne uygun değilse nedeni, uygunsa None."""
     if not _CUMLE_SONU_ISARETI.search(metin) and len(kelimeleri_bul(metin)) >= ISARETSIZ_EN_AZ_KELIME:
         return "cumle_isaretsiz"
-    if len(_SOZLUK_MADDESI.findall(metin)) >= SOZLUK_EN_AZ_MADDE:
+    if len(_SOZLUK_MADDESI.findall(metin)) >= SOZLUK_EN_AZ_MADDE or _SOZLUK_PARAGRAFI.match(metin):
         return "sozluk"
     if len(_FORM_ALANI.findall(metin)) >= FORM_EN_AZ_ALAN:
         return "form"
+    kelimeler = kelimeleri_bul(metin)
+    if len(kelimeler) >= AD_LISTESI_EN_AZ_KELIME and sum(k[:1].isupper() for k in kelimeler) / len(kelimeler) >= AD_LISTESI_ORANI:
+        return "ad_listesi"
     return None
 
 
@@ -381,10 +394,21 @@ def tekrar_eden_dizi(metin: str, uzunluk: int = TEKRAR_EN_AZ_KELIME) -> str | No
     return None
 
 
-def cikarim_suphesi(metin: str, atesman: float) -> str | None:
-    """Birim olası bir metin çıkarma sorunu taşıyorsa nedeni, yoksa None."""
+def cikarim_suphesi(metin: str, atesman: float, kopya_sayfasi: bool = False) -> str | None:
+    """Birim olası bir metin çıkarma sorunu taşıyorsa nedeni, yoksa None.
+
+    - Ateşman ≥ 0: aynı 10 kelimelik dizi örtüşmeden iki kez geçiyorsa "tekrar".
+    - Ateşman < 0 tek başına çıkarım sorunu DEĞİLDİR (gerçek aşırı uzun cümle de negatif puan alır; sürüm 6'dan beri):
+      ancak tekrarlı metin kanıtı varsa çıkarım sorunudur — sayfada kopya metin katmanı temizlendiyse "kopya_katman",
+      metinde aynı 12 kelimelik dizi iki kez geçiyorsa "tekrar". Kanıt yoksa birim ölçülür ve gerekirse sınıf üstü
+      okunabilirlik bulgusu olur.
+    """
     if atesman < 0:
-        return "negatif_puan"
+        if kopya_sayfasi:
+            return "kopya_katman"
+        if tekrar_eden_dizi(metin, NEGATIF_TEKRAR_EN_AZ_KELIME):
+            return "tekrar"
+        return None
     if tekrar_eden_dizi(metin):
         return "tekrar"
     return None
@@ -395,7 +419,7 @@ def _birlestir(konumlar: list[Konum]) -> Konum:
             max(k[2] for k in konumlar), max(k[3] for k in konumlar))
 
 
-def birimleri_olustur(paragraflar: Iterable[Paragraf]) -> tuple[list[Birim], Counter]:
+def birimleri_olustur(paragraflar: Iterable[Paragraf], kopya_sayfalari: Iterable[int] = ()) -> tuple[list[Birim], Counter]:
     """Gövde paragraflarını değerlendirme birimlerine ayırır; atlananları sayar.
 
     - Cümle sonu işareti olmayan paragraflar ve sözlükçe paragrafları atlanır
@@ -404,7 +428,9 @@ def birimleri_olustur(paragraflar: Iterable[Paragraf]) -> tuple[list[Birim], Cou
       birleştirilir; sayfanın sonunda kalan kısa parça bir öncekine eklenir.
     - Sayfada toplam EN_AZ_KELIME kelimelik gövde metni yoksa sayfa atlanır.
     - Ulusal metin sayfaları (İstiklal Marşı, Gençliğe Hitabe, Öğrenci Andı; bkz. ulusal_metin.py) hiç alınmaz.
+    - `kopya_sayfalari`: kopya metin katmanı temizlenen sayfalar (çıkarım sorunu kanıtı; bkz. cikarim_suphesi).
     """
+    kopya = set(kopya_sayfalari)
     sayfalar: dict[int, list[Paragraf]] = defaultdict(list)
     for p in ulusal_metinleri_ayikla(paragraflar):  # İstiklal Marşı, Gençliğe Hitabe, Öğrenci Andı ölçüm dışı
         if p.tur in INCELENEN_TURLER:
@@ -431,10 +457,10 @@ def birimleri_olustur(paragraflar: Iterable[Paragraf]) -> tuple[list[Birim], Cou
                 gruplar[-1].extend(mevcut)
             else:
                 atlanan["kisa_sayfa"] += len(mevcut)
-        birimler.extend(_birim(sayfa_no, g) for g in gruplar)
+        birimler.extend(_birim(sayfa_no, g, sayfa_no in kopya) for g in gruplar)
     return birimler, atlanan
 
-def _birim(sayfa_no: int, grup: list[Paragraf]) -> Birim:
+def _birim(sayfa_no: int, grup: list[Paragraf], kopya_sayfasi: bool = False) -> Birim:
     metin = " ".join(p.metin for p in grup)
     cumleler = cumlelere_ayir(metin)
     metrikler = metrikleri_hesapla(cumleler)
@@ -445,7 +471,7 @@ def _birim(sayfa_no: int, grup: list[Paragraf]) -> Birim:
         konum=_birlestir([p.konum for p in grup]),
         cumleler=cumleler,
         metrikler=metrikler,
-        suphe=cikarim_suphesi(metin, metrikler.atesman) if metrikler.hazir else None,
+        suphe=cikarim_suphesi(metin, metrikler.atesman, kopya_sayfasi) if metrikler.hazir else None,
     )
 
 
@@ -489,8 +515,8 @@ class OkunabilirlikAnalizoru:
 
     # ------------------------------------------------------------------ değerlendirme birimleri
 
-    def birimleri_olustur(self, paragraflar: Iterable[Paragraf]) -> tuple[list[Birim], Counter]:
-        return birimleri_olustur(paragraflar)
+    def birimleri_olustur(self, paragraflar: Iterable[Paragraf], kopya_sayfalari: Iterable[int] = ()) -> tuple[list[Birim], Counter]:
+        return birimleri_olustur(paragraflar, kopya_sayfalari)
 
     # ------------------------------------------------------------------ analiz
 
@@ -507,8 +533,9 @@ class OkunabilirlikAnalizoru:
         puanlar = [b.metrikler.atesman for b in birimler]
         return Esik("kitap_ici", yuzdelik(puanlar, 0.1), yuzdelik(puanlar, 0.5))
 
-    def incele(self, paragraflar: Iterable[Paragraf]) -> OkunabilirlikSonucu:
-        birimler, atlanan = self.birimleri_olustur(paragraflar)
+    def incele(self, paragraflar: Iterable[Paragraf], kopya_sayfalari: Iterable[int] = ()) -> OkunabilirlikSonucu:
+        """`kopya_sayfalari`: CikarimSonucu.kopya_katman_sayfalari (negatif puanlı birimde çıkarım sorunu kanıtı)."""
+        birimler, atlanan = self.birimleri_olustur(paragraflar, kopya_sayfalari)
         suphe_birimleri = [b for b in birimler if b.metrikler.hazir and b.suphe]
         birimler = [b for b in birimler if b.olculebilir]
         toplam = Metrikler()
@@ -529,12 +556,12 @@ class OkunabilirlikAnalizoru:
     def _cikarim_bulgusu(b: Birim) -> Bulgu:
         """Okunabilirlik sorunu değil, olası metin çıkarma sorunu (yazımdaki karakter_kaybı gibi)."""
         puan = b.metrikler.atesman
-        if b.suphe == "negatif_puan":
-            neden = (f"Ateşman puanı {sayi_yaz(puan)} (0'ın altında): gerçek bir metin bu kadar uzun cümlelerle "
-                     f"yazılmaz ({sayi_yaz(b.metrikler.ortalama_cumle_uzunlugu)} kelimelik cümle).")
+        if b.suphe == "kopya_katman":
+            neden = (f"Ateşman puanı {sayi_yaz(puan)} (0'ın altında, {sayi_yaz(b.metrikler.ortalama_cumle_uzunlugu)} "
+                     "kelimelik cümle) ve bu sayfada kopya metin katmanı temizlendi: satırlar iç içe geçmiş olabilir.")
         else:
-            neden = (f"Metinde aynı kelime dizisi iki kez geçiyor («{tekrar_eden_dizi(b.metin)}»): kopya metin "
-                     "katmanı olabilir.")
+            dizi = tekrar_eden_dizi(b.metin) or tekrar_eden_dizi(b.metin, NEGATIF_TEKRAR_EN_AZ_KELIME)
+            neden = f"Metinde aynı kelime dizisi iki kez geçiyor («{dizi}»): kopya metin katmanı olabilir."
         return Bulgu(
             sayfa=b.sayfa, paragraf=b.paragraflar[0], kriter=KRITER,
             sorunlu_metin=_kisalt(b.metin, 40) if len(b.metin) > SORUNLU_METIN_EN_FAZLA else b.metin,

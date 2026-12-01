@@ -143,4 +143,5 @@ def pdf_oku(yol: str | Path, ocr: bool = True, dil: str = "tur") -> CikarimSonuc
         sayfa_sayisi=sayfa_sayisi,
         paragraflar=paragraflar,
         uyarilar=uyarilar,
+        kopya_katman_sayfalari=tekrarli_sayfalar,
     )

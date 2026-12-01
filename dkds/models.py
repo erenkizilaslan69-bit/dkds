@@ -74,6 +74,8 @@ class CikarimSonucu:
     sayfa_sayisi: int
     paragraflar: list[Paragraf] = field(default_factory=list)
     uyarilar: list[str] = field(default_factory=list)
+    # Kopya metin katmanı temizlenen sayfalar (duzen.tekrarli_metni_temizle): okunabilirlikte çıkarım sorunu kanıtı
+    kopya_katman_sayfalari: list[int] = field(default_factory=list)
 
     def sozluk(self) -> dict:
         return asdict(self)

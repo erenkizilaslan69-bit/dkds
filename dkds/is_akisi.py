@@ -39,7 +39,7 @@ def analiz_calistir(sonuc: CikarimSonucu, sinif: int | None, ilerleme: Ilerleme 
     okunabilirlik = None
     if sinif:
         bildir(0.75, "Okunabilirlik analizi")
-        okunabilirlik = OkunabilirlikAnalizoru(sinif).incele(sonuc.paragraflar)
+        okunabilirlik = OkunabilirlikAnalizoru(sinif).incele(sonuc.paragraflar, sonuc.kopya_katman_sayfalari)
         bulgular += okunabilirlik.bulgular
     bildir(0.9, "Tutarlılık analizi")
     tutarlilik = TutarlilikAnalizoru().incele(sonuc.paragraflar)

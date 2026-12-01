@@ -364,12 +364,12 @@ OKUNABILIRLIK_TURLERI = {"uzun_cumle_tek": None, "uzun_cumle_uclu": 3}  # tür -
 
 
 def okunabilirlik_senaryosu(kitap: str, paragraflar: list[Paragraf], rng: random.Random, sinif: int = 5,
-                            adet: int = OKUNABILIRLIK_KITAP_BASINA):
+                            adet: int = OKUNABILIRLIK_KITAP_BASINA, kopya_sayfalari=()):
     from .analiz.okunabilirlik import OkunabilirlikAnalizoru, cumlelere_ayir, kelimeleri_bul
     from .analiz.ulusal_metin import ulusal_metin_sayfalari
 
     analizor = OkunabilirlikAnalizoru(sinif)
-    ozgun = analizor.incele(paragraflar)
+    ozgun = analizor.incele(paragraflar, kopya_sayfalari)
     isaretli = {b.sayfa for b in ozgun.bulgular}
     ulusal = ulusal_metin_sayfalari(paragraflar)
     adaylar = [p for p in paragraflar if p.tur == "govde" and p.sayfa not in isaretli and p.sayfa not in ulusal
@@ -393,7 +393,7 @@ def okunabilirlik_senaryosu(kitap: str, paragraflar: list[Paragraf], rng: random
             sayac += 1
             yerlestirmeler.append(Yerlestirme(kitap, "okunabilirlik", tur, p.sayfa, p.paragraf,
                                               f"{len(cumlelere_ayir(p.metin))} cümle", f"{len(cumlelere_ayir(yeni))} cümle"))
-    sonuc = analizor.incele(degisik)
+    sonuc = analizor.incele(degisik, kopya_sayfalari)
     yeni = yeni_bulgular(ozgun.bulgular, sonuc.bulgular)
 
     def eslesir(y, b):
@@ -403,7 +403,7 @@ def okunabilirlik_senaryosu(kitap: str, paragraflar: list[Paragraf], rng: random
     for y in yerlestirmeler:
         if not y.bulundu:
             cikarim = any(b.sayfa == y.sayfa and b.tur == "cikarim_sorunu" for b in yeni)
-            y.sonuc = "çıkarım şüphesi sanıldı (Ateşman < 0)" if cikarim else "eşik altına düşmedi"
+            y.sonuc = "çıkarım şüphesi sanıldı" if cikarim else "eşik altına düşmedi"
     eslesmeyen = [b for b in eslesmeyen if not any(b.sayfa == y.sayfa for y in yerlestirmeler)]
     return yerlestirmeler, ozgun.bulgular, eslesmeyen
 
@@ -434,11 +434,12 @@ def _esle(yerlestirmeler: list[Yerlestirme], yeni: list[Bulgu], eslesir) -> list
 
 
 def kitabi_degerlendir(kitap: str, paragraflar: list[Paragraf], sinif: int = 5, tohum: int = TOHUM,
-                       yazim_analizoru=None) -> KitapSonucu:
+                       yazim_analizoru=None, kopya_sayfalari=()) -> KitapSonucu:
     # her senaryonun kendi üreteci: bir senaryodaki değişiklik öbürünün yerleştirdiği hataları değiştirmez
     y1, o1, a1 = yazim_senaryosu(kitap, paragraflar, random.Random(f"{tohum}-{kitap}-yazim"), yazim_analizoru)
     y2, o2, a2 = tutarlilik_senaryosu(kitap, paragraflar, random.Random(f"{tohum}-{kitap}-tutarlilik"))
-    y3, o3, a3 = okunabilirlik_senaryosu(kitap, paragraflar, random.Random(f"{tohum}-{kitap}-okunabilirlik"), sinif)
+    y3, o3, a3 = okunabilirlik_senaryosu(kitap, paragraflar, random.Random(f"{tohum}-{kitap}-okunabilirlik"),
+                                         sinif, kopya_sayfalari=kopya_sayfalari)
     return KitapSonucu(
         kitap, y1 + y2 + y3, Counter({"yazim": len(o1), "tutarlilik": len(o2), "okunabilirlik": len(o3)}),
         {"yazim": [asdict(b) for b in a1], "tutarlilik": [asdict(b) for b in a2],

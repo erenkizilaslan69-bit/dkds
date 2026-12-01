@@ -147,7 +147,8 @@ def degerlendir(argumanlar: list[str]) -> int:
             print(f"Dosya bulunamadı: {pdf}", file=sys.stderr)
             return 1
         print(f"{ad}: metin çıkarılıyor ve hatalar yerleştiriliyor...", flush=True)
-        sonuclar.append(d.kitabi_degerlendir(ad, pdf_oku(pdf, ocr=False).paragraflar, sinif, arg.tohum, yazim))
+        cikarim = pdf_oku(pdf, ocr=False)
+        sonuclar.append(d.kitabi_degerlendir(ad, cikarim.paragraflar, sinif, arg.tohum, yazim, cikarim.kopya_katman_sayfalari))
 
     tablo = d.ozet_tablosu(sonuclar)
     print(f"\nDuyarlılık (tohum {arg.tohum}; görünür = panelin varsayılan süzgecinde de görünen):")
@@ -271,7 +272,7 @@ def referans(argumanlar: list[str]) -> int:
             print(f"Dosya bulunamadı: {pdf}", file=sys.stderr)
             return 1
         sonuc = pdf_oku(pdf, ocr=not arg.ocr_kapali)
-        birimler, _ = birimleri_olustur(sonuc.paragraflar)
+        birimler, _ = birimleri_olustur(sonuc.paragraflar, sonuc.kopya_katman_sayfalari)
         veri = veriler.setdefault(int(sinif_metni), SinifVerisi())
         for b in birimler:
             if b.olculebilir:

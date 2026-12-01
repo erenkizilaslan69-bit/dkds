@@ -1,21 +1,21 @@
 {
   "surum": 1,
-  "olcum_surumu": 5,
+  "olcum_surumu": 6,
   "aciklama": "Sınıf başına paragraf (birim) bazında Ateşman ve Bezirci-Yılmaz puanlarının ortancası, %10 ve %90 dilimleri. Ateşman'da düşük puan, Bezirci-Yılmaz'da yüksek puan zordur. Ara_deger=true olan sınıflar komşu sınıflardan doğrusal ara değerdir. olcum_surumu, referansı üreten okunabilirlik.py ölçümünün sürümüdür; ölçüm değişirse referans yeniden üretilmelidir. Üretim: python -m dkds referans -k SINIF PDF ...",
   "siniflar": {
     "3": {
       "ara_deger": false,
       "atesman": {
-        "ortanca": 55.962,
-        "p10": 38.27,
-        "p90": 83.845
+        "ortanca": 55.808,
+        "p10": 38.257,
+        "p90": 77.371
       },
       "bezirci_yilmaz": {
-        "ortanca": 11.239,
-        "p10": 5.855,
-        "p90": 17.367
+        "ortanca": 11.251,
+        "p10": 6.114,
+        "p90": 17.408
       },
-      "birim_sayisi": 132,
+      "birim_sayisi": 131,
       "kitaplar": [
         "fen3.pdf"
       ]
@@ -23,14 +23,14 @@
     "4": {
       "ara_deger": true,
       "atesman": {
-        "ortanca": 52.615,
-        "p10": 35.16,
-        "p90": 75.121
+        "ortanca": 52.524,
+        "p10": 34.944,
+        "p90": 71.817
       },
       "bezirci_yilmaz": {
-        "ortanca": 12.984,
-        "p10": 7.191,
-        "p90": 20.133
+        "ortanca": 12.986,
+        "p10": 7.332,
+        "p90": 20.237
       },
       "kaynak_siniflar": [
         3,
@@ -40,16 +40,16 @@
     "5": {
       "ara_deger": false,
       "atesman": {
-        "ortanca": 49.269,
-        "p10": 32.05,
-        "p90": 66.396
+        "ortanca": 49.24,
+        "p10": 31.631,
+        "p90": 66.263
       },
       "bezirci_yilmaz": {
-        "ortanca": 14.73,
-        "p10": 8.528,
-        "p90": 22.899
+        "ortanca": 14.72,
+        "p10": 8.549,
+        "p90": 23.065
       },
-      "birim_sayisi": 386,
+      "birim_sayisi": 387,
       "kitaplar": [
         "fen5.pdf",
         "sosyalbilgiler5.pdf"
@@ -58,14 +58,14 @@
     "6": {
       "ara_deger": true,
       "atesman": {
-        "ortanca": 47.26,
-        "p10": 29.778,
-        "p90": 64.338
+        "ortanca": 47.141,
+        "p10": 29.409,
+        "p90": 64.28
       },
       "bezirci_yilmaz": {
-        "ortanca": 15.335,
-        "p10": 8.998,
-        "p90": 23.609
+        "ortanca": 15.35,
+        "p10": 9.0,
+        "p90": 23.79
       },
       "kaynak_siniflar": [
         5,
@@ -75,16 +75,16 @@
     "7": {
       "ara_deger": false,
       "atesman": {
-        "ortanca": 45.25,
-        "p10": 27.505,
-        "p90": 62.279
+        "ortanca": 45.043,
+        "p10": 27.186,
+        "p90": 62.297
       },
       "bezirci_yilmaz": {
-        "ortanca": 15.94,
-        "p10": 9.469,
-        "p90": 24.32
+        "ortanca": 15.98,
+        "p10": 9.452,
+        "p90": 24.514
       },
-      "birim_sayisi": 209,
+      "birim_sayisi": 208,
       "kitaplar": [
         "fen7.pdf"
       ]
@@ -92,14 +92,14 @@
     "8": {
       "ara_deger": true,
       "atesman": {
-        "ortanca": 43.397,
-        "p10": 25.776,
-        "p90": 60.863
+        "ortanca": 43.14,
+        "p10": 25.31,
+        "p90": 60.297
       },
       "bezirci_yilmaz": {
-        "ortanca": 17.374,
-        "p10": 10.428,
-        "p90": 26.618
+        "ortanca": 17.449,
+        "p10": 10.522,
+        "p90": 26.939
       },
       "kaynak_siniflar": [
         7,
@@ -109,16 +109,16 @@
     "9": {
       "ara_deger": false,
       "atesman": {
-        "ortanca": 41.544,
-        "p10": 24.048,
-        "p90": 59.446
+        "ortanca": 41.237,
+        "p10": 23.435,
+        "p90": 58.296
       },
       "bezirci_yilmaz": {
-        "ortanca": 18.808,
-        "p10": 11.387,
-        "p90": 28.916
+        "ortanca": 18.918,
+        "p10": 11.592,
+        "p90": 29.364
       },
-      "birim_sayisi": 339,
+      "birim_sayisi": 338,
       "kitaplar": [
         "biyoloji9.pdf"
       ]
