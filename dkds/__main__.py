@@ -5,6 +5,7 @@
                                                              yazım analizi; --sinif verilirse
                                                              okunabilirlik analizi de yapılır
     python -m dkds on_hesapla [pdf ...]                      veri/ klasöründeki PDF'lerin tam analizini cikti/ klasörüne kaydeder
+    python -m dkds degerlendir [-k fen5 ...] [--tohum 2026]   hata yerleştirilmiş test setiyle ölçüm
     python -m dkds referans -k 3 <pdf> -k 5 <pdf> ... [-o referans.json]
                                                              sınıf başına okunabilirlik referansı üretir
 """
@@ -121,6 +122,69 @@ def on_hesapla(argumanlar: list[str]) -> int:
         _json_yaz(yol, kayit)
         sayac = Counter(b["kriter"] for b in kayit["bulgular"])
         print(f"  {len(kayit['bulgular'])} bulgu {dict(sayac)}; {time.time() - baslangic:.0f} sn -> {yol}", flush=True)
+    return 0
+
+
+def degerlendir(argumanlar: list[str]) -> int:
+    """Hata yerleştirilmiş test seti ile duyarlılık ve yanlış alarm ölçümü (bkz. degerlendirme.py)."""
+    from . import degerlendirme as d
+    from .analiz.yazim import YazimAnalizoru
+
+    ayrac = argparse.ArgumentParser(prog="dkds degerlendir",
+                                    description="DKDS – kitap kopyalarına hata yerleştirip analizörlerin başarısını ölçer.")
+    ayrac.add_argument("-k", "--kitap", action="append", metavar="AD[:SINIF]",
+                       help="veri/AD.pdf (varsayılan: fen5, sosyalbilgiler5, turkce5; sınıf verilmezse 5)")
+    ayrac.add_argument("--tohum", type=int, default=d.TOHUM, help=f"Rastgele tohum (varsayılan {d.TOHUM})")
+    ayrac.add_argument("-o", "--cikti", type=Path, default=Path("cikti") / "degerlendirme.json")
+    arg = ayrac.parse_args(argumanlar)
+
+    kitaplar = [(k.split(":")[0], int(k.split(":")[1]) if ":" in k else 5) for k in arg.kitap] if arg.kitap else d.KITAPLAR
+    yazim = YazimAnalizoru()
+    sonuclar = []
+    for ad, sinif in kitaplar:
+        pdf = Path("veri") / f"{ad}.pdf"
+        if not pdf.exists():
+            print(f"Dosya bulunamadı: {pdf}", file=sys.stderr)
+            return 1
+        print(f"{ad}: metin çıkarılıyor ve hatalar yerleştiriliyor...", flush=True)
+        sonuclar.append(d.kitabi_degerlendir(ad, pdf_oku(pdf, ocr=False).paragraflar, sinif, arg.tohum, yazim))
+
+    tablo = d.ozet_tablosu(sonuclar)
+    print(f"\nDuyarlılık (tohum {arg.tohum}; görünür = panelin varsayılan süzgecinde de görünen):")
+    print(f"  {'kriter':<14}{'hata türü':<26}{'yerleş.':>8}{'bulunan':>9}{'duyarlılık':>12}{'görünür':>9}")
+    for r in tablo:
+        if not r["hata_mi"]:
+            continue
+        print(f"  {r['kriter']:<14}{r['tur']:<26}{r['yerlestirilen']:>8}{r['bulunan']:>9}"
+              f"{r['duyarlilik']:>11.0%} {r['gorunur_oran']:>8.0%}")
+    print("\nYanlış alarm (değiştirilmiş metinde çıkan, hiçbir yerleştirmeye denk gelmeyen yeni bulgu):")
+    for r in d.yanlis_alarm_tablosu(sonuclar):
+        print(f"  {r['kriter']:<14} özgün metinde {r['ozgun_bulgu']:>4} bulgu; yeni yanlış alarm {r['yanlis_alarm']}"
+              + (f"  örnek: {r['ornekler'][:2]}" if r["ornekler"] else ""))
+    for r in tablo:
+        if not r["hata_mi"]:
+            print(f"  {r['kriter']:<14} {r['tur']}: {r['yerlestirilen']} toleransın içinde değişiklik, "
+                  f"{r['bulunan']} tanesi bulgu üretti (yanlış alarm)")
+    print("\nKaçırılanlar (nedenine göre):")
+    nedenler = Counter()
+    ornekler: dict = {}
+    for s in sonuclar:
+        for y in s.yerlestirmeler:
+            if y.hata_mi and not y.bulundu:
+                neden = y.notlar[0] if y.kriter == "yazim" and y.notlar else y.sonuc.split(":")[0]
+                nedenler[(y.kriter, y.tur, neden)] += 1
+                ornekler.setdefault((y.kriter, y.tur, neden), []).append(f"{s.kitap} s.{y.sayfa} «{y.once[:30]}» → «{y.sonra[:40]}»")
+    for (kriter, tur, neden), sayi in nedenler.most_common():
+        print(f"  {sayi:>3}  {kriter}/{tur}: {neden}")
+        for o in ornekler[(kriter, tur, neden)][:2]:
+            print(f"         {o}")
+
+    _json_yaz(arg.cikti, {
+        "tohum": arg.tohum, "kitaplar": [k for k, _ in kitaplar], "ozet": tablo,
+        "yanlis_alarm": d.yanlis_alarm_tablosu(sonuclar),
+        "yerlestirmeler": [asdict(y) for s in sonuclar for y in s.yerlestirmeler],
+    })
+    print(f"\nAyrıntılar kaydedildi: {arg.cikti}")
     return 0
 
 
@@ -259,6 +323,8 @@ def main() -> int:
     argumanlar = sys.argv[1:]
     if argumanlar and argumanlar[0] == "analiz":
         return analiz(argumanlar[1:])
+    if argumanlar and argumanlar[0] == "degerlendir":
+        return degerlendir(argumanlar[1:])
     if argumanlar and argumanlar[0] == "on_hesapla":
         return on_hesapla(argumanlar[1:])
     if argumanlar and argumanlar[0] == "referans":

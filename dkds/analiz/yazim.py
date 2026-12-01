@@ -197,6 +197,26 @@ def _kelimeler(metin: str) -> list[str]:
     return [_kucuk(_KESME.split(m.group())[0]) for m in _KELIME.finditer(metin)]
 
 
+def denetlenen_paragraflar(paragraflar: Iterable[Paragraf]) -> list[Paragraf]:
+    """Yazım denetimine giren paragraflar: incelenen türler (gövde, soru, liste), ulusal metin sayfaları ve
+    kaynakça dışında kalanlar.
+
+    "KAYNAKÇA"/"KAYNAKLAR" başlığı kaynak listesini açar; sonraki başlık ya da etiket (ama "Görsel ve genel ağ
+    kaynakçası" gibi kaynakçaya ait olanlar değil) kapatır."""
+    sonuc = []
+    kaynakcada = False
+    for p in ulusal_metinleri_ayikla(paragraflar):
+        if p.tur in ("baslik", "etiket"):
+            kucuk = _kucuk(p.metin)
+            if _KAYNAKCA_BASLIGI.match(kucuk):
+                kaynakcada = True
+            elif "kaynakça" not in kucuk:
+                kaynakcada = False
+        if not kaynakcada and p.tur in INCELENEN_TURLER:
+            sonuc.append(p)
+    return sonuc
+
+
 class YazimAnalizoru:
     def __init__(self, morfoloji: Morfoloji | None = None, sozluk_denetimi: bool = True) -> None:
         """sozluk_denetimi=False ise yalnızca kesin kurallar uygulanır (zeyrek yüklenmez)."""
@@ -213,18 +233,7 @@ class YazimAnalizoru:
         # kaybına uğramış kelimeleri ayırt etmek için kullanılır.
         self._kitap_kelimeleri = Counter(k for p in paragraflar for k in _kelimeler(p.metin))
         bulgular: list[Bulgu] = []
-        kaynakcada = False
-        for p in paragraflar:
-            if p.tur in ("baslik", "etiket"):
-                # "KAYNAKÇA"/"KAYNAKLAR" başlığı kaynak listesini açar; sonraki başlık ya da etiket (ama "Görsel ve genel
-                # ağ kaynakçası" gibi kaynakçaya ait olanlar değil) kapatır
-                kucuk = _kucuk(p.metin)
-                if _KAYNAKCA_BASLIGI.match(kucuk):
-                    kaynakcada = True
-                elif "kaynakça" not in kucuk:
-                    kaynakcada = False
-            if kaynakcada or p.tur not in INCELENEN_TURLER:
-                continue
+        for p in denetlenen_paragraflar(paragraflar):
             bulgular.extend(self.paragraf_incele(p))
         self._alan_terimlerini_isaretle(bulgular)
         return bulgular
