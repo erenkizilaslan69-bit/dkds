@@ -89,7 +89,7 @@ def bulgulari_suz(bulgular: list[dict], kriterler=None, turler=None, en_dusuk_gu
             continue
         if turler is not None and b["tur"] not in turler:
             continue
-        if b["guven"] < en_dusuk_guven:
+        if b["guven"] < en_dusuk_guven and not _esikten_muaf(b, en_dusuk_guven):
             continue
         if not cikarim_sorunlarini_goster and b["tur"] in CIKARIM_TURLERI:
             continue
@@ -97,10 +97,26 @@ def bulgulari_suz(bulgular: list[dict], kriterler=None, turler=None, en_dusuk_gu
     return sonuc
 
 
+# Tutarlılık aday çelişkileri az sayıdadır ve güvenleri farkın büyüklüğünü gösterir (yuvarlama sınırındaki gerçek
+# çelişki 0,45: sosyal5 Çatalhöyük); varsayılan ya da daha düşük eşikte güven süzgecinden muaftır. Kullanıcı eşiği
+# varsayılanın üstüne çıkarırsa onlara da uygulanır.
+ESIKTEN_MUAF_KRITERLER = ("tutarlilik",)
+
+
+def _esikten_muaf(b: dict, esik: float) -> bool:
+    return b["kriter"] in ESIKTEN_MUAF_KRITERLER and esik <= VARSAYILAN_EN_DUSUK_GUVEN
+
+
+def varsayilan_gorunur_mu(b: dict, esik: float = VARSAYILAN_EN_DUSUK_GUVEN) -> bool:
+    """Bulgu panelin varsayılan süzgecinde (ve raporda) görünür mü: çıkarım türü değil ve güveni eşiğin üstünde
+    (tutarlılık bulguları eşikten muaf)."""
+    return b["tur"] not in CIKARIM_TURLERI and (b["guven"] >= esik or _esikten_muaf(b, esik))
+
+
 def guven_sayilari(bulgular: list[dict], esik: float = VARSAYILAN_EN_DUSUK_GUVEN) -> tuple[int, int]:
-    """(yüksek güvenli, düşük güvenli) bulgu sayısı; düşük güvenli = güven < esik (varsayılan olarak gizli)."""
-    yuksek = sum(1 for b in bulgular if b["guven"] >= esik)
-    return yuksek, len(bulgular) - yuksek
+    """(varsayılan süzgeçte görünen, gizli) bulgu sayısı; gizli = düşük güvenli ya da çıkarım şüphesi."""
+    gorunen = sum(1 for b in bulgular if varsayilan_gorunur_mu(b, esik))
+    return gorunen, len(bulgular) - gorunen
 
 
 def tablo_satirlari(bulgular: list[dict], kitap: str = "") -> list[dict]:
@@ -167,7 +183,8 @@ def kelime_kutulari(sayfa, paragraf_kutusu, ara: str | None) -> list[tuple[float
     return []
 
 
-def sayfayi_isaretle(belge, isaret: Isaret, olcek: float = 1.5, yakinlastir: bool = False) -> bytes:
+def sayfayi_isaretle(belge, isaret: Isaret, olcek: float = 1.5, yakinlastir: bool = False,
+                     en_cok_yukseklik: float | None = None, bicim: str = "png") -> bytes:
     """Sayfayı PNG baytlarına çevirir; paragraf konumu kırmızı kutuyla, `ara` bulunduysa o ifade kalın kırmızı
     kutu ve açık renk vurguyla işaretlenir. `yakinlastir` doğruysa yalnızca işaretli bölge (üst-alt 90 pt payla)
     gösterilir. İşaretler geçici açıklama (annotation) olarak eklenir ve çizimden sonra silinir: belge ve PDF
@@ -196,9 +213,13 @@ def sayfayi_isaretle(belge, isaret: Isaret, olcek: float = 1.5, yakinlastir: boo
         odak = isaret.paragraf or (isaret.kelimeler[0] if isaret.kelimeler else None)
         if yakinlastir and odak:
             r = fitz.Rect(odak)
-            kesit = fitz.Rect(sayfa.rect.x0, max(sayfa.rect.y0, r.y0 - 90), sayfa.rect.x1,
-                              min(sayfa.rect.y1, r.y1 + 90))
-        return sayfa.get_pixmap(matrix=fitz.Matrix(olcek, olcek), clip=kesit, annots=True).tobytes("png")
+            ust = max(sayfa.rect.y0, r.y0 - 90)
+            alt = min(sayfa.rect.y1, r.y1 + 90)
+            if en_cok_yukseklik and alt - ust > en_cok_yukseklik:  # uzun paragraf: üst kısmı (kutu başı görünür)
+                alt = ust + en_cok_yukseklik
+            kesit = fitz.Rect(sayfa.rect.x0, ust, sayfa.rect.x1, alt)
+        resim = sayfa.get_pixmap(matrix=fitz.Matrix(olcek, olcek), clip=kesit, annots=True)
+        return resim.tobytes("jpeg", jpg_quality=75) if bicim == "jpeg" else resim.tobytes("png")
     finally:
         for ek in eklenen:
             sayfa.delete_annot(ek)

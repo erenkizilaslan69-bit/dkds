@@ -50,12 +50,21 @@ class SuzmeTest(unittest.TestCase):
 
     def test_guven_sayilari_ve_varsayilan_esik(self):
         self.assertEqual(panel.VARSAYILAN_EN_DUSUK_GUVEN, 0.5)
-        self.assertEqual(panel.guven_sayilari(BULGULAR), (4, 2))  # 0.9, 0.8, 0.7, 0.5 yüksek; 0.45, 0.3 düşük
+        self.assertEqual(panel.guven_sayilari(BULGULAR), (4, 2))  # görünen: 0,5 / 0,9 / 0,7 / tutarlılık; gizli: iki çıkarım türü
         self.assertEqual(panel.guven_sayilari([]), (0, 0))
         # varsayılan eşik 0,5'lik (1-2 kez geçen) bilinmeyen kelime bulgusunu GÖSTERİR, alan terimi olasılığı olan
         # 0,3'lük bulguyu ve çıkarım türlerini gizler
         sonuc = panel.bulgulari_suz(BULGULAR, en_dusuk_guven=panel.VARSAYILAN_EN_DUSUK_GUVEN)
-        self.assertEqual([b["sayfa"] for b in sonuc], [1, 2, 4])
+        self.assertEqual([b["sayfa"] for b in sonuc], [1, 2, 4, 6])  # 6: tutarlılık, güveni 0,45 ama muaf
+
+    def test_tutarlilik_varsayilan_esikten_muaf(self):
+        # sosyal5 Çatalhöyük: güven 0,45 (yuvarlama sınırındaki gerçek çelişki) varsayılan tabloda ve raporda görünmeli
+        catal = bulgu(118, "tutarlilik", "tarih_celiskisi", 0.45, ilgili_sayfa=112)
+        self.assertTrue(panel.varsayilan_gorunur_mu(catal))
+        self.assertEqual(panel.bulgulari_suz([catal], en_dusuk_guven=0.5), [catal])
+        self.assertEqual(panel.bulgulari_suz([catal], en_dusuk_guven=0.7), [])  # kullanıcı eşiği yükseltirse uygulanır
+        self.assertFalse(panel.varsayilan_gorunur_mu(bulgu(1, "yazim", "bilinmeyen_kelime", 0.3)))
+        self.assertFalse(panel.varsayilan_gorunur_mu(bulgu(1, "yazim", "karakter_kaybi", 0.8)))  # çıkarım türü
 
     def test_turkce_adlar(self):
         self.assertEqual(panel.kriter_adi("tutarlilik"), "Tutarlılık")
