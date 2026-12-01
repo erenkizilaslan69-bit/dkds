@@ -614,5 +614,27 @@ class ZamirCozumlemeTest(unittest.TestCase):
         self.assertIsNone(self.olgular(paragraf("Bunlar genellikle 24 saatte tamamlanır ve sonra yeniden başlar.", 49))[0].varlik)
 
 
+class YonVeSeviyeTuruTest(unittest.TestCase):
+    """Hata yerleştirme ölçümünde kaçan çelişkiler: "km kuzeydoğusunda" ve "deniz seviyesinden" türsüz kalıyordu."""
+
+    def tur(self, cumle):
+        olgu, = TutarlilikAnalizoru().olgulari_cikar([paragraf(cumle, 1)])
+        return olgu.tur
+
+    def test_yon_sozcugu_uzaklik(self):
+        self.assertEqual(self.tur("Göbeklitepe; Şanlıurfa’nın 20 km kuzeydoğusundaki Örencik köyü yakınındadır."), "uzaklık")
+        self.assertEqual(self.tur("Hacılar, Burdur’un 26 km. güneybatısında bulunur."), "uzaklık")
+
+    def test_seviye_yukseklik(self):
+        self.assertEqual(self.tur("Hacılar yerleşmesi, deniz seviyesinden 940 m. yukarıdadır."), "yükseklik")
+
+    def test_ayni_tursuz_baglamda_celiski_aday_olur(self):
+        sonuc = TutarlilikAnalizoru().incele([
+            paragraf("Göbeklitepe; Şanlıurfa’nın 20 km kuzeydoğusundaki Örencik köyü yakınındadır.", 112),
+            paragraf("Göbeklitepe; Şanlıurfa’nın 24 km kuzeydoğusundaki Örencik köyü yakınındadır.", 114)])
+        self.assertEqual(len(sonuc.bulgular), 1)
+        self.assertEqual(sonuc.belirsizler, [])
+
+
 if __name__ == "__main__":
     unittest.main()

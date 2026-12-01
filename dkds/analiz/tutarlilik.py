@@ -354,7 +354,8 @@ def varlik_anahtarlari(varlik: str) -> tuple[str, ...]:
 _TUR_KALIPLARI = {
     "uzunluk": [
         ("yarıçap", r"yarıçap\w*"), ("çap", r"çap(?:ı|ında|ındaki|ının|a)?"),
-        ("uzaklık", r"uzaklı\w*|mesafe\w*|uzak(?:ta|ında|taki)?"), ("yükseklik", r"yüksek\w*"),
+        ("uzaklık", r"uzaklı\w*|mesafe\w*|uzak(?:ta|ında|taki)?|(?:kuzey|güney)(?:doğu|batı)?\w*|doğu\w*|batı\w*"),
+        ("yükseklik", r"yüksek\w*|seviye\w*|rakım\w*"),
         ("derinlik", r"derin\w*"), ("uzunluk", r"uzunluk\w*|uzun\w*|boy(?:u|a|unda)?"),
         ("genişlik", r"geniş\w*"), ("kalınlık", r"kalın\w*"),
     ],
