@@ -179,6 +179,28 @@ class BilinmeyenKelimeTest(unittest.TestCase):
                               paragraf("CEVAP ANAHTARI", "baslik"), paragraf("Kitapları dikkatle okdum."))
         self.assertEqual([b.sorunlu_metin for b in sonuc], ["okdum"])
 
+    def tekrarlar(self, metin):
+        return [(b.sorunlu_metin, b.guven) for b in self.analizor.analiz_et([paragraf(metin)]) if b.tur == "tekrar"]
+
+    def test_yuklem_ekli_sozcuk_tekrari_bulgudur(self):
+        # hata yerleştirme ölçümünde kaçan "tutulmalıdır tutulmalıdır" türü (sürüm: yüklem eki kuralı)
+        self.assertEqual(self.tekrarlar("Kurallara uyulmalı ve kayıtlar tutulmalıdır tutulmalıdır."),
+                         [("tutulmalıdır tutulmalıdır", 0.8)])
+        self.assertEqual([m for m, _ in self.tekrarlar("Ali okula geldi geldi ve derse girdi.")], ["geldi geldi"])
+        self.assertEqual([m for m, _ in self.tekrarlar("Hava yarın soğuk olacak olacak gibi görünüyor.")],
+                         ["olacak olacak"])
+
+    def test_ikilemeler_bulgu_degildir(self):
+        # özgün kitaplardaki ikilemeler: yalın kök, zarf-fiil, yansıma sözcük
+        for metin in ("Kaplumbağa yavaş yavaş yürüdü.", "Çocuklar koşa koşa geldi.", "Ekmek çıtır çıtır oldu.",
+                      "Yıldızlar pırıl pırıl parlıyor.", "Kuşlar dolana dolana uçtu.", "Konuyu adım adım anlattı."):
+            with self.subTest(metin=metin):
+                self.assertEqual(self.tekrarlar(metin), [])
+
+    def test_icerik_sozcugu_tekrari_hala_bulgu_degil(self):
+        # yüklem eki taşımayan ad tekrarı ikilemeden ayırt edilemez ("kat kat", "çeşit çeşit"): bilerek bulgu değil
+        self.assertEqual(self.tekrarlar("Hücre hücre incelendi."), [])
+
     def test_parantezle_okunusu_verilen_kelime_denetlenmez(self):
         metin = ("Buz satrancı da denilen curling (körling) bir spordur. Pirinçten yapılan plov (pılov) "
                  "ikram edilir. Büyük bir karum (pazar yeri) kurmuşlardır.")

@@ -96,6 +96,29 @@ TEKRARLANAMAZ = {
 }
 
 # Ardından küçük harf gelebilen kısaltmalar: "vb. araçlar", "örn. hücre"
+# Yüklem eki taşıyan sözcüğün art arda tekrarı yazım hatasıdır ("tutulmalıdır tutulmalıdır"); ikilemeler ("yavaş
+# yavaş", "koşa koşa", "kıpır kıpır") yalın kök, zarf-fiil ya da yansıma sözcüktür ve bu ekleri taşımaz.
+# Ekler: -dır/-tır (bildirme), -mış, -yor, -acak/-ecek, -dı/-tı (geçmiş), -malı/-meli; ardından kişi/çokluk eki olabilir.
+_YUKLEM_EKI = re.compile(
+    r"(?:[dt][ıiuü]r|m[ıiuü]ş|[ıiuü]?yor|[ae]c[ae][kğ]|[dt][ıiuü]|m[ae]l[ıi])"
+    r"(?:[ıiuü]?m|s[ıiuü]n|[ıiuü]?z|s[ıiuü]n[ıiuü]z|[ıiuü]n[ıiuü]z|l[ae]r|n|k|[dt][ıiuü]r|l[ae]rd[ıi]r)?$"
+)
+YUKLEM_EN_AZ_HARF = 5  # "adı", "kedi" gibi kısa sözcükler yüklem eki taşıyor sanılmasın
+YUKLEM_EN_AZ_KOK = 3
+YUKLEM_TEKRARI_GUVEN = 0.8
+
+
+def yuklem_ekli_mi(sozcuk: str) -> bool:
+    """Küçük harfli sözcük bir yüklem ekiyle bitiyor mu (-dır, -mış, -yor, -acak, -dı, -malı...)?"""
+    # ekten önce kök kalmalı (en az 2 harf: "olacak", "gidiyor"); -dır/-tır ekinde en az 3 harf: yansıma
+    # ikilemeleri ("çıtır çıtır") bu eke benzer biter
+    m = _YUKLEM_EKI.search(sozcuk)
+    if len(sozcuk) < YUKLEM_EN_AZ_HARF or m is None:
+        return False
+    bildirme = re.match(r"[dt][ıiuü]r", sozcuk[m.start():]) is not None
+    return m.start() >= (YUKLEM_EN_AZ_KOK if bildirme else 2)
+
+
 KISALTMALAR = {"vb", "vs", "örn", "bkz", "yy", "vd", "s", "sf", "no", "nu", "çev", "haz", "yay", "der"}
 
 _URL = re.compile(r"(?:https?://|www\.)\S+|\b[\w.-]+\.(?:gov|com|org|edu|net|tr)\b\S*", re.IGNORECASE)
@@ -305,9 +328,15 @@ class YazimAnalizoru:
                                "Cümle sonundaki noktadan sonra boşluk bırakılmalı.",
                                f"{m.group(1)}. {m.group(2)}"))
         for m in _TEKRAR.finditer(metin):
-            if _kucuk(m.group(1)) == _kucuk(m.group(2)) and _kucuk(m.group(1)) in TEKRARLANAMAZ:
+            sozcuk = _kucuk(m.group(1))
+            if sozcuk != _kucuk(m.group(2)):
+                continue
+            if sozcuk in TEKRARLANAMAZ:
                 sonuc.append(bulgu("tekrar", m.group(), f"'{m.group(1)}' kelimesi art arda iki kez yazılmış.",
                                    m.group(1)))
+            elif yuklem_ekli_mi(sozcuk):
+                sonuc.append(bulgu("tekrar", m.group(), f"'{m.group(1)}' kelimesi art arda iki kez yazılmış "
+                                   "(yüklem eki taşıyan sözcük ikileme olmaz).", m.group(1), guven=YUKLEM_TEKRARI_GUVEN))
         for m in _KUCUK_HARFLE_CUMLE.finditer(metin):
             onceki, kelime = m.group(1), m.group(3)
             if onceki.endswith((".", "…")) or onceki[-1:].isdigit() or _ROMA_RAKAMI.fullmatch(onceki):
