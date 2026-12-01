@@ -408,6 +408,17 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   önce: 179 / 39 / 27 / 39 / 49 / 62. Önceki durum (yalnızca tekrar sayımı): 752 / 41 /
   28 / 46 / 53 / 93; sabit 0,55 eşiği: 60 / 29 / 10 / 20 / 15 / 25. biyoloji9'da görünen 116 bilinmeyen kelimenin çoğu kitapta 1-2 kez
   geçen terim ("notatum", "katabolik", "kovalent"...); 197 alan terimi ailesi (477 bulgu) 0,3 ile gizli.
+- **Denetim raporu (PDF)** (`dkds/rapor.py`, `python -m dkds rapor <pdf> --sinif 5 [--hazir]`, panelde «PDF raporu hazırla»):
+  PyMuPDF Story (HTML → PDF); her bölüm (kapak, özet, kriter başına bulgular, yöntem/sınırlamalar) yeni sayfada başlar —
+  Story'de sayfanın ilk öğesine konan `page-break-before` sonsuz döngüye giriyordu, bu yüzden bölümler ayrı Story. Kurum logosu ya
+  da resmî görünüm yok. Bulgular panelin varsayılan süzgecinden (kriter başına en çok 50, fazlası notla); kırpıntı JPEG, en çok
+  320 pt yükseklik. **Yazı tipi:** Windows'ta önce Segoe UI: Arial'da ";" ve "·" glifleri başka kod noktalarına da eşli olduğu
+  için rapordan geri okunan metinde U+037E / U+A78F çıkıyordu; ASCII tire her iki yazı tipinde de U+00AD (yumuşak tire) olarak
+  geri okunduğu için rapor metninde U+2010'a çevrilir; Segoe UI Bold "(" glifini U+FD3E'ye eşlediğinden kalın başlıklarda parantez
+  yok. Testler (`tests/test_rapor.py`) metni geri okuyup Türkçe harfleri ve gömülü TTF'yi doğrular. fen5 raporu 17, sosyal5 30 sayfa.
+- **Tutarlılık eşikten muaf** (`panel.ESIKTEN_MUAF_KRITERLER`): Çatalhöyük çelişkisinin güveni 0,45 (yuvarlama sınırı) olduğu için
+  varsayılan 0,5 süzgecinde tabloda, özette ve raporda gizli kalıyordu. Tutarlılık aday çelişkileri varsayılan ya da daha düşük
+  eşikte güvenden bağımsız görünür; kullanıcı eşiği yükseltirse onlara da uygulanır.
 - Süzgeç araçlarının anahtarı kitaba özeldir (`f_tur_<kitap>`): aynı anahtarla kitap değişince tarayıcı önceki kitabın seçili
   türlerini gösteriyordu.
 - Yazım «bilinmeyen kelime» ek sözlüğü: TDK (sozluk.gov.tr/gts?ara=SÖZCÜK, istemci `User-Agent` ister, ara sıra boş yanıt döner;

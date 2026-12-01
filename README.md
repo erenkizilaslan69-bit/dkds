@@ -32,6 +32,7 @@ PDF ─► Metin çıkarma ─► Temizleme ─► Analizörler ─► Bulgular 
 | `dkds/analiz/okunabilirlik.py` | Okunabilirlik analizörü: cümle ayırma, Ateşman ve Bezirci-Yılmaz formülleri, sınıf referansıyla karşılaştırma |
 | `dkds/analiz/tutarlilik.py` | Tutarlılık analizörü: tarih ve birimli sayısal olguları varlık + nicelik türü + bağlamla eşleştirip farklı sayfalardaki çelişkileri aday çelişki, emin olunamayanları belirsiz olarak raporlar |
 | `dkds/analiz/sayilar.py` | Yazıyla sayılar ("yirmi dört"), sayı + birim ifadeleri (saat, km, °C, kg, N, %), ortak tabana çevirme |
+| `dkds/rapor.py` | Kitap denetim raporu (PDF): kapak, özet, sayfa kırpıntılı bulgular, yöntem ve sınırlamalar; gömülü TTF yazı tipi |
 | `dkds/degerlendirme.py` | Hata yerleştirilmiş test seti: tohumlu hata yerleştirme, duyarlılık ve yanlış alarm ölçümü |
 | `dkds/is_akisi.py`, `dkds/panel.py`, `dkds/one_cikan.py`, `app.py` | Tam analiz iş akışı (CLI ve panel ortak), panelin Streamlit'ten bağımsız işlevleri (süzme, sayfa işaretleme, CSV/Excel), sunum için öne çıkan bulgular, Streamlit demo paneli |
 | `dkds/analiz/referans.py`, `referans.json` | Sınıf başına okunabilirlik referansı: ortanca, %10 ve %90 dilimleri (3-9. sınıf kitaplarından) |
@@ -136,6 +137,21 @@ tür, en düşük güven; «olası metin çıkarma sorunu» türleri varsayılan
 sayfa görüntüsünde bulgu kırmızı kutuyla işaretlenir; tutarlılık bulgularında çelişen diğer sayfa yan yana açılır.
 **Öne çıkan bulgular** sekmesi sunum için doğrulanmış örnekleri tek tıkla açar. Tablo CSV ya da Excel olarak indirilir.
 Panel testleri: `python -m unittest tests.test_arayuz tests.test_panel` (Streamlit `AppTest`).
+
+## Denetim raporu (PDF)
+
+```powershell
+python -m dkds rapor verien5.pdf --sinif 5
+```
+
+Kitabı analiz edip `ciktien5_rapor.pdf` dosyasını üretir (`--hazir`: `on_hesapla` ile hazırlanmış sonucu kullanır, analizi
+yinelemez; `-o`: çıktı yolu). Rapor: kapak (kitap, sınıf, sayfa sayısı, tarih; «bulgular insan denetimi için öneridir» notu),
+özet (kriter başına yüksek güvenli bulgu, Ateşman / Bezirci-Yılmaz puanı ve sınıf referansıyla karşılaştırma, tutarlılık
+özeti), kriter başına bulgular (panelin varsayılan süzgeci: güven ≥ 0,5, tutarlılık aday çelişkileri güvenden bağımsız;
+kriter başına en çok 50) ve her bulgu için kitap sayfasının kırmızı kutulu kırpıntısı (tutarlılıkta iki sayfa yan yana),
+yöntem ve bilinen sınırlamalar. Türkçe harfler için sistemdeki bir TTF yazı tipi gömülür (Windows'ta Segoe UI / Arial,
+Linux'ta DejaVu Sans; `DKDS_YAZI_TIPI` ortam değişkeniyle başka bir `.ttf` verilebilir). Panelde Özet sekmesinde
+«PDF raporu hazırla» → «Raporu PDF olarak indir».
 
 ## Başarı ölçümü (hata yerleştirilmiş test seti)
 
