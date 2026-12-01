@@ -32,6 +32,7 @@ PDF ─► Metin çıkarma ─► Temizleme ─► Analizörler ─► Bulgular 
 | `dkds/analiz/okunabilirlik.py` | Okunabilirlik analizörü: cümle ayırma, Ateşman ve Bezirci-Yılmaz formülleri, sınıf referansıyla karşılaştırma |
 | `dkds/analiz/tutarlilik.py` | Tutarlılık analizörü: tarih ve birimli sayısal olguları varlık + nicelik türü + bağlamla eşleştirip farklı sayfalardaki çelişkileri aday çelişki, emin olunamayanları belirsiz olarak raporlar |
 | `dkds/analiz/sayilar.py` | Yazıyla sayılar ("yirmi dört"), sayı + birim ifadeleri (saat, km, °C, kg, N, %), ortak tabana çevirme |
+| `dkds/degerlendirme.py` | Hata yerleştirilmiş test seti: tohumlu hata yerleştirme, duyarlılık ve yanlış alarm ölçümü |
 | `dkds/is_akisi.py`, `dkds/panel.py`, `dkds/one_cikan.py`, `app.py` | Tam analiz iş akışı (CLI ve panel ortak), panelin Streamlit'ten bağımsız işlevleri (süzme, sayfa işaretleme, CSV/Excel), sunum için öne çıkan bulgular, Streamlit demo paneli |
 | `dkds/analiz/referans.py`, `referans.json` | Sınıf başına okunabilirlik referansı: ortanca, %10 ve %90 dilimleri (3-9. sınıf kitaplarından) |
 
@@ -136,6 +137,17 @@ sayfa görüntüsünde bulgu kırmızı kutuyla işaretlenir; tutarlılık bulgu
 **Öne çıkan bulgular** sekmesi sunum için doğrulanmış örnekleri tek tıkla açar. Tablo CSV ya da Excel olarak indirilir.
 Panel testleri: `python -m unittest tests.test_arayuz tests.test_panel` (Streamlit `AppTest`).
 
+## Başarı ölçümü (hata yerleştirilmiş test seti)
+
+```powershell
+python -m dkds degerlendir
+```
+
+fen5, sosyalbilgiler5 ve turkce5'in çıkarılmış metninin kopyasına sabit tohumla bilinen hatalar yerleştirilir (harf silme /
+değiştirme / yer değiştirme, kelime tekrarı, noktalamadan önce boşluk, küçük harfle cümle; kitaptaki bir olgunun %20 değiştirilmiş
+kopyası; birleştirilmiş uzun cümleler) ve her hata türü için duyarlılık ile yeni yanlış alarm sayısı yazılır
+(`cikti\degerlendirme.json`).
+
 ## Testler
 
 ```powershell
@@ -149,5 +161,5 @@ python -m unittest -v
 - [x] **Hafta 6–7:** Okunabilirlik / sınıf seviyesi analizörü (ilk sürüm; sınıf referansı 3-9. sınıfta sınıf başına 1-2 kitaptan)
 - [ ] **Hafta 8–9:** Kitap içi bilgi tutarsızlığı analizörü (LLM)
 - [ ] **Hafta 10–11:** Arayüz ve raporlama
-- [ ] **Hafta 12:** Değerlendirme (precision / recall)
+- [x] **Hafta 12:** Değerlendirme (hata yerleştirilmiş test seti, `python -m dkds degerlendir`)
 - [ ] **Hafta 13–14:** Sunum ve dokümantasyon

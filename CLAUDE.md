@@ -24,7 +24,7 @@ hata tespiti, hatanın açıklanması ve hatanın bulunduğu sayfa/paragrafın g
 - Hafta 6–7: Okunabilirlik analizörü
 - Hafta 8–9: Tutarsızlık analizörü (LLM seçimi: ücretsiz katmanlı API / Claude API / Ollama — maliyet hesabı yapılacak)
 - Hafta 10–11: Arayüz (Streamlit) ve raporlama; hataları PDF üzerinde koordinatla vurgulama
-- Hafta 12: Hata yerleştirilmiş test seti ile precision / recall ölçümü
+- Hafta 12: Hata yerleştirilmiş test seti ile precision / recall ölçümü — `python -m dkds degerlendir` (ilk ölçüm 1.12.2026)
 - Hafta 13–14: Sunum, dokümantasyon, tampon
 
 ## Mimari kurallar
@@ -321,6 +321,58 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   tanımadığı biçimler ("bulmalıyız", "sahipti"). `ek_sozluk.txt`'ye yalnızca TDK'da olan sözcük eklenir.
 - İstiklal Marşı, Gençliğe Hitabe ve Öğrenci Andı sayfaları yazım ve okunabilirlik analizinden çıkarılır (`ulusal_metin.py`);
   eskiden arkaik sözcükleri ("serhaddim", "vecd", "hürriyyet") yanlış alarm üretiyordu.
+
+## Değerlendirme: hata yerleştirilmiş test seti (`dkds/degerlendirme.py`, `python -m dkds degerlendir`)
+
+- fen5, sosyalbilgiler5, turkce5'in çıkarılmış paragraflarının **kopyasına** (PDF değişmez) sabit tohumla (2026; kitap ve senaryo
+  başına ayrı üreteç) bilinen yerlere hata yerleştirilir; analizörler özgün ve değiştirilmiş metinde çalışır. Duyarlılık =
+  bulunan / yerleştirilen; «görünür» = panelin varsayılan süzgecinde de görünen (güven ≥ 0,5, çıkarım türü değil). Yanlış alarm =
+  değiştirilmiş metinde çıkıp özgünde olmayan ve hiçbir yerleştirmeye denk gelmeyen bulgu (konum + tür + metin, çoklu sayım).
+  Üç senaryo ayrı (yazım / tutarlılık / okunabilirlik); paragraf başına en çok bir yerleştirme. Sonuç `cikti\degerlendirme.json`.
+- **Yerleştirme:** yazımda yalnızca özgünde bulgusu olmayan, denetlenen (`yazim.denetlenen_paragraflar`), ≥ 15 kelimelik gövde
+  paragrafları; harf işlemlerinde özgün sözcük zeyrek'e göre geçerli, ilk harfe dokunulmaz, hatalı biçim de geçerliyse «geçerli
+  kelime oldu» notu düşülür. Tutarlılıkta cümlesinde özel ismi olan tek değerli gerçek olgunun cümlesi, sayısı %20 değiştirilerek
+  başka bir sayfanın başına yeni paragraf olarak eklenir (%20 fark iki olgunun yuvarlama toleransı içinde kalıyorsa olgu atlanır:
+  "yaklaşık 4 cm" ~ "yaklaşık 5 cm" çelişki değildir). Tolerans içi: değer toleransın yarısı kadar değişir (yeni değer aynı
+  varlık/boyuttaki bütün olgularla tolerans içinde kalmalı; ilk denemede "yaklaşık 600 N" → 628 N başka sayfadaki kesin "600 N"
+  ile çelişti) ya da yalnızca yazım değişir ("4.000" → "4000", önüne "yaklaşık"). Okunabilirlikte ≥ 40 kelime, ≥ 4 cümleli,
+  özgünde işaretlenmemiş sayfadaki paragrafın cümleleri virgülle birleştirilir: hepsi tek cümle (`uzun_cumle_tek`, aşırı) ya da
+  üçerli (`uzun_cumle_uclu`, gerçekçi).
+- **Sonuç (1.12.2026, tohum 2026):**
+
+  | kriter | hata türü | yerleştirilen | bulunan | duyarlılık | görünür |
+  |---|---|---|---|---|---|
+  | yazım | harf silme | 36 | 32 | %89 | %89 |
+  | yazım | harf değiştirme | 36 | 34 | %94 | %89 |
+  | yazım | iki harfin yeri | 36 | 35 | %97 | %94 |
+  | yazım | kelime tekrarı | 36 | 3 | %8 | %8 |
+  | yazım | noktalamadan önce boşluk | 36 | 36 | %100 | %100 |
+  | yazım | küçük harfle cümle | 36 | 36 | %100 | %100 |
+  | tutarlılık | çelişki (%20) | 22 | 17 (önce 14) | %77 (önce %64) | %77 |
+  | okunabilirlik | uzun cümle (hepsi tek) | 24 | 3 | %12 | %8 |
+  | okunabilirlik | uzun cümle (üçerli) | 24 | 10 | %42 | %33 |
+
+  **Yanlış alarm:** üç kriterde de 0 (özgün metinde yazım 128, tutarlılık 1, okunabilirlik 78 bulgu); toleransın içindeki 3
+  tutarlılık değişikliği bulgu üretmedi (yalnızca 3: tolerans içi değişiklik için ayrı varlık kalmadı; turkce5'te varlıklı olgu yok).
+- **En çok kaçırılanlar ve nedenleri:** (1) **Kelime tekrarı %8:** yalnızca bağlaç/zamir tekrarı (`TEKRARLANAMAZ`: ve, ile, bir,
+  bu...) denetleniyor; kaçan 33'ün hepsi içerik sözcüğü ("tutulmalıdır tutulmalıdır", "Ali Ali"). Bilinçli: altı kitabın özgün
+  metninde 103 art arda tekrar var ve çoğu ikileme ("yavaş yavaş" 10, "ayrı ayrı", "hemen hemen", "adım adım", "kıpır kıpır");
+  hepsini işaretlemek bunları yanlış alarm yapar. Kolay düzeltme yok; çekim ekli tekrarları (zeyrek çözümlemesiyle) işaretlemek
+  sonraki adım. (2) **Uzun cümle:** 23 / 48 yerleştirme Ateşman 0'ın altına indiği için «çıkarım şüphesi» (`cikarim_sorunu`, 0,3,
+  varsayılan gizli) diye ayrıldı; kural döndürülmüş kutuların sahte uzun cümleleri için konmuştu ve gerçek aşırı uzun cümleyi de
+  ayırıyor (sosyal5 s.125/128'deki gibi). 12'si ise eşiğin altına düşmedi (birim komşu paragraflarla birleşiyor ya da metin zaten
+  kolaydı). Düzeltmesi referansı değiştirir, ayrıca karar gerekir. (3) **Harf işlemleri:** kaçan 7'nin 6'sı hatalı biçimin geçerli
+  Türkçe kelime olması ("kutularının" → "kutlarının", "bırakılmış" → "bırakılış", "belirli" → "belitli"); sözlük tabanlı denetim bunu
+  yakalayamaz (bağlam gerekir). 1'i (turkce5 s.129 "anyamı") açıklanamadı. (4) **Tutarlılık:** kalan 5 kaçırmanın hepsi
+  «belirsiz» (LLM'e gidecek): türü sözlükte olmayan nicelik ("7 yılda", "4.000 yıllık", "351 kilometrelik"), performans görevi,
+  koşul ölçüsü farklı tablo satırı.
+- **Yapılan düzeltme (önce/sonra):** tutarlılıkta kaçan çelişkilerin çoğu "km kuzeydoğusundaki", "km. güneybatısında", "deniz
+  seviyesinden 940 m" cümleleriydi: tür bulunamadığı için çift belirsiz kalıyordu. Uzaklık türüne yön sözcükleri (kuzey, güney,
+  doğu, batı ve bileşikleri), yükseklik türüne "seviye", "rakım" eklendi. Çelişki duyarlılığı %64 → %77; yanlış alarm 0 kaldı; altı
+  kitabın gerçek sonucu değişmedi (aday 1, belirsiz 4).
+- Sınırlar: ölçüm yapay hatalarla yapılır (gerçek hata dağılımını temsil etmez); kesinlik yalnızca «yeni yanlış alarm» olarak
+  ölçülür, özgün metindeki bulguların doğruluğu bu ölçümün kapsamında değildir; tutarlılıkta yerleştirilen cümle kitaptaki bir
+  cümlenin kopyasıdır (bağlam birebir aynı), gerçek çelişkilerde bağlam farklı olur ve duyarlılık daha düşük olabilir.
 
 ## Demo paneli (`app.py`, Streamlit)
 
