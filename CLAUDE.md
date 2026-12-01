@@ -103,18 +103,18 @@ Tutarlı örnek (yanlış alarm üretmemeli):
 - **Referans kitapları** (`python -m dkds referans -k SINIF PDF ...` ile üretilir): fen3 (160 sayfa,
   serinin 1. kitabı), fen5 (152) ve sosyalbilgiler5 (154) → 5. sınıf (392 birim), fen7 (153 sayfa,
   1. kitap; sözlük ve kaynakçayla bittiği için eksik değil), biyoloji9 (184). Ara sınıflar (4, 6, 8)
-  komşulardan doğrusal ara değerdir. Birim bazında Ateşman (düşük = zor), ölçüm sürümü 5 (sürüm 3'e göre: satır sonu
-  yumuşak tire birleştirmesi (4) ve ulusal metin sayfalarının ölçüm dışı bırakılması (5)):
+  komşulardan doğrusal ara değerdir. Birim bazında Ateşman (düşük = zor), ölçüm sürümü 6 (sürüm 3'e göre: satır sonu
+  yumuşak tire birleştirmesi (4), ulusal metin sayfaları ölçüm dışı (5), negatif puan kuralı + sözlükçe/ad listesi atlama (6)):
 
   | sınıf | birim | %10 | ortanca | %90 | B-Y ortanca |
   |---|---|---|---|---|---|
-  | 3 | 132 | 38,3 | 56,0 | 83,8 | 11,2 |
-  | 4 | ara | 35,2 | 52,6 | 75,1 | 13,0 |
-  | 5 | 386 | 32,1 | 49,3 | 66,4 | 14,7 |
-  | 6 | ara | 29,8 | 47,3 | 64,3 | 15,3 |
-  | 7 | 209 | 27,5 | 45,2 | 62,3 | 15,9 |
-  | 8 | ara | 25,8 | 43,4 | 60,9 | 17,4 |
-  | 9 | 339 | 24,0 | 41,5 | 59,4 | 18,8 |
+  | 3 | 131 | 38,3 | 55,8 | 77,4 | 11,3 |
+  | 4 | ara | 34,9 | 52,5 | 71,8 | 13,0 |
+  | 5 | 387 | 31,6 | 49,2 | 66,3 | 14,7 |
+  | 6 | ara | 29,4 | 47,1 | 64,3 | 15,4 |
+  | 7 | 208 | 27,2 | 45,0 | 62,3 | 16,0 |
+  | 8 | ara | 25,3 | 43,1 | 60,3 | 17,4 |
+  | 9 | 338 | 23,4 | 41,2 | 58,3 | 18,9 |
 
 - **Sınıf eğilimi gerçek ama zayıf ve eşit adımlı değil** (ölçüm sürümü 3 değerleri; sürüm 4'te biyoloji9 ortancası -2,7 düştü
   ve bu aralıklar yeniden hesaplanmadı, fen7→biyoloji9 farkı büyümüş olmalı; bootstrap %95 aralığı):
@@ -128,16 +128,16 @@ Tutarlı örnek (yanlış alarm üretmemeli):
 
   | kitap | 3. sınıf ref. | 5. sınıf ref. | 7. sınıf ref. | 9. sınıf ref. |
   |---|---|---|---|---|
-  | fen3 | %10,6* | %5,3 | %3,8 | %2,3 |
-  | fen5 | %15,0 | %6,4* | %4,3 | %1,4 |
-  | sosyalbilgiler5 | %26,8 | %12,2* | %6,1 | %4,1 |
-  | fen7 | %30,6 | %17,2 | %10,0* | %5,3 |
-  | biyoloji9 | %42,5 | %25,1 | %15,6 | %10,0* |
-  | turkce5 | %18,1 | %7,7 | %4,0 | %2,5 |
+  | fen3 | %9,9* | %5,3 | %3,1 | %2,3 |
+  | fen5 | %15,0 | %5,0* | %3,6 | %1,4 |
+  | sosyalbilgiler5 | %27,1 | %13,0* | %6,9 | %4,9 |
+  | fen7 | %31,2 | %16,8 | %10,1* | %5,8 |
+  | biyoloji9 | %43,5 | %25,1 | %15,7 | %10,1* |
+  | turkce5 | %18,2 | %7,4 | %3,7 | %2,2 |
 
-  (Ölçüm sürümü 5, 12.11.2026. Sürüm 3'te biyoloji9 satırı %35,6 / %17,5 / %12,1 / %10,1* idi: 952 birleşmemiş satır sonu yumuşak
+  (Ölçüm sürümü 6, 1.12.2026. Sürüm 3'te biyoloji9 satırı %35,6 / %17,5 / %12,1 / %10,1* idi: 952 birleşmemiş satır sonu yumuşak
   tiresi sahte kısa kelime parçaları üretip metni olduğundan kolay gösteriyordu.)   Kopya metin temizliğinden sonra eğilim eskisinden net: 5. sınıf referansında fen3 %6,0 < fen5 %6,3 <
-  sosyal5 %12,4 < fen7 %17,0 < biyoloji9 %25,1 (sürüm 5; sürüm 3'te fen7 ≈ biyoloji9 idi; öncekinde fen3 %12,3 ile sosyal5 %12,8 aynıydı; fen3'ün
+  sosyal5 %13,0 < fen7 %16,8 < biyoloji9 %25,1 (sürüm 6; sürüm 3'te fen7 ≈ biyoloji9 idi; öncekinde fen3 %12,3 ile sosyal5 %12,8 aynıydı; fen3'ün
   eski çıkarımında birimlerin %26'sı kopya metinli olduğu için yapay zordu). Ders etkisi sürüyor
   (sosyal5 fen5'in iki katı). Çok sayıda kitap ve ders eklenince iyileşir.
 - **Referans ölçüme bağlıdır:** cümle ayırma, birim oluşturma, atlama kuralları ya da formüller
@@ -171,22 +171,26 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   Marşı; 81 sözcüğün 78'i dönüşümden sonra geçerli) ve ı'ya çevrilir. Karşılaştırma (eski/yeni `temizle`, aynı bloklar): fen5, fen7,
   sosyalbilgiler5'te paragraf metni birebir aynı; fen3'te yalnızca s.5; biyoloji9'da 507, turkce5'te 25 paragraf değişti; tüm
   kitaplarda ASCII tire sayısı değişmedi (gerçek tireler bozulmadı). Çıkarım değiştiği için `OLCUM_SURUMU` 4, referans yeniden üretildi.
-- **Çıkarım şüphesi kuralı** (okunabilirlik): birimin Ateşman puanı 0'ın altındaysa ya da metinde aynı
-  10 kelimelik dizi örtüşmeden iki kez geçiyorsa birim ölçüme (dağılım, oran, referans) girmez ve
-  okunabilirlik bulgusu yerine `tur="cikarim_sorunu"` ("olası metin çıkarma sorunu", güven 0,3) olarak
-  raporlanır; özet ve ekranda "Çıkarım şüphesi: N birim". Dizi uzunluğu 6 ve 8 kelimede gerçek şablon
-  cümleleri de yakalıyordu (turkce5 s.12 iki ödev maddesi, fen7 "…sistemini oluşturan yapı ve organların"
-  soruları), 10'a çıkarıldı. Kural kaba bir sezgisel: şüpheli birimlerin çoğu çıkarım hatası değil.
-  turkce5'te ayrılan 5 birim: 2 şablon tekrarı (s.65, 171), 2 form örneği (s.88/98 "Kişiler: Yer: Zaman:
-  Olaylar:"), 1 madde imli uzun cümle (s.68); sosyal5'te 4'ü s.54 harita simgeleri ("Ä!" tekrarı, yerinde
-  ayırma), s.62, s.151 kaynakça, ve **s.125 ile s.128 gerçek ama aşırı uzun haber/görev cümleleri**
-  (Ateşman -8 / -12; basılı sayfayla gerçek metin olduğu doğrulanmıştı, kural bunları sınıf üstü
-  yerine çıkarım sorunu diye ayırıyor).
+- **Çıkarım şüphesi kuralı** (okunabilirlik, sürüm 6): birim ölçüme (dağılım, oran, referans) girmez ve okunabilirlik
+  bulgusu yerine `tur="cikarim_sorunu"` ("olası metin çıkarma sorunu", güven 0,3) olarak raporlanır, eğer (1) Ateşman ≥ 0 iken
+  metinde aynı 10 kelimelik dizi örtüşmeden iki kez geçiyorsa ("tekrar"), ya da (2) Ateşman < 0 iken tekrarlı metin kanıtı varsa:
+  sayfada kopya metin katmanı temizlenmiş ("kopya_katman"; `CikarimSonucu.kopya_katman_sayfalari`) ya da aynı **12** kelimelik
+  dizi iki kez geçiyor. **Ateşman < 0 tek başına artık çıkarım sorunu değil** (sürüm 5'e kadardı): gerçek aşırı uzun cümle de
+  negatif puan alır. Negatif puanlı birimde 10 yerine 12 kelime aranmasının nedeni sosyal5 s.125: gerçek görev metni aynı 10
+  kelimelik ifadeyi ("ilk yerleşmelerde yaşayan toplumların beslenme barınma ve temel geçim faaliyetlerini") iki cümlede yineler.
+  Hata yerleştirme ölçümünde birleştirilmiş uzun cümlelerin 23/48'i bu yüzden kaçıyordu. Değişiklikle negatif puanlı ama kanıtsız
+  6 birim gerçek bulgu oldu ve hepsi gerçek uzun düzyazı (sosyal5 s.125 ve s.128 haber/görev metni, fen7 s.33, biyoloji9 s.19, 39,
+  148); kopya katmanlı turkce5 s.68, 88, 98, fen7 s.87, biyoloji9 s.18 çıkarım sorunu kaldı (turkce5 s.122 kopya temizliğinden
+  sonra artık birim bile oluşturmuyor). İlk denemede sözlük sayfaları (fen3 s.152, biyoloji9 s.159-160: 11 birim) ve fen3 s.3 yazar
+  kurulu da bulguya dönüyordu: tek maddelik sözlükçe paragrafı ("arşiv : Belge…", "anaerobik: …", ": Bilişim…") ve ad listesi
+  (≥ 12 kelime, %75'i büyük harfle başlayan; %60 eşiği fen7 s.29 biyografisi, sosyal5 s.24 haberi gibi özel isim yoğun düzyazıyı da
+  atlıyordu) artık ölçüm dışı. Gerçek kitaplarda yeni yanlış alarm: 0. Şablon tekrarı (turkce5 s.65, 171) ve kaynakça/harita
+  birimleri tekrar kuralıyla eskisi gibi ayrılır.
 - Ölçüme girmeyenler: cümle sonu işareti olmayan paragraflar (kavram listesi, haber başlığı, tablo
-  hücresi), sözlükçe paragrafları, form/etkinlik künyeleri ("Adı : … Amacı : … Süre :"; ≥3 alan),
+  hücresi), sözlükçe paragrafları (tek maddelik olanlar dahil), ad listeleri, form/etkinlik künyeleri ("Adı : … Amacı : … Süre :"; ≥3 alan),
   sayfada 40 kelimelik gövde metni olmayan paragraflar, çıkarım şüphesi birimleri. Sayıdaki nokta
   ("4.000") cümle sonu sayılmaz. Şık işaretleri ("a.", "A)") cümleye katılmaz.
-- fen5'te %6 (9/140), sosyal5'te %12 (30/246) birim işaretlenir (sürüm 5). En zor 10 paragraf basılı sayfayla
+- fen5'te %5 (7/140), sosyal5'te %13 (32/247) birim işaretlenir (sürüm 6). En zor 10 paragraf basılı sayfayla
   kontrol edildi (kopya temizliği öncesi): gerçek ve gerçekten zor düzyazı (sosyal5'te haber alıntıları
   s.106, 115, 128; fen5 s.17 mühendislik tasarım döngüsü kutu metni; s.13 güvenlik sembolü kartları).
   Temizlikten sonra fen5'in en zor 10'u aynı kaldı; sosyal5'te s.125 ve s.128 (biri) çıkarım şüphesine
@@ -317,6 +321,12 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
 - Bulunan gerçek hatalar: fen5 "hedeflenmektedi ." (s.31), "nesile" (s.111), "sınıflandırılı ."
   (s.124, 129), boşluklu tire (s.31, 118); sosyal5 "anektod" (s.37), "öğretmlerimiz" (s.79),
   "nakışı" (s.23), "fotoğraf,gazete" (s.62), kaynakça "Özyürek,A" (s.21).
+- **Kelime tekrarı:** bağlaç/zamir tekrarı (`TEKRARLANAMAZ`) güven 0,9; ayrıca **yüklem eki taşıyan** sözcüğün tekrarı (-dır/-tır,
+  -mış, -yor, -acak/-ecek, -dı/-tı, -malı/-meli, ardından kişi/çokluk eki; `yuklem_ekli_mi`) güven 0,8 ile bulgu: ikilemeler
+  ("yavaş yavaş", "koşa koşa", "kıpır kıpır") bu ekleri taşımaz. -dır/-tır ekinden önce en az 3 harf, öbür eklerden önce en az 2
+  harf kök aranır ("çıtır çıtır" -tır gibi bitiyordu; ilk denemede turkce5 s.25'te tek yanlış alarm buydu). Altı kitabın özgün
+  metnindeki 103 art arda tekrarda yeni kural 0 yanlış alarm üretir. Yüklem eki taşımayan içerik sözcüğü tekrarı ("bulunan
+  bulunan", "hücre hücre") ikilemeden ayırt edilemediği için bulgu değil.
 - Kalan yanlış alarmların çoğu yabancı/yöresel kelimeler ("kukeri", "resfebe") ve zeyrek'in
   tanımadığı biçimler ("bulmalıyız", "sahipti"). `ek_sozluk.txt`'ye yalnızca TDK'da olan sözcük eklenir.
 - İstiklal Marşı, Gençliğe Hitabe ve Öğrenci Andı sayfaları yazım ve okunabilirlik analizinden çıkarılır (`ulusal_metin.py`);
@@ -338,24 +348,26 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   ile çelişti) ya da yalnızca yazım değişir ("4.000" → "4000", önüne "yaklaşık"). Okunabilirlikte ≥ 40 kelime, ≥ 4 cümleli,
   özgünde işaretlenmemiş sayfadaki paragrafın cümleleri virgülle birleştirilir: hepsi tek cümle (`uzun_cumle_tek`, aşırı) ya da
   üçerli (`uzun_cumle_uclu`, gerçekçi).
-- **Sonuç (1.12.2026, tohum 2026):**
+- **Sonuç (1.12.2026, tohum 2026; önce = ilk ölçüm, sonra = negatif puan kuralı + yüklem eki tekrarı):**
 
-  | kriter | hata türü | yerleştirilen | bulunan | duyarlılık | görünür |
+  | kriter | hata türü | yerleştirilen | bulunan önce → sonra | duyarlılık önce → sonra | görünür (sonra) |
   |---|---|---|---|---|---|
-  | yazım | harf silme | 36 | 32 | %89 | %89 |
-  | yazım | harf değiştirme | 36 | 34 | %94 | %89 |
-  | yazım | iki harfin yeri | 36 | 35 | %97 | %94 |
-  | yazım | kelime tekrarı | 36 | 3 | %8 | %8 |
-  | yazım | noktalamadan önce boşluk | 36 | 36 | %100 | %100 |
-  | yazım | küçük harfle cümle | 36 | 36 | %100 | %100 |
-  | tutarlılık | çelişki (%20) | 22 | 17 (önce 14) | %77 (önce %64) | %77 |
-  | okunabilirlik | uzun cümle (hepsi tek) | 24 | 3 | %12 | %8 |
-  | okunabilirlik | uzun cümle (üçerli) | 24 | 10 | %42 | %33 |
+  | yazım | harf silme | 36 | 32 → 32 | %89 → %89 | %89 |
+  | yazım | harf değiştirme | 36 | 34 → 34 | %94 → %94 | %89 |
+  | yazım | iki harfin yeri | 36 | 35 → 35 | %97 → %97 | %94 |
+  | yazım | kelime tekrarı | 36 | 3 → 6 | %8 → %17 | %17 |
+  | yazım | noktalamadan önce boşluk | 36 | 36 → 36 | %100 → %100 | %100 |
+  | yazım | küçük harfle cümle | 36 | 36 → 36 | %100 → %100 | %100 |
+  | tutarlılık | çelişki (%20) | 22 | 14 → 17 (tür sözlüğü) | %64 → %77 | %77 |
+  | okunabilirlik | uzun cümle (hepsi tek) | 24 | 3 → 16 | %12 → %67 | %58 |
+  | okunabilirlik | uzun cümle (üçerli) | 24 | 10 → 14 | %42 → %58 | %46 |
 
-  **Yanlış alarm:** üç kriterde de 0 (özgün metinde yazım 128, tutarlılık 1, okunabilirlik 78 bulgu); toleransın içindeki 3
-  tutarlılık değişikliği bulgu üretmedi (yalnızca 3: tolerans içi değişiklik için ayrı varlık kalmadı; turkce5'te varlıklı olgu yok).
-- **En çok kaçırılanlar ve nedenleri:** (1) **Kelime tekrarı %8:** yalnızca bağlaç/zamir tekrarı (`TEKRARLANAMAZ`: ve, ile, bir,
-  bu...) denetleniyor; kaçan 33'ün hepsi içerik sözcüğü ("tutulmalıdır tutulmalıdır", "Ali Ali"). Bilinçli: altı kitabın özgün
+  **Yanlış alarm:** önce ve sonra üç kriterde de 0 (değiştirilmiş metinde); toleransın içindeki 3 tutarlılık değişikliği bulgu
+  üretmedi. Gerçek kitaplarda: negatif puan kuralı 6 yeni okunabilirlik bulgusu (hepsi gerçek uzun düzyazı), yüklem eki kuralı 0
+  yeni tekrar bulgusu. Okunabilirlik yerleştirmeleri özgün metinde işaretsiz sayfalardan seçildiği için yeni kuralla seçilen sayfalar
+  biraz değişti. Referans değiştiği için sınıf üstü bulgu sayıları da kaydı (fen5 9 → 7, sosyal5 30 → 32).
+- **En çok kaçırılanlar ve nedenleri (ilk ölçüm; sonraki durum yukarıda):** (1) **Kelime tekrarı %8 (sonra %17):** yalnızca bağlaç/zamir tekrarı (`TEKRARLANAMAZ`: ve, ile, bir,
+  bu...) denetleniyordu; kaçan 33'ün hepsi içerik sözcüğü ("tutulmalıdır tutulmalıdır", "Ali Ali"). Bilinçli: altı kitabın özgün
   metninde 103 art arda tekrar var ve çoğu ikileme ("yavaş yavaş" 10, "ayrı ayrı", "hemen hemen", "adım adım", "kıpır kıpır");
   hepsini işaretlemek bunları yanlış alarm yapar. Kolay düzeltme yok; çekim ekli tekrarları (zeyrek çözümlemesiyle) işaretlemek
   sonraki adım. (2) **Uzun cümle:** 23 / 48 yerleştirme Ateşman 0'ın altına indiği için «çıkarım şüphesi» (`cikarim_sorunu`, 0,3,
