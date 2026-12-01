@@ -5,6 +5,7 @@
                                                              yazım analizi; --sinif verilirse
                                                              okunabilirlik analizi de yapılır
     python -m dkds on_hesapla [pdf ...]                      veri/ klasöründeki PDF'lerin tam analizini cikti/ klasörüne kaydeder
+    python -m dkds rapor <pdf> [--sinif 5] [-o rapor.pdf]  kitap denetim raporu (PDF)
     python -m dkds degerlendir [-k fen5 ...] [--tohum 2026]   hata yerleştirilmiş test setiyle ölçüm
     python -m dkds referans -k 3 <pdf> -k 5 <pdf> ... [-o referans.json]
                                                              sınıf başına okunabilirlik referansı üretir
@@ -122,6 +123,37 @@ def on_hesapla(argumanlar: list[str]) -> int:
         _json_yaz(yol, kayit)
         sayac = Counter(b["kriter"] for b in kayit["bulgular"])
         print(f"  {len(kayit['bulgular'])} bulgu {dict(sayac)}; {time.time() - baslangic:.0f} sn -> {yol}", flush=True)
+    return 0
+
+
+def rapor(argumanlar: list[str]) -> int:
+    """Kitap denetim raporu (PDF): kapak, özet, kriter başına bulgular (sayfa kırpıntılı), yöntem ve sınırlamalar."""
+    from .is_akisi import kitabi_analiz_et
+    from .rapor import rapor_olustur
+
+    ayrac = argparse.ArgumentParser(prog="dkds rapor", description="DKDS – kitap denetim raporunu PDF olarak üretir.")
+    ayrac.add_argument("pdf", type=Path, help="İncelenecek PDF dosyası")
+    ayrac.add_argument("--sinif", type=int, choices=range(1, 13), metavar="1-12",
+                       help="Kitabın sınıf düzeyi; verilirse okunabilirlik analizi de yapılır")
+    ayrac.add_argument("-o", "--cikti", type=Path, help="Rapor dosyası (varsayılan: cikti/<kitap>_rapor.pdf)")
+    ayrac.add_argument("--hazir", action="store_true",
+                       help="cikti/<kitap>_bulgular.json varsa (on_hesapla çıktısı) analizi yeniden yapmadan onu kullan")
+    arg = ayrac.parse_args(argumanlar)
+
+    if not arg.pdf.exists():
+        print(f"Dosya bulunamadı: {arg.pdf}", file=sys.stderr)
+        return 1
+    hazir = Path("cikti") / f"{arg.pdf.stem}_bulgular.json"
+    if arg.hazir and hazir.exists():
+        kayit = json.loads(hazir.read_text(encoding="utf-8"))
+        print(f"Hazır analiz kullanılıyor: {hazir}")
+    else:
+        print(f"{arg.pdf.name} analiz ediliyor...", flush=True)
+        kayit = kitabi_analiz_et(arg.pdf, arg.sinif)
+    cikti = arg.cikti or Path("cikti") / f"{arg.pdf.stem}_rapor.pdf"
+    cikti.parent.mkdir(parents=True, exist_ok=True)
+    cikti.write_bytes(rapor_olustur(kayit, arg.pdf))
+    print(f"Rapor kaydedildi: {cikti}")
     return 0
 
 
@@ -324,6 +356,8 @@ def main() -> int:
     argumanlar = sys.argv[1:]
     if argumanlar and argumanlar[0] == "analiz":
         return analiz(argumanlar[1:])
+    if argumanlar and argumanlar[0] == "rapor":
+        return rapor(argumanlar[1:])
     if argumanlar and argumanlar[0] == "degerlendir":
         return degerlendir(argumanlar[1:])
     if argumanlar and argumanlar[0] == "on_hesapla":
