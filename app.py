@@ -116,21 +116,23 @@ def bulgu_detayi(kayit: dict, bulgu: dict, anahtar: str, ek=None, ara=None) -> N
 def ozet_goster(kayit: dict) -> None:
     bulgular = kayit["bulgular"]
     esik = panel.VARSAYILAN_EN_DUSUK_GUVEN
-    yuksek_liste = [b for b in bulgular if b["guven"] >= esik]
+    yuksek_liste = [b for b in bulgular if panel.varsayilan_gorunur_mu(b, esik)]
     yuksek, dusuk = panel.guven_sayilari(bulgular, esik)
     sayac = Counter(b["kriter"] for b in yuksek_liste)
-    gizli = Counter(b["kriter"] for b in bulgular if b["guven"] < esik)
+    gizli = Counter(b["kriter"] for b in bulgular if not panel.varsayilan_gorunur_mu(b, esik))
 
     st.subheader("Kriter başına bulgu sayısı")
-    st.markdown(f"**{yuksek} yüksek güvenli**, {dusuk} düşük güvenli (varsayılan olarak gizli) — toplam {len(bulgular)}.")
+    st.markdown(f"**{yuksek} yüksek güvenli**, {dusuk} düşük güvenli ya da olası çıkarım sorunu (varsayılan olarak gizli) "
+                f"— toplam {len(bulgular)}.")
     sutunlar = st.columns(4)
-    sutunlar[0].metric("Yüksek güvenli bulgu", yuksek, f"{dusuk} düşük güvenli gizli" if dusuk else None, delta_color="off")
+    sutunlar[0].metric("Yüksek güvenli bulgu", yuksek, f"{dusuk} gizli" if dusuk else None, delta_color="off")
     for sutun, kriter in zip(sutunlar[1:], ("yazim", "okunabilirlik", "tutarlilik")):
         sutun.metric(panel.kriter_adi(kriter), sayac.get(kriter, 0),
-                     f"{gizli[kriter]} düşük güvenli gizli" if gizli.get(kriter) else None, delta_color="off")
+                     f"{gizli[kriter]} gizli" if gizli.get(kriter) else None, delta_color="off")
     st.caption(f"Yüksek güvenli: güven ≥ {esik:.2f}. Düşük güvenliler çoğunlukla kitapta 3 ya da daha fazla kez geçen «bilinmeyen "
                "kelime»lerdir (alan terimi olabilir) ve metin çıkarma şüphesidir; Bulgular sekmesinde «Tüm bulguları "
-               "göster» ile açılır.")
+               "göster» ile açılır. Tutarlılık aday çelişkileri güvenlerinden bağımsız gösterilir (güven farkın büyüklüğüdür; "
+               "yuvarlama sınırındaki gerçek çelişki 0,45 alır).")
 
     turler = sorted({b["tur"] for b in bulgular}, key=lambda t: -sum(1 for b in bulgular if b["tur"] == t))
     if turler:
@@ -138,7 +140,8 @@ def ozet_goster(kayit: dict) -> None:
 
         tablo = pd.DataFrame(
             {"Yüksek güvenli": [sum(1 for b in yuksek_liste if b["tur"] == t) for t in turler],
-             "Düşük güvenli (gizli)": [sum(1 for b in bulgular if b["tur"] == t and b["guven"] < esik) for t in turler]},
+             "Düşük güvenli (gizli)": [sum(1 for b in bulgular if b["tur"] == t and not panel.varsayilan_gorunur_mu(b, esik))
+                                       for t in turler]},
             index=[panel.tur_adi(t) for t in turler])
         st.bar_chart(tablo, horizontal=True, height=60 + 34 * len(turler), color=["#2e7d32", "#9e9e9e"])
 
@@ -297,6 +300,23 @@ def kitabi_sec() -> tuple[dict | None, str]:
     return None, ""
 
 
+def rapor_dugmesi(kayit: dict, kitap_adi: str) -> None:
+    """Kitap denetim raporu: önce hazırlanır (birkaç saniye), sonra PDF olarak indirilir."""
+    from dkds.rapor import rapor_olustur
+
+    anahtar = f"rapor_{kitap_adi}"
+    sol, sag = st.columns([1, 3])
+    if sol.button("PDF raporu hazırla", key=f"rapor_hazirla_{kitap_adi}"):
+        with st.spinner("Rapor hazırlanıyor (sayfa görüntüleri kırpılıyor)…"):
+            try:
+                st.session_state[anahtar] = rapor_olustur(kayit, _pdf_kaynagi(kayit), kitap_adi)
+            except FileNotFoundError as hata:  # Türkçe karakterli yazı tipi bulunamadı
+                st.error(str(hata))
+    if st.session_state.get(anahtar):
+        sag.download_button("Raporu PDF olarak indir", st.session_state[anahtar], file_name=f"{kitap_adi}_rapor.pdf",
+                            mime="application/pdf", key=f"rapor_indir_{kitap_adi}", type="primary")
+
+
 def main() -> None:
     st.title("DKDS – Ders Kitabı Denetim Sistemi")
     st.caption("Yazım ve dil hataları · sınıf düzeyine uygunluk · kitap içi tutarlılık")
@@ -310,6 +330,7 @@ def main() -> None:
         return
     with sekme_ozet:
         st.header(f"{kayit.get('kaynak', kitap_adi)} – {kayit.get('sayfa_sayisi', '?')} sayfa")
+        rapor_dugmesi(kayit, kitap_adi)
         ozet_goster(kayit)
     with sekme_bulgu:
         bulgular_sekmesi(kayit, kitap_adi)

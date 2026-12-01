@@ -134,6 +134,15 @@ class PanelAkisiTest(unittest.TestCase):
         finally:
             (self.kok / "cikti" / "fen5_gecici.json").rename(self.kok / "cikti" / "fen5_bulgular.json")
 
+    def test_rapor_hazirlanir_ve_indirilir(self):
+        at = self.ac()
+        etiketler = lambda a: [d.proto.label for d in a.get("download_button")]  # noqa: E731
+        self.assertNotIn("Raporu PDF olarak indir", etiketler(at))  # hazırlanmadan indirme yok
+        at.button(key="rapor_hazirla_fen5").click().run()
+        self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+        self.assertIn("Raporu PDF olarak indir", etiketler(at))
+        self.assertTrue(at.session_state["rapor_fen5"].startswith(b"%PDF"))
+
     def test_bulgu_tablosu_ve_suzgecler(self):
         at = self.ac()
         sayi = lambda a: next(m for m in (x.value for x in a.markdown) if "bulgu gösteriliyor" in m)  # noqa: E731
