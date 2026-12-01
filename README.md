@@ -141,10 +141,10 @@ Panel testleri: `python -m unittest tests.test_arayuz tests.test_panel` (Streaml
 ## Denetim raporu (PDF)
 
 ```powershell
-python -m dkds rapor verien5.pdf --sinif 5
+python -m dkds rapor veri\fen5.pdf --sinif 5
 ```
 
-Kitabı analiz edip `ciktien5_rapor.pdf` dosyasını üretir (`--hazir`: `on_hesapla` ile hazırlanmış sonucu kullanır, analizi
+Kitabı analiz edip `cikti\fen5_rapor.pdf` dosyasını üretir (`--hazir`: `on_hesapla` ile hazırlanmış sonucu kullanır, analizi
 yinelemez; `-o`: çıktı yolu). Rapor: kapak (kitap, sınıf, sayfa sayısı, tarih; «bulgular insan denetimi için öneridir» notu),
 özet (kriter başına yüksek güvenli bulgu, Ateşman / Bezirci-Yılmaz puanı ve sınıf referansıyla karşılaştırma, tutarlılık
 özeti), kriter başına bulgular (panelin varsayılan süzgeci: güven ≥ 0,5, tutarlılık aday çelişkileri güvenden bağımsız;
