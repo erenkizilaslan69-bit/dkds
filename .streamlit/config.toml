@@ -1,0 +1,16 @@
+# DKDS paneli teması: kurumsal lacivert/beyaz, tek vurgu rengi (lacivert).
+# Bulgu renkleri (yazım turuncu, okunabilirlik mavi, tutarlılık kırmızı) dkds/gorunum.py içindedir.
+[theme]
+base = "light"
+primaryColor = "#1B365D"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF2F8"
+textColor = "#10213D"
+font = "sans-serif"
+baseFontSize = 17
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

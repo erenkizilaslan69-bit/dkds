@@ -25,13 +25,14 @@ from .analiz.okunabilirlik import (
 from .analiz.tutarlilik import TutarlilikAnalizoru, celisiyor_mu, eslestir
 from .analiz.ulusal_metin import ulusal_metin_sayfalari
 from .analiz.yazim import YazimAnalizoru, _kelimeler, denetlenen_paragraflar
+from . import gorunum
 from .models import Bulgu, Paragraf
 
 EN_AZ_KELIME = 25
 EN_COK_KELIME = 110
 HATA_SAYISI = (3, 5)  # rastgele yerleştirilen hata sayısı (alt, üst)
 KISA_METIN_KELIME = 40  # ana analizde bundan kısa paragraflar komşularıyla birleştirilir
-RENKLER = {"yazim": "#ffd54f", "tutarlilik": "#ce93d8", "okunabilirlik": "#90caf9", "bulundu": "#a5d6a7", "kacti": "#ef9a9a"}
+RENKLER = gorunum.VURGU_ARKA_PLANLARI  # metin içi vurgu arka planları (renk şeması dkds/gorunum.py'de)
 
 
 @dataclass
@@ -426,7 +427,9 @@ def vurgulu_html(metin: str, vurgular: list[Vurgu]) -> str:
         if v.bas < konum:
             continue
         parcalar.append(html.escape(metin[konum:v.bas]))
-        parcalar.append(f'<mark style="background:{RENKLER.get(v.tur, "#eee")};padding:0 2px;border-radius:3px" '
+        cizgi = gorunum.VURGU_CIZGILERI.get(v.tur, "#888")
+        kesik = "dashed" if v.tur == "kacti" else "solid"  # kaçan hata kesikli çizgiyle ayrışır
+        parcalar.append(f'<mark style="background:{RENKLER.get(v.tur, "#eee")};border-bottom:3px {kesik} {cizgi}" '
                         f'title="{html.escape(v.not_, quote=True)}">{html.escape(metin[v.bas:v.son])}</mark>')
         konum = v.son
     parcalar.append(html.escape(metin[konum:]))
