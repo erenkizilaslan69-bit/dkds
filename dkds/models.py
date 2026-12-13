@@ -64,6 +64,9 @@ class Bulgu:
     ilgili_sayfa: int | None = None
     ilgili_paragraf: int | None = None
     ilgili_konum: Konum | None = None
+    # Tutarlılıkta çelişen iki ifade (cümledeki yazılışıyla): sorunlu_metin cümledir, ifade o cümledeki tarih/sayıdır
+    ifade: str | None = None
+    ilgili_ifade: str | None = None
 
 
 @dataclass

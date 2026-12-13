@@ -80,6 +80,13 @@ _ONCE_KALIBI = re.compile(
     rf"(?<![\d.,])(?P<a>{SAYI})(?:{ARALIK}(?P<b>{SAYI}))?\s*(?P<k>bin|milyon|milyar)?\s*yıl\s+önce\b"
 )
 
+# Yalın yıl: "1453 yılında", "1881’de" (MS sayılır). Dönem eki ya da "yılında/yılı" şart: "1453" tek başına yıl olmayabilir.
+# Varsayılan olarak KAPALI (TutarlilikAnalizoru(yalin_yillar=True)): aynı kişinin birçok olayı olduğundan ("Atatürk 1881'de
+# doğdu", "1919'da Samsun'a çıktı") ana analizde yanlış aday üretebilir; canlı meydan okuma sayfası kullanır.
+_YIL_KALIBI = re.compile(
+    r"(?<![\d.,])(?P<y>1[0-9]{3}|20[0-2][0-9])(?=\s*(?:yılında|yılı\b|yılının|yılından|yılında)|[’'](?:te|de|ta|da|ten|den|tan|dan)\b)"
+)
+
 _BUYUK_HARFLI = re.compile(rf"[A-ZÇĞİÖŞÜ][{HARF}0-9’']*")
 _KUCUK_KELIME = re.compile(rf"\b[a-zçğıöşü][{HARF}]*")
 _KESME = re.compile(r"['’]")
@@ -225,7 +232,8 @@ def yuvarlama_birimi(yazilan: float, yil_once: float) -> float:
     return float(min(birim, ust))
 
 
-def _tarihleri_bul(metin: str, referans_yili: int) -> list[tuple[int, int, float, float, bool, float]]:
+def _tarihleri_bul(metin: str, referans_yili: int, yalin_yillar: bool = False
+                   ) -> list[tuple[int, int, float, float, bool, float]]:
     """Rakamlaştırılmış metindeki tarih ifadeleri: (başlangıç, bitiş, alt, üst, yaklaşık, tolerans)."""
     bulunanlar = []
 
@@ -245,6 +253,13 @@ def _tarihleri_bul(metin: str, referans_yili: int) -> list[tuple[int, int, float
         if max(a, b) < EN_AZ_YIL_ONCE:
             continue
         bulunanlar.append((m.start(), m.end(), [a, b], [a, b]))
+
+    if yalin_yillar:
+        for m in _YIL_KALIBI.finditer(metin):
+            if any(m.start() < b[1] and b[0] < m.end() for b in bulunanlar):
+                continue  # "MS 1071 yılında" zaten çağ ifadesi olarak bulundu
+            yil = sayi_oku(m.group("y"))
+            bulunanlar.append((m.start(), m.end(), [referans_yili - yil] * 2, [yil, yil]))
 
     sonuc = []
     for bas, son, degerler, yazilanlar in sorted(bulunanlar):
@@ -568,8 +583,9 @@ def eslestir(a: Olgu, b: Olgu) -> tuple[str, str]:
 class TutarlilikAnalizoru:
     """Kitaptaki tarih ve ölçü olgularını çıkarır; aynı varlığın farklı sayfalardaki değerlerini karşılaştırır."""
 
-    def __init__(self, referans_yili: int = REFERANS_YILI) -> None:
+    def __init__(self, referans_yili: int = REFERANS_YILI, yalin_yillar: bool = False) -> None:
         self.referans_yili = referans_yili
+        self.yalin_yillar = yalin_yillar
 
     def analiz_et(self, paragraflar: Iterable[Paragraf]) -> list[Bulgu]:
         return self.incele(paragraflar).bulgular
@@ -647,7 +663,7 @@ class TutarlilikAnalizoru:
         for p, cumle, onceki in cumleler:
             kisa = len(p.metin.split()) <= 6
             r = rakamlastir(cumle)
-            tarihler = [(*r.eski(bas, son), *geri) for bas, son, *geri in _tarihleri_bul(r.yeni, self.referans_yili)]
+            tarihler = [(*r.eski(bas, son), *geri) for bas, son, *geri in _tarihleri_bul(r.yeni, self.referans_yili, self.yalin_yillar)]
             adaylar = [(bas, son, alt, ust, yak, tol, "tarih", "tarih") for bas, son, alt, ust, yak, tol in tarihler]
             # Etiket paragrafları (harita/şema yazıları: "Burdur G. ( 854 m. )") ve etkinlik künyeleri
             # ("Amaç ... Süre 80 dk") cümle değildir; yalnızca tarihleri alınır
@@ -841,6 +857,7 @@ class TutarlilikAnalizoru:
                   f"{'tarih' if tarih else 'değer'} kullanın ya da farkın nedenini açıklayın.",
             konum=asil.konum, tur=TUR_TARIH if tarih else TUR_SAYISAL,
             ilgili_sayfa=ilgili.sayfa, ilgili_paragraf=ilgili.paragraf, ilgili_konum=ilgili.konum,
+            ifade=asil.ifade, ilgili_ifade=ilgili.ifade,
         )
 
     @staticmethod

@@ -636,5 +636,33 @@ class YonVeSeviyeTuruTest(unittest.TestCase):
         self.assertEqual(sonuc.belirsizler, [])
 
 
+class YalinYilTest(unittest.TestCase):
+    """Yalın yıllar ("1453 yılında", "1881’de") yalnızca TutarlilikAnalizoru(yalin_yillar=True) ile (canlı meydan okuma)."""
+
+    def olgular(self, *cumleler, **ek):
+        return TutarlilikAnalizoru(**ek).incele([paragraf(c, 10 * (i + 1)) for i, c in enumerate(cumleler)]).olgular
+
+    def test_varsayilan_kapali(self):
+        self.assertEqual(self.olgular("İstanbul 1453 yılında fethedildi."), [])
+
+    def test_yil_kalibi(self):
+        for cumle in ("İstanbul 1453 yılında fethedildi.", "Atatürk 1881’de doğdu.", "Kasaba 1923 yılı sonunda kuruldu."):
+            with self.subTest(cumle=cumle):
+                o, = self.olgular(cumle, yalin_yillar=True)
+                self.assertEqual((o.boyut, o.alt, o.ust, o.yaklasik), ("tarih", 2000 - int(o.ifade), 2000 - int(o.ifade), False))
+        # dönem eki ya da "yılında" olmayan dört haneli sayı yıl sayılmaz; 2030 sonrası da
+        self.assertEqual(self.olgular("Kitap 1453 sayfadır. Sınıfta 1500 kişi var. Tahmin 2203 yılında.", yalin_yillar=True), [])
+
+    def test_era_ifadesi_iki_kez_sayilmaz(self):
+        o, = self.olgular("Malazgirt Savaşı MS 1071 yılında yapıldı.", yalin_yillar=True)
+        self.assertEqual(o.ifade, "MS 1071")
+
+    def test_ayni_varlik_farkli_yil_aday_celisir(self):
+        sonuc = TutarlilikAnalizoru(yalin_yillar=True).incele([
+            paragraf("İstanbul 1453 yılında fethedildi.", 10), paragraf("İstanbul 1435 yılında fethedildi.", 20)])
+        b, = sonuc.bulgular
+        self.assertEqual({b.ifade, b.ilgili_ifade}, {"1453", "1435"})  # Bulgu.ifade / ilgili_ifade
+
+
 if __name__ == "__main__":
     unittest.main()
