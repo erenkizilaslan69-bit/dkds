@@ -22,7 +22,7 @@ from . import degerlendirme as d
 from .analiz.okunabilirlik import (
     Birim, OkunabilirlikAnalizoru, _birim, atesman_duzeyi, cumlelere_ayir, kelimeleri_bul, sayi_yaz,
 )
-from .analiz.tutarlilik import TutarlilikAnalizoru
+from .analiz.tutarlilik import TutarlilikAnalizoru, celisiyor_mu, eslestir
 from .analiz.ulusal_metin import ulusal_metin_sayfalari
 from .analiz.yazim import YazimAnalizoru, _kelimeler, denetlenen_paragraflar
 from .models import Bulgu, Paragraf
@@ -77,6 +77,7 @@ class Denetim:
     vurgular: list[Vurgu] = field(default_factory=list)
     atesman: dict | None = None  # puan, duzey, p10, ortanca, kelime, yorum
     sure: float = 0.0
+    notlar: list[str] = field(default_factory=list)  # tarih/sayı değişti ama bulgu çıkmadıysa nedeni (bilgi kutusu)
     bulgular: list[Bulgu] = field(default_factory=list)  # yazım + okunabilirlik + tutarlılık (eşleştirme için)
 
 
@@ -179,7 +180,7 @@ def _okunabilirlik(baglam: KitapBaglami, p: Paragraf, metin: str):
     return bilgi, bulgu
 
 
-def _tutarlilik(baglam: KitapBaglami, p: Paragraf, metin: str) -> tuple[list[Bulgu], list]:
+def _tutarlilik(baglam: KitapBaglami, p: Paragraf, metin: str):
     """Düzenlenmiş paragraf kitabın yerine konarak yeniden karşılaştırılır; paragrafa değen YENİ bulgular döner."""
     degisik = [Paragraf(sayfa=q.sayfa, paragraf=q.paragraf, metin=metin, konum=q.konum, tur=q.tur)
                if (q.sayfa, q.paragraf) == (p.sayfa, p.paragraf) else q for q in baglam.paragraflar]
@@ -189,7 +190,65 @@ def _tutarlilik(baglam: KitapBaglami, p: Paragraf, metin: str) -> tuple[list[Bul
                 if kimlik in ((b.sayfa, b.paragraf), (b.ilgili_sayfa, b.ilgili_paragraf))
                 and _bulgu_anahtari(b) not in baglam.ozgun_tutarlilik_anahtarlari]
     belirsiz = [x for x in sonuc.belirsizler if kimlik in ((x.a.sayfa, x.a.paragraf), (x.b.sayfa, x.b.paragraf))]
-    return bulgular, belirsiz
+    return bulgular, belirsiz, sonuc
+
+
+KAYNAK_YOK = ("Bu bilgi kitabın başka bir yerinde geçmiyor; karşılaştırılacak kaynak yok. "
+              "Tutarlılık denetimi yalnızca kitap içi çelişkileri bulur.")
+BELIRSIZ_NOTU = "Bu değişiklik belirsiz bulundu; ileride yapay zekâ (LLM) desteğiyle değerlendirilecek."
+
+
+def _degisen_olgu_notlari(baglam: KitapBaglami, p: Paragraf, sonuc, bulgular: list[Bulgu], belirsiz: list) -> list[str]:
+    """Kullanıcının değiştirdiği tarih/sayı için tutarlılık bulgusu çıkmadıysa nedenini açıklayan notlar."""
+    kimlik = (p.sayfa, p.paragraf)
+    once = Counter(o.ifade for o in baglam.olgular if (o.sayfa, o.paragraf) == kimlik)
+    sonra = [o for o in sonuc.olgular if (o.sayfa, o.paragraf) == kimlik]
+    kalan = Counter(once)
+    yeni = []
+    for o in sonra:
+        if kalan[o.ifade] > 0:
+            kalan[o.ifade] -= 1
+        else:
+            yeni.append(o)
+    kaybolan = [i for i, n in kalan.items() for _ in range(n)]
+    raporlanan = {b.ifade for b in bulgular if (b.sayfa, b.paragraf) == kimlik} | \
+                 {b.ilgili_ifade for b in bulgular if (b.ilgili_sayfa, b.ilgili_paragraf) == kimlik}
+    belirsiz_ifadeler = {o.ifade for x in belirsiz for o in (x.a, x.b) if (o.sayfa, o.paragraf) == kimlik}
+    notlar: list[str] = []
+    for o in yeni:
+        etiket = f"«{o.ifade}»: "
+        if o.ifade in raporlanan:
+            continue
+        if o.ifade in belirsiz_ifadeler:
+            notlar.append(etiket + BELIRSIZ_NOTU)
+            continue
+        if not o.varlik:
+            notlar.append(etiket + "Cümlede bu bilginin hangi varlığa ait olduğu (özel isim) bulunamadığı için karşılaştırılamadı.")
+            continue
+        digerleri = [k for k in sonuc.olgular if k.boyut == o.boyut and (k.sayfa, k.paragraf) != kimlik
+                     and (k.anahtar == o.anahtar or set(k.anahtarlar) & set(o.anahtarlar))]
+        # farklı nicelik türleri (dönme / dolanma gibi) aynı bilgi sayılmaz: kaynak yok demektir
+        digerleri = [k for k in digerleri if not (k.tur and o.tur and k.tur != o.tur)]
+        if not digerleri:
+            notlar.append(etiket + KAYNAK_YOK)
+            continue
+        tutarli = [k for k in digerleri if not celisiyor_mu(o, k)]
+        if tutarli:
+            k = tutarli[0]
+            notlar.append(etiket + f"Kitabın {k.sayfa}. sayfasındaki «{k.ifade}» ile tutarlı (fark yok ya da yuvarlama "
+                                   "toleransı içinde); çelişki yok.")
+            continue
+        siniflar = [eslestir(o, k) for k in digerleri]
+        if any(sinif == "belirsiz" for sinif, _ in siniflar):
+            notlar.append(etiket + BELIRSIZ_NOTU)
+        else:
+            k = digerleri[0]
+            notlar.append(etiket + f"Kitaptaki «{k.ifade}» (s.{k.sayfa}) farklı bir nicelik olarak sınıflandı "
+                                   f"({siniflar[0][1]}); çelişki sayılmadı.")
+    if kaybolan and not yeni:
+        notlar.append(f"«{kaybolan[0]}» değiştirildi ve artık tarih ya da ölçü olarak tanınmıyor (yıl 1000-2029 aralığında "
+                      "değil ya da ifade bozuldu); karşılaştırılamadı.")
+    return notlar
 
 
 def _bul(metin: str, aranan: str, kullanilan: Counter) -> tuple[int, int] | None:
@@ -225,7 +284,8 @@ def denetle(baglam: KitapBaglami, p: Paragraf, metin: str) -> Denetim:
         sonuc.bulgular.append(bulgu)
         sonuc.kartlar.append(Kart("okunabilirlik", bulgu.tur, bulgu.aciklama, bulgu.oneri, bulgu.guven))
 
-    tutarlilik, belirsiz = _tutarlilik(baglam, p, metin)
+    tutarlilik, belirsiz, tut_sonuc = _tutarlilik(baglam, p, metin)
+    sonuc.notlar = _degisen_olgu_notlari(baglam, p, tut_sonuc, tutarlilik, belirsiz) if metin != p.metin else []
     kimlik = (p.sayfa, p.paragraf)
     for b in tutarlilik:
         sonuc.bulgular.append(b)
@@ -316,6 +376,9 @@ def hata_skoru(baglam: KitapBaglami, p: Paragraf, hata: HataSonucu, denetim: Den
                 y.bulundu, y.sonuc = True, f"sınıf üstü (güven {b.guven:.2f})"
             elif y.kriter == "tutarlilik" and b.kriter == "tutarlilik":
                 y.bulundu, y.sonuc = True, f"{b.tur} (güven {b.guven:.2f})"
+    for y in hata.yerlestirmeler:
+        if not y.bulundu:
+            y.sonuc = kacma_nedeni(y, denetim)
     kullanilan: Counter = Counter()
     hata.vurgular = []
     for y in hata.yerlestirmeler:
@@ -325,6 +388,19 @@ def hata_skoru(baglam: KitapBaglami, p: Paragraf, hata: HataSonucu, denetim: Den
         if konum:
             hata.vurgular.append(Vurgu(*konum, "bulundu" if y.bulundu else "kacti", y.sonuc or "bulunamadı"))
     return hata.yerlestirmeler
+
+
+def kacma_nedeni(y: d.Yerlestirme, denetim: Denetim) -> str:
+    """Kaçan yerleştirme için skor tablosundaki açıklama."""
+    if y.kriter == "yazim" and "geçerli kelime oldu" in y.notlar:
+        return "Kaçtı – geçerli bir kelime oluştu"
+    if y.tur == "kelime_tekrari":
+        return "Kaçtı – içerik sözcüğü tekrarı ikilemeden ayırt edilemez (yalnızca bağlaç ve yüklem ekli tekrar bulunur)"
+    if y.kriter == "tutarlilik":
+        return "Kaçtı – " + (denetim.notlar[0].split(": ", 1)[-1] if denetim.notlar else "kitapta karşılaştırılacak çelişen değer bulunamadı")
+    if y.kriter == "okunabilirlik":
+        return "Kaçtı – Ateşman puanı sınıf eşiğinin altına düşmedi"
+    return "Kaçtı – bulgu üretilmedi"
 
 
 def skor_metni(yerlestirmeler: list[d.Yerlestirme]) -> str:

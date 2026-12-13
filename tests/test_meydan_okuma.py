@@ -202,5 +202,66 @@ class DisaAcikTest(unittest.TestCase):
         self.assertEqual(sorted(o.sayfa for o in acik.olgular if o.ifade == "1453"), [10, 20])
 
 
+@unittest.skipIf(fitz is None, "PyMuPDF kurulu değil")
+class DegisenOlguNotuTest(unittest.TestCase):
+    """Tarih/sayı değişti ama tutarlılık bulgusu çıkmadıysa sessiz kalınmaz: neden bilgi notu olarak söylenir."""
+
+    VENUS = ("Venüs’ün yüzey sıcaklığı yaklaşık 460 °C’dir ve bu yüzden gezegen çok sıcak bir yer olarak bilinir. "
+             "Bilim insanları bu gezegeni uzay araçlarıyla yıllardır incelemektedir.")
+    AY_1 = "Sınıfta herkes bu etkinlikte Ay’ı 30 gün boyunca gözlemleyip kayıt tutar ve sonuçları arkadaşlarıyla paylaşır."
+    AY_2 = "Ay’ın dönme hareketi yaklaşık 27 gün sürer ve bu süre boyunca Ay hep aynı yüzünü gösterir."
+    UZAK_1 = "Ay’ın Dünya’ya uzaklığı yaklaşık 384.400 km’dir ve bu uzaklık yıl boyunca çok az değişir."
+    UZAK_2 = "Astronotlar Ay’ın Dünya’ya uzaklığı olan 384.400 km’yi yolculuk planlarında dikkate alırlar."
+
+    @classmethod
+    def setUpClass(cls):
+        cls.paragraflar = ornek_paragraflar() + [p(40, 1, cls.VENUS), p(50, 1, cls.AY_1), p(51, 1, cls.AY_2),
+                                                 p(60, 1, cls.UZAK_1), p(61, 1, cls.UZAK_2)]
+        cls.baglam = md.baglam_olustur("ornek", cls.paragraflar, 5, YazimAnalizoru())
+
+    def notlar(self, sayfa, eski, yeni):
+        par = next(q for q in self.baglam.paragraflar if q.sayfa == sayfa)
+        return md.denetle(self.baglam, par, par.metin.replace(eski, yeni)).notlar
+
+    def test_kaynak_yok(self):
+        notlar = self.notlar(40, "460", "480")
+        self.assertEqual(len(notlar), 1)
+        self.assertIn("480", notlar[0].split(":")[0])  # not, değiştirilen ifadeyi anar
+        self.assertIn("Bu bilgi kitabın başka bir yerinde geçmiyor; karşılaştırılacak kaynak yok. "
+                      "Tutarlılık denetimi yalnızca kitap içi çelişkileri bulur.", notlar[0])
+
+    def test_belirsiz(self):
+        notlar = self.notlar(50, "30 gün", "36 gün")
+        self.assertEqual(len(notlar), 1)
+        self.assertIn("Bu değişiklik belirsiz bulundu; ileride yapay zekâ (LLM) desteğiyle değerlendirilecek.", notlar[0])
+
+    def test_toleransi_icinde_tutarli(self):
+        notlar = self.notlar(60, "384.400", "384.600")
+        self.assertEqual(len(notlar), 1)
+        self.assertIn("ile tutarlı", notlar[0])
+
+    def test_tanınmayan_tarih(self):
+        notlar = self.notlar(10, "1453", "2203")
+        self.assertEqual(len(notlar), 1)
+        self.assertIn("artık tarih ya da ölçü olarak tanınmıyor", notlar[0])
+
+    def test_bulgu_cikinca_not_yok_ve_degismeyen_metinde_not_yok(self):
+        self.assertEqual(self.notlar(10, "1453", "1435"), [])  # bulgu çıktı: ayrıca açıklama gerekmez
+        self.assertEqual(self.notlar(10, "fethetti", "fethetti"), [])
+        self.assertEqual(self.notlar(10, "ordusu", "ordsu"), [])  # yazım değişikliği tutarlılık notu üretmez
+
+    def test_gecerli_kelime_olusan_harf_silme_skorda_aciklanir(self):
+        metin = "Bu iki kasaba birbirine yolla bağlı olduğu için insanlar her gün birbirini ziyaret edebilirler ve alışveriş yaparlar."
+        par = p(70, 1, metin)
+        baglam = md.baglam_olustur("ornek", ornek_paragraflar() + [par], 5, YazimAnalizoru())
+        yerlestirme = md.d.Yerlestirme("ornek", "yazim", "harf_silme", 70, 1, "bağlı", "bağı", notlar=["geçerli kelime oldu"])
+        hata = md.HataSonucu(metin.replace("bağlı", "bağı"), [yerlestirme])
+        denetim = md.denetle(baglam, par, hata.metin)
+        md.hata_skoru(baglam, par, hata, denetim)
+        self.assertFalse(yerlestirme.bulundu)
+        self.assertEqual(yerlestirme.sonuc, "Kaçtı – geçerli bir kelime oluştu")
+        self.assertEqual(md.skor_metni(hata.yerlestirmeler), "Yerleştirilen 1 hatadan 0 tanesi bulundu.")
+
+
 if __name__ == "__main__":
     unittest.main()
