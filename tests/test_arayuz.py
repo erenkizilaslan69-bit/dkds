@@ -102,7 +102,7 @@ class PanelAkisiTest(unittest.TestCase):
                          ["🏠 Genel Bakış", "📊 Özet", "🔎 Bulgular", "⭐ Öne çıkan bulgular", "🎯 Canlı Meydan Okuma"])
         self.assertEqual(at.title[0].value, "DKDS – Ders Kitabı Denetim Sistemi")
         genel = self.metinler(at)  # Genel Bakış: büyük sayılar, akış ve yönlendirme kutusu
-        for parca in ("Analiz edilen kitap", "Toplam sayfa", "Toplam bulgu", "Yanlış alarm oranı", "Canlı Meydan Okuma'yı deneyin"):
+        for parca in ("Analiz edilen kitap", "Toplam sayfa", "Toplam bulgu", "Test setinde yanlış alarm", "Canlı Meydan Okuma'yı deneyin"):
             self.assertIn(parca, genel)
         basliklar = [h.value for h in at.subheader]
         for baslik in ("Başarı ölçümü", "Bulguların kriterlere dağılımı", "Sistem nasıl çalışır"):

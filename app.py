@@ -478,7 +478,7 @@ def genel_bakis_sekmesi() -> None:
         _buyuk_sayi("Analiz edilen kitap", _sayi(ist["kitap"]), "ders kitabı PDF'i"),
         _buyuk_sayi("Toplam sayfa", _sayi(ist["sayfa"]), "metni çıkarılıp denetlendi"),
         _buyuk_sayi("Toplam bulgu", _sayi(ist["bulgu"]), f"varsayılan süzgeçte; ham {_sayi(ist['ham_bulgu'])}"),
-        _buyuk_sayi("Yanlış alarm oranı", alarm, "hata yerleştirilmiş test setinde" if deg else "değerlendirme sonucu yok"),
+        _buyuk_sayi("Test setinde yanlış alarm", alarm, "Yapay hata yerleştirilen metinlerde ölçülmüştür." if deg else "değerlendirme sonucu yok"),
     ]
     st.markdown('<div style="display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 18px">' + "".join(kutular) + "</div>",
                 unsafe_allow_html=True)
@@ -490,6 +490,9 @@ def genel_bakis_sekmesi() -> None:
             satirlar = [(x["ad"], x["oran"], "#2e9e5b" if x["oran"] >= 70 else "#e0a030" if x["oran"] >= 40 else "#d9534f",
                          f"%{x['oran']:.0f} ({x['bulunan']}/{x['yerlestirilen']})") for x in deg["satirlar"]]
             st.markdown(_cubuklar(satirlar), unsafe_allow_html=True)
+            if any(x["tur"] == "kelime_tekrari" for x in deg["satirlar"]):
+                st.caption("**Kelime tekrarı:** İçerik sözcüğü tekrarları (ör. 'yavaş yavaş') ikilemelerle karışmaması için bilerek "
+                           "işaretlenmez; yalnızca 've ve' gibi tekrarlar ile yüklem tekrarları aranır.")
             toplam = deg["bulunan"] / deg["yerlestirilen"] * 100 if deg["yerlestirilen"] else 0
             tarih = f", {deg['tarih']}" if deg.get("tarih") else ""
             st.caption(f"Bilinen yerlere yapay hata konulan kopya metinlerde bulunma oranı (toplam %{toplam:.0f}; "
