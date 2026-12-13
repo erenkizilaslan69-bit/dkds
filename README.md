@@ -32,6 +32,7 @@ PDF ─► Metin çıkarma ─► Temizleme ─► Analizörler ─► Bulgular 
 | `dkds/analiz/okunabilirlik.py` | Okunabilirlik analizörü: cümle ayırma, Ateşman ve Bezirci-Yılmaz formülleri, sınıf referansıyla karşılaştırma |
 | `dkds/analiz/tutarlilik.py` | Tutarlılık analizörü: tarih ve birimli sayısal olguları varlık + nicelik türü + bağlamla eşleştirip farklı sayfalardaki çelişkileri aday çelişki, emin olunamayanları belirsiz olarak raporlar |
 | `dkds/analiz/sayilar.py` | Yazıyla sayılar ("yirmi dört"), sayı + birim ifadeleri (saat, km, °C, kg, N, %), ortak tabana çevirme |
+| `dkds/meydan_okuma.py` | Canlı meydan okuma: tek paragrafı mevcut analizörlerle denetleme, rastgele hata yerleştirme ve skor |
 | `dkds/rapor.py` | Kitap denetim raporu (PDF): kapak, özet, sayfa kırpıntılı bulgular, yöntem ve sınırlamalar; gömülü TTF yazı tipi |
 | `dkds/degerlendirme.py` | Hata yerleştirilmiş test seti: tohumlu hata yerleştirme, duyarlılık ve yanlış alarm ölçümü |
 | `dkds/is_akisi.py`, `dkds/panel.py`, `dkds/one_cikan.py`, `app.py` | Tam analiz iş akışı (CLI ve panel ortak), panelin Streamlit'ten bağımsız işlevleri (süzme, sayfa işaretleme, CSV/Excel), sunum için öne çıkan bulgular, Streamlit demo paneli |
@@ -137,6 +138,16 @@ tür, en düşük güven; «olası metin çıkarma sorunu» türleri varsayılan
 sayfa görüntüsünde bulgu kırmızı kutuyla işaretlenir; tutarlılık bulgularında çelişen diğer sayfa yan yana açılır.
 **Öne çıkan bulgular** sekmesi sunum için doğrulanmış örnekleri tek tıkla açar. Tablo CSV ya da Excel olarak indirilir.
 Panel testleri: `python -m unittest tests.test_arayuz tests.test_panel` (Streamlit `AppTest`).
+
+## Canlı meydan okuma (panel)
+
+Panelde **🎯 Canlı Meydan Okuma** sekmesi: bir kitaptan rastgele uygun paragraf gelir («Başka paragraf getir», «Tarih/sayı
+içeren paragraf» seçeneği), metin düzenlenir ve **Denetle** ile yalnızca bu metin saniyenin altında denetlenir (kitap yeniden
+analiz edilmez). Yazım (kurallar + Zeyrek), okunabilirlik (Ateşman ve sınıf referansı) ve tutarlılık (metindeki tarih/sayı
+kitabın geri kalanıyla karşılaştırılır: «Kitabın 21. sayfasında «1453» yazıyor; burada «1435».») sonuçları metin içinde renkli
+vurgu ve bulgu kartları olarak gösterilir. **🎲 Rastgele hata yerleştir** paragrafa değerlendirme setindeki yerleştiricilerle 3-5
+hata koyar ve «Yerleştirilen 5 hatadan 4 tanesi bulundu» tablosunu (bulunan yeşil, kaçan kırmızı) verir. Kitabın paragrafları ilk
+seçimde PDF'ten okunup `cikti\<kitap>_meydan.json` önbelleğine yazılır. Mantık `dkds/meydan_okuma.py`.
 
 ## Denetim raporu (PDF)
 

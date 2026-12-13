@@ -419,6 +419,19 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
 - **Tutarlılık eşikten muaf** (`panel.ESIKTEN_MUAF_KRITERLER`): Çatalhöyük çelişkisinin güveni 0,45 (yuvarlama sınırı) olduğu için
   varsayılan 0,5 süzgecinde tabloda, özette ve raporda gizli kalıyordu. Tutarlılık aday çelişkileri varsayılan ya da daha düşük
   eşikte güvenden bağımsız görünür; kullanıcı eşiği yükseltirse onlara da uygulanır.
+- **Canlı meydan okuma** (`dkds/meydan_okuma.py`, panelde 4. sekme): sunumda hocanın yazdığı hataları canlı bulmak için. Kitap
+  bağlamı bir kez kurulur (paragraflar `cikti\<kitap>_meydan.json` önbelleğinden, yoksa PDF'ten; kopya katman sayfaları, kitap
+  kelime sıklıkları, tutarlılık olguları): fen5 ve sosyal5'te 0,2-3,4 sn. Denetim (0,1-0,25 sn): yazım `paragraf_incele` +
+  alan terimi kuralı (güven ≥ 0,5, çıkarım türü yok); okunabilirlik metni tek birim sayar (Ateşman, sınıf referansı %10 sınırı;
+  < 40 kelime ise «kısa metin» notu); tutarlılık düzenlenmiş paragrafı kitabın yerine koyup `TutarlilikAnalizoru.incele`'yi
+  yeniden çalıştırır ve yalnızca paragrafa değen, özgün kitapta olmayan bulguları gösterir (Bulgu'ya `ifade`/`ilgili_ifade`
+  eklendi: «Kitabın X. sayfasında «…» yazıyor»). **Yalın yıllar** ("1453 yılında", "1881'de"; 1000-2029, MS sayılır)
+  `TutarlilikAnalizoru(yalin_yillar=True)` ile açılır, ana analizde KAPALI: açıkken altı kitapta 2 yeni sahte aday çıkıyor (fen7
+  "Türksat" 2024 ↔ 1994: farklı uydular; sosyal5 "Hattuşa" 2001 ↔ 1986: UNESCO listesi ↔ kazı) çünkü aynı varlığın birçok
+  olayı oluyor; canlı sayfada özgün kitaptaki bu çelişkiler zaten «mevcut» sayıldığı için gösterilmez. Sınır: dört haneli sayı
+  1000-2029 dışına çıkarsa (2023 → 2203) yıl sayılmaz, bulgu da çıkmaz. Rastgele hata yerleştirme `degerlendirme.py` işlevlerini
+  kullanır (3-5 hata: 6 yazım türü, tarih/sayı %20, ≥ 4 cümleli paragrafta üçerli cümle birleştirme; birleştirme varsa
+  «küçük harfle cümle» atlanır); skor yerleştirmelerin bulunup bulunmadığını eşleştirir.
 - Süzgeç araçlarının anahtarı kitaba özeldir (`f_tur_<kitap>`): aynı anahtarla kitap değişince tarayıcı önceki kitabın seçili
   türlerini gösteriyordu.
 - Yazım «bilinmeyen kelime» ek sözlüğü: TDK (sozluk.gov.tr/gts?ara=SÖZCÜK, istemci `User-Agent` ister, ara sıra boş yanıt döner;
