@@ -26,7 +26,7 @@ TUR_ADLARI = {
     "sayisal_celiski": "Sayısal çelişki", "sinif_ustu": "Sınıf düzeyinin üstünde",
     "noktalama_oncesi_bosluk": "Noktalama öncesi boşluk", "noktalama_sonrasi_bosluk": "Noktalama sonrası boşluk",
     "kucuk_harfle_cumle": "Cümle küçük harfle başlıyor", "sik_yanlis": "Sık yapılan yazım yanlışı",
-    "bosluklu_tire": "Boşluklu tire",
+    "bosluklu_tire": "Boşluklu tire", "belirsiz": "Emin olunamadı (LLM'e gider)",
 }
 # Metin çıkarma hatasından kaynaklanması olası bulgu türleri: varsayılan olarak gizlenir
 CIKARIM_TURLERI = ("cikarim_sorunu", "karakter_kaybi")

@@ -1,0 +1,357 @@
+"""Canlı meydan okuma: tek bir paragrafı mevcut analizörlerle saniyeler içinde denetler.
+
+Sunumda hocanın kendi yazdığı hataları sistemin canlı bulması için. Tüm kitabı yeniden analiz etmez:
+- Yazım: `YazimAnalizoru.paragraf_incele` (kurallar + Zeyrek), kitabın kelime sıklıklarıyla.
+- Okunabilirlik: metnin Ateşman puanı ve sınıf referansına göre yorumu (tek birim olarak).
+- Tutarlılık: düzenlenmiş paragraf kitabın yerine konup kitap olguları yeniden karşılaştırılır (yalın yıllar da açık:
+  "1453" → "1435" bulunur); yalnızca bu paragrafa değen YENİ bulgular gösterilir.
+Rastgele hata yerleştirme `degerlendirme.py`'deki yerleştirme işlevlerini kullanır ve bulunan/kaçan skoru verir.
+"""
+from __future__ import annotations
+
+import html
+import json
+import random
+import re
+import time
+from collections import Counter
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from . import degerlendirme as d
+from .analiz.okunabilirlik import (
+    Birim, OkunabilirlikAnalizoru, _birim, atesman_duzeyi, cumlelere_ayir, kelimeleri_bul, sayi_yaz,
+)
+from .analiz.tutarlilik import TutarlilikAnalizoru
+from .analiz.ulusal_metin import ulusal_metin_sayfalari
+from .analiz.yazim import YazimAnalizoru, _kelimeler, denetlenen_paragraflar
+from .models import Bulgu, Paragraf
+
+EN_AZ_KELIME = 25
+EN_COK_KELIME = 110
+HATA_SAYISI = (3, 5)  # rastgele yerleştirilen hata sayısı (alt, üst)
+KISA_METIN_KELIME = 40  # ana analizde bundan kısa paragraflar komşularıyla birleştirilir
+RENKLER = {"yazim": "#ffd54f", "tutarlilik": "#ce93d8", "okunabilirlik": "#90caf9", "bulundu": "#a5d6a7", "kacti": "#ef9a9a"}
+
+
+@dataclass
+class KitapBaglami:
+    """Bir kitabın canlı denetim için hazırlanmış hâli (bir kez kurulur, çok kez kullanılır)."""
+
+    kitap: str
+    sinif: int | None
+    paragraflar: list[Paragraf]
+    yazim: YazimAnalizoru
+    tutarlilik: TutarlilikAnalizoru
+    ozgun_tutarlilik_anahtarlari: set
+    olgular: list  # özgün metindeki tutarlılık olguları
+    okunabilirlik: OkunabilirlikAnalizoru | None
+    kitap_oks: float
+    uygun: list[Paragraf]  # rastgele getirilebilir paragraflar
+    olgulu: list[Paragraf]  # tarih/sayı içeren ve aynı olgusu başka sayfada da geçen paragraflar
+
+
+@dataclass
+class Vurgu:
+    bas: int
+    son: int
+    tur: str  # yazim | tutarlilik | okunabilirlik | bulundu | kacti
+    not_: str = ""
+
+
+@dataclass
+class Kart:
+    kriter: str
+    tur: str
+    aciklama: str
+    oneri: str | None
+    guven: float | None
+    sorunlu: str = ""
+    ek: str = ""  # ör. "Kitabın 112. sayfasında «MÖ 7500» yazıyor"
+
+
+@dataclass
+class Denetim:
+    metin: str
+    kartlar: list[Kart] = field(default_factory=list)
+    vurgular: list[Vurgu] = field(default_factory=list)
+    atesman: dict | None = None  # puan, duzey, p10, ortanca, kelime, yorum
+    sure: float = 0.0
+    bulgular: list[Bulgu] = field(default_factory=list)  # yazım + okunabilirlik + tutarlılık (eşleştirme için)
+
+
+# ------------------------------------------------------------------ bağlam
+
+
+def paragraflari_oku(kitap: str, pdf_yolu: Path, onbellek: Path | None = None) -> tuple[list[Paragraf], list[int]]:
+    """Kitabın paragrafları ve kopya katmanlı sayfaları. `onbellek` klasörüne JSON yazılır (PDF'ten yeniyse okunur):
+    PDF'i yeniden çıkarmak yaklaşık yarım dakika sürer, önbellekle ilk seçimden sonra anında açılır."""
+    from .cikarim import pdf_oku
+
+    pdf_yolu = Path(pdf_yolu)
+    dosya = Path(onbellek) / f"{kitap}_meydan.json" if onbellek else None
+    if dosya and dosya.exists() and dosya.stat().st_mtime >= pdf_yolu.stat().st_mtime:
+        try:
+            veri = json.loads(dosya.read_text(encoding="utf-8"))
+            return [Paragraf(**{**p, "konum": tuple(p["konum"])}) for p in veri["paragraflar"]], veri["kopya"]
+        except (ValueError, KeyError, TypeError):
+            pass
+    sonuc = pdf_oku(pdf_yolu, ocr=False)
+    if dosya:
+        dosya.parent.mkdir(parents=True, exist_ok=True)
+        dosya.write_text(json.dumps({"paragraflar": [p.__dict__ for p in sonuc.paragraflar],
+                                     "kopya": sonuc.kopya_katman_sayfalari}, ensure_ascii=False), encoding="utf-8")
+    return sonuc.paragraflar, sonuc.kopya_katman_sayfalari
+
+
+def baglam_olustur(kitap: str, paragraflar: list[Paragraf], sinif: int | None, yazim: YazimAnalizoru | None = None,
+                   bulgulu_paragraflar: set[tuple[int, int]] = frozenset(), kopya_sayfalari=()) -> KitapBaglami:
+    """Kitap paragraflarından canlı denetim bağlamı kurar (tutarlılık olguları ve okunabilirlik özeti hesaplanır)."""
+    yazim = yazim or YazimAnalizoru()
+    denetlenen = denetlenen_paragraflar(paragraflar)
+    yazim._kitap_kelimeleri = Counter(k for p in denetlenen for k in _kelimeler(p.metin))
+    tutarlilik = TutarlilikAnalizoru(yalin_yillar=True)
+    sonuc = tutarlilik.incele(paragraflar)
+    anahtarlar = {_bulgu_anahtari(b) for b in sonuc.bulgular}
+    sayfalar: dict[tuple, set] = {}
+    for o in sonuc.olgular:
+        if o.varlik and o.alt == o.ust:
+            sayfalar.setdefault((o.anahtar, o.boyut), set()).add(o.sayfa)
+    olgulu_kimlik = {(o.sayfa, o.paragraf) for o in sonuc.olgular
+                     if o.varlik and o.alt == o.ust and len(sayfalar[(o.anahtar, o.boyut)]) >= 2}
+    oku = kitap_oks = None
+    if sinif:
+        oku = OkunabilirlikAnalizoru(sinif)
+        ozet = oku.incele(paragraflar, kopya_sayfalari).ozet
+        kitap_oks = ozet.get("ortalama_cumle_uzunlugu", 0.0)
+    ulusal = ulusal_metin_sayfalari(paragraflar)
+    uygun = [p for p in denetlenen if p.tur == "govde" and p.sayfa not in ulusal
+             and EN_AZ_KELIME <= len(p.metin.split()) <= EN_COK_KELIME and len(cumlelere_ayir(p.metin)) >= 2
+             and (p.sayfa, p.paragraf) not in bulgulu_paragraflar]
+    olgulu = [p for p in uygun if (p.sayfa, p.paragraf) in olgulu_kimlik]
+    return KitapBaglami(kitap, sinif, paragraflar, yazim, tutarlilik, anahtarlar, sonuc.olgular, oku,
+                        kitap_oks or 0.0, uygun, olgulu)
+
+
+def _bulgu_anahtari(b: Bulgu) -> tuple:
+    return (b.sayfa, b.paragraf, b.ilgili_sayfa, b.ilgili_paragraf, b.tur)
+
+
+def rastgele_paragraf(baglam: KitapBaglami, rng: random.Random, olgulu: bool = False, haric: tuple | None = None) -> Paragraf:
+    """Rastgele uygun paragraf; `olgulu`: tarih/sayı içeren (tutarlılık denenebilen) paragraf. `haric`: (sayfa, paragraf)."""
+    havuz = baglam.olgulu if olgulu and baglam.olgulu else baglam.uygun
+    adaylar = [p for p in havuz if (p.sayfa, p.paragraf) != haric] or havuz
+    if not adaylar:
+        raise ValueError("Bu kitapta canlı denetim için uygun paragraf yok")
+    return rng.choice(adaylar)
+
+
+# ------------------------------------------------------------------ denetim
+
+
+def _yazim_bulgulari(baglam: KitapBaglami, p: Paragraf, metin: str) -> list[Bulgu]:
+    yeni = Paragraf(sayfa=p.sayfa, paragraf=p.paragraf, metin=metin, konum=p.konum, tur="govde")
+    bulgular = baglam.yazim.paragraf_incele(yeni)
+    baglam.yazim._alan_terimlerini_isaretle(bulgular)
+    return [b for b in bulgular if b.guven >= 0.5 and b.tur not in ("karakter_kaybi", "cikarim_sorunu")]
+
+
+def _okunabilirlik(baglam: KitapBaglami, p: Paragraf, metin: str):
+    """(bilgi sözlüğü, bulgu ya da None). Metin tek birim olarak değerlendirilir."""
+    if baglam.okunabilirlik is None:
+        return None, None
+    birim: Birim = _birim(p.sayfa, [Paragraf(sayfa=p.sayfa, paragraf=p.paragraf, metin=metin, konum=p.konum)])
+    if not birim.metrikler.hazir:
+        return None, None
+    esik = baglam.okunabilirlik.esik_belirle([birim])
+    puan = birim.metrikler.atesman
+    kelime = len(kelimeleri_bul(metin))
+    bilgi = {"puan": puan, "duzey": atesman_duzeyi(puan), "p10": esik.p10, "ortanca": esik.ortanca, "kelime": kelime,
+             "oks": birim.metrikler.ortalama_cumle_uzunlugu, "sinif": baglam.sinif}
+    zor = puan < esik.p10
+    bilgi["yorum"] = (f"Ateşman {sayi_yaz(puan)}: {baglam.sinif}. sınıf kitaplarındaki paragrafların %90'ından daha zor "
+                      f"(sınır {sayi_yaz(esik.p10)}, ortanca {sayi_yaz(esik.ortanca)})." if zor else
+                      f"Ateşman {sayi_yaz(puan)}: {baglam.sinif}. sınıf için normal aralıkta "
+                      f"(sınır {sayi_yaz(esik.p10)}, ortanca {sayi_yaz(esik.ortanca)}).")
+    if kelime < KISA_METIN_KELIME:
+        bilgi["yorum"] += f" Metin kısa ({kelime} kelime); kitap analizinde komşu paragraflarla birleştirilirdi."
+    bulgu = baglam.okunabilirlik._bulgu(birim, esik, baglam.kitap_oks) if zor else None
+    return bilgi, bulgu
+
+
+def _tutarlilik(baglam: KitapBaglami, p: Paragraf, metin: str) -> tuple[list[Bulgu], list]:
+    """Düzenlenmiş paragraf kitabın yerine konarak yeniden karşılaştırılır; paragrafa değen YENİ bulgular döner."""
+    degisik = [Paragraf(sayfa=q.sayfa, paragraf=q.paragraf, metin=metin, konum=q.konum, tur=q.tur)
+               if (q.sayfa, q.paragraf) == (p.sayfa, p.paragraf) else q for q in baglam.paragraflar]
+    sonuc = baglam.tutarlilik.incele(degisik)
+    kimlik = (p.sayfa, p.paragraf)
+    bulgular = [b for b in sonuc.bulgular
+                if kimlik in ((b.sayfa, b.paragraf), (b.ilgili_sayfa, b.ilgili_paragraf))
+                and _bulgu_anahtari(b) not in baglam.ozgun_tutarlilik_anahtarlari]
+    belirsiz = [x for x in sonuc.belirsizler if kimlik in ((x.a.sayfa, x.a.paragraf), (x.b.sayfa, x.b.paragraf))]
+    return bulgular, belirsiz
+
+
+def _bul(metin: str, aranan: str, kullanilan: Counter) -> tuple[int, int] | None:
+    """`aranan` ifadenin sıradaki (daha önce vurgulanmamış) geçişinin konumu."""
+    if not aranan:
+        return None
+    sira = kullanilan[aranan]
+    desen = re.compile((r"(?<!\w)" if aranan[0].isalnum() else "") + re.escape(aranan) + (r"(?!\w)" if aranan[-1].isalnum() else ""))
+    eslesmeler = list(desen.finditer(metin))
+    if not eslesmeler:
+        return None
+    m = eslesmeler[min(sira, len(eslesmeler) - 1)]
+    kullanilan[aranan] += 1
+    return m.start(), m.end()
+
+
+def denetle(baglam: KitapBaglami, p: Paragraf, metin: str) -> Denetim:
+    """Metni (paragrafın düzenlenmiş hâli) yazım, okunabilirlik ve tutarlılık açısından denetler."""
+    baslangic = time.time()
+    sonuc = Denetim(metin=metin)
+    kullanilan: Counter = Counter()
+
+    for b in sorted(_yazim_bulgulari(baglam, p, metin), key=lambda b: metin.find(b.sorunlu_metin)):
+        sonuc.bulgular.append(b)
+        konum = _bul(metin, b.sorunlu_metin, kullanilan)
+        if konum:
+            sonuc.vurgular.append(Vurgu(*konum, "yazim", b.aciklama))
+        sonuc.kartlar.append(Kart("yazim", b.tur, b.aciklama, b.oneri, b.guven, b.sorunlu_metin))
+
+    bilgi, bulgu = _okunabilirlik(baglam, p, metin)
+    sonuc.atesman = bilgi
+    if bulgu:
+        sonuc.bulgular.append(bulgu)
+        sonuc.kartlar.append(Kart("okunabilirlik", bulgu.tur, bulgu.aciklama, bulgu.oneri, bulgu.guven))
+
+    tutarlilik, belirsiz = _tutarlilik(baglam, p, metin)
+    kimlik = (p.sayfa, p.paragraf)
+    for b in tutarlilik:
+        sonuc.bulgular.append(b)
+        benim_ifadem, diger_ifade, diger_sayfa = ((b.ifade, b.ilgili_ifade, b.ilgili_sayfa)
+                                                  if (b.sayfa, b.paragraf) == kimlik else (b.ilgili_ifade, b.ifade, b.sayfa))
+        konum = _bul(metin, benim_ifadem or "", kullanilan)
+        if konum:
+            sonuc.vurgular.append(Vurgu(*konum, "tutarlilik", b.aciklama))
+        sonuc.kartlar.append(Kart("tutarlilik", b.tur, b.aciklama, b.oneri, b.guven, benim_ifadem or "",
+                                  f"Kitabın {diger_sayfa}. sayfasında «{diger_ifade}» yazıyor; burada «{benim_ifadem}»."))
+    for x in belirsiz:
+        sonuc.kartlar.append(Kart("tutarlilik", "belirsiz", f"«{x.varlik}» için {x.a.sayfa}. ve {x.b.sayfa}. sayfadaki değerler "
+                                  f"(«{x.a.ifade}», «{x.b.ifade}») farklı ama aynı nicelik olup olmadığı anlaşılamadı: {x.neden}.",
+                                  "Basılı sayfalarda kontrol edin.", None))
+    sonuc.sure = time.time() - baslangic
+    return sonuc
+
+
+# ------------------------------------------------------------------ rastgele hata yerleştirme
+
+
+@dataclass
+class HataSonucu:
+    metin: str
+    yerlestirmeler: list[d.Yerlestirme]
+    vurgular: list[Vurgu] = field(default_factory=list)  # yerleştirilen hatanın metindeki yeri (bulundu/kaçtı)
+
+
+def rastgele_hata_yerlestir(baglam: KitapBaglami, p: Paragraf, rng: random.Random, adet: int | None = None) -> HataSonucu:
+    """Paragrafın ÖZGÜN metnine 3-5 hata yerleştirir (degerlendirme.py işlevleriyle)."""
+    adet = adet or rng.randint(*HATA_SAYISI)
+    gecerli = baglam.yazim.morfoloji.gecerli_mi if baglam.yazim.morfoloji else None
+    metin = p.metin
+    yerlestirmeler: list[d.Yerlestirme] = []
+
+    def ekle(tur, kriter, once, sonra, notlar=()):
+        yerlestirmeler.append(d.Yerlestirme(baglam.kitap, kriter, tur, p.sayfa, p.paragraf, once, sonra, notlar=list(notlar)))
+
+    cumle_sayisi = len(cumlelere_ayir(metin))
+    turler = [t for t in d.YAZIM_TURLERI]
+    uzun = cumle_sayisi >= 4 and baglam.okunabilirlik is not None
+    if uzun:
+        turler.remove("kucuk_harfle_cumle")  # cümle birleştirme cümle başlarını değiştirir
+        yeni = d.cumleleri_birlestir(metin, 3)
+        if yeni:
+            ekle("uzun_cumle_uclu", "okunabilirlik", f"{cumle_sayisi} cümle", f"{len(cumlelere_ayir(yeni))} cümle")
+            metin = yeni
+    olgu = next((o for o in baglam.olgular if (o.sayfa, o.paragraf) == (p.sayfa, p.paragraf) and o.varlik and o.alt == o.ust
+                 and o.varlik_kaynagi == "cumle" and d._SAYI.search(o.ifade) and o.deger
+                 and any(q.anahtar == o.anahtar and q.boyut == o.boyut and q.sayfa != o.sayfa for q in baglam.olgular)), None)
+    if olgu is not None and not uzun:
+        yeni_cumle = d.olgu_cumlesini_degistir(olgu, d.CELISKI_ORANI)
+        if yeni_cumle and olgu.cumle in metin:
+            metin = metin.replace(olgu.cumle, yeni_cumle, 1)
+            ekle("tarih_sayi", "tutarlilik", olgu.ifade, _degisen_ifade(olgu, yeni_cumle), [olgu.varlik])
+    yazim_turleri = turler[:]
+    rng.shuffle(yazim_turleri)
+    hedef = max(adet - len(yerlestirmeler), 0)
+    for tur in yazim_turleri:
+        if hedef <= 0:
+            break
+        sonuc = d.yazim_hatasi_yerlestir(metin, tur, rng, gecerli)
+        if sonuc is None:
+            continue
+        yeni_metin, once, sonra, notlar = sonuc
+        metin = yeni_metin
+        ekle(tur, "yazim", once, sonra, notlar)
+        hedef -= 1
+    return HataSonucu(metin, yerlestirmeler)
+
+
+def _degisen_ifade(olgu, yeni_cumle: str) -> str:
+    """Yeni cümlede olgunun yerine geçen ifade (ör. «460.800 km»)."""
+    bas = olgu.cumle.find(olgu.ifade)
+    uzunluk = len(olgu.ifade) + len(yeni_cumle) - len(olgu.cumle)
+    return yeni_cumle[bas:bas + uzunluk]
+
+
+def hata_skoru(baglam: KitapBaglami, p: Paragraf, hata: HataSonucu, denetim: Denetim) -> list[d.Yerlestirme]:
+    """Yerleştirilen hataların bulunup bulunmadığını işaretler ve metindeki yerlerini renklendirir."""
+    for y in hata.yerlestirmeler:
+        y.bulundu = False
+    for y in hata.yerlestirmeler:
+        for b in denetim.bulgular:
+            if y.kriter == "yazim" and d._yazim_eslesir(y, b):
+                y.bulundu, y.sonuc = True, f"{b.tur} (güven {b.guven:.2f})"
+            elif y.kriter == "okunabilirlik" and b.kriter == "okunabilirlik" and b.tur == "sinif_ustu":
+                y.bulundu, y.sonuc = True, f"sınıf üstü (güven {b.guven:.2f})"
+            elif y.kriter == "tutarlilik" and b.kriter == "tutarlilik":
+                y.bulundu, y.sonuc = True, f"{b.tur} (güven {b.guven:.2f})"
+    kullanilan: Counter = Counter()
+    hata.vurgular = []
+    for y in hata.yerlestirmeler:
+        if y.kriter == "okunabilirlik":
+            continue
+        konum = _bul(denetim.metin, y.sonra, kullanilan)
+        if konum:
+            hata.vurgular.append(Vurgu(*konum, "bulundu" if y.bulundu else "kacti", y.sonuc or "bulunamadı"))
+    return hata.yerlestirmeler
+
+
+def skor_metni(yerlestirmeler: list[d.Yerlestirme]) -> str:
+    bulunan = sum(1 for y in yerlestirmeler if y.bulundu)
+    return f"Yerleştirilen {len(yerlestirmeler)} hatadan {bulunan} tanesi bulundu."
+
+
+YERLESTIRME_ADLARI = {
+    "harf_silme": "Harf silme", "harf_degistirme": "Harf değiştirme", "harf_yer_degistirme": "İki harfin yer değiştirmesi",
+    "kelime_tekrari": "Kelime tekrarı", "noktalama_oncesi_bosluk": "Noktalamadan önce boşluk",
+    "kucuk_harfle_cumle": "Cümleyi küçük harfle başlatma", "tarih_sayi": "Tarih / sayı değiştirme",
+    "uzun_cumle_uclu": "Cümleleri birleştirip uzun cümle yapma",
+}
+
+
+# ------------------------------------------------------------------ görüntüleme
+
+
+def vurgulu_html(metin: str, vurgular: list[Vurgu]) -> str:
+    """Metni HTML'e çevirir; vurgulu aralıklar renkli <mark> olur (çakışanlarda ilk gelen kalır)."""
+    parcalar, konum = [], 0
+    for v in sorted(vurgular, key=lambda v: (v.bas, v.son)):
+        if v.bas < konum:
+            continue
+        parcalar.append(html.escape(metin[konum:v.bas]))
+        parcalar.append(f'<mark style="background:{RENKLER.get(v.tur, "#eee")};padding:0 2px;border-radius:3px" '
+                        f'title="{html.escape(v.not_, quote=True)}">{html.escape(metin[v.bas:v.son])}</mark>')
+        konum = v.son
+    parcalar.append(html.escape(metin[konum:]))
+    return "".join(parcalar).replace("\n", "<br>")
