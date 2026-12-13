@@ -17,6 +17,7 @@ import json
 import sys
 from collections import Counter
 from dataclasses import asdict
+from datetime import date
 from pathlib import Path
 
 from .cikarim import pdf_oku
@@ -213,7 +214,7 @@ def degerlendir(argumanlar: list[str]) -> int:
             print(f"         {o}")
 
     _json_yaz(arg.cikti, {
-        "tohum": arg.tohum, "kitaplar": [k for k, _ in kitaplar], "ozet": tablo,
+        "tarih": date.today().isoformat(), "tohum": arg.tohum, "kitaplar": [k for k, _ in kitaplar], "ozet": tablo,
         "yanlis_alarm": d.yanlis_alarm_tablosu(sonuclar),
         "yerlestirmeler": [asdict(y) for s in sonuclar for y in s.yerlestirmeler],
     })

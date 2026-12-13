@@ -395,6 +395,8 @@ def meydan_okuma_sekmesi() -> None:
         c2.write(a["yorum"])
     if hata:
         _md_skor_tablosu(hata)
+    for not_ in denetim.notlar:  # tarih/sayı değişti ama tutarlılık bulgusu çıkmadı: sessiz kalma, nedenini söyle
+        st.info("**Tutarlılık notu.** " + not_)
     st.subheader(f"Bulgular ({len(denetim.kartlar)})")
     if not denetim.kartlar:
         st.success("Bu metinde yazım, tutarlılık ya da okunabilirlik bulgusu yok.")
@@ -419,7 +421,7 @@ def _md_skor_tablosu(hata) -> None:
     for y in hata.yerlestirmeler:
         renk = md.RENKLER["bulundu" if y.bulundu else "kacti"]
         durum = "✅ Bulundu" if y.bulundu else "❌ Kaçtı"
-        neden = y.sonuc if y.bulundu else ("; ".join(y.notlar) if y.notlar and y.kriter == "yazim" else (y.sonuc or "—"))
+        neden = y.sonuc or "—"
         satirlar.append(f'<tr style="background:{renk}55"><td>{durum}</td><td>{md.YERLESTIRME_ADLARI.get(y.tur, y.tur)}</td>'
                         f"<td><code>{md.html.escape(str(y.once))}</code></td><td><code>{md.html.escape(str(y.sonra))}</code></td>"
                         f"<td>{md.html.escape(str(neden))}</td></tr>")
@@ -428,6 +430,102 @@ def _md_skor_tablosu(hata) -> None:
 
 
 # ------------------------------------------------------------------ kenar çubuğu: kitap seçimi
+
+
+# ------------------------------------------------------------------ genel bakış (açılış)
+
+
+def _sayi(n: int) -> str:
+    return f"{n:,}".replace(",", ".")
+
+
+def _buyuk_sayi(baslik: str, deger: str, alt: str) -> str:
+    return (f'<div style="flex:1;min-width:150px;padding:18px 16px;border:1px solid rgba(128,128,128,.3);border-radius:10px">'
+            f'<div style="font-size:.85rem;opacity:.7">{baslik}</div>'
+            f'<div style="font-size:2.4rem;font-weight:700;line-height:1.2">{deger}</div>'
+            f'<div style="font-size:.75rem;opacity:.6">{alt}</div></div>')
+
+
+def _cubuklar(satirlar: list[tuple[str, float, str, str]]) -> str:
+    """(ad, yüzde 0-100, renk, sağdaki yazı) satırlarından yatay çubuk grafik (HTML)."""
+    html = []
+    for ad, yuzde, renk, yazi in satirlar:
+        html.append(
+            f'<div style="display:flex;align-items:center;gap:10px;margin:5px 0;font-size:.9rem">'
+            f'<div style="width:190px;flex:none">{ad}</div>'
+            f'<div style="flex:1;background:rgba(128,128,128,.18);border-radius:5px;height:20px">'
+            f'<div style="width:{max(yuzde, 0.5):.1f}%;background:{renk};height:20px;border-radius:5px"></div></div>'
+            f'<div style="width:120px;flex:none;text-align:right">{yazi}</div></div>')
+    return "".join(html)
+
+
+def _sekmeye_git_dugmesi(etiket_parcasi: str) -> None:
+    """Streamlit sekmeyi koddan seçemediği için tarayıcıda ilgili sekme düğmesine tıklatır."""
+    st.iframe(
+        f"""<button style="padding:8px 18px;font-size:15px;border-radius:6px;border:0;background:#e0455a;color:#fff;cursor:pointer"
+        onclick="const t=[...window.parent.document.querySelectorAll('[role=tab]')].find(x=>x.innerText.includes('{etiket_parcasi}'));
+        if(t)t.click();">Canlı Meydan Okuma'ya git →</button>""", height=50)
+
+
+def genel_bakis_sekmesi() -> None:
+    hazir = panel.hazir_kayitlar(CIKTI)
+    kayitlar = {ad: _kayit(str(yol), yol.stat().st_mtime) for ad, yol in hazir.items()}
+    ist = panel.genel_istatistik(kayitlar)
+    deg = panel.degerlendirme_ozeti(CIKTI / panel.DEGERLENDIRME_DOSYASI)
+
+    alarm = f"%{deg['yanlis_alarm_orani'] * 100:.1f}".replace(".", ",") if deg else "—"
+    kutular = [
+        _buyuk_sayi("Analiz edilen kitap", _sayi(ist["kitap"]), "ders kitabı PDF'i"),
+        _buyuk_sayi("Toplam sayfa", _sayi(ist["sayfa"]), "metni çıkarılıp denetlendi"),
+        _buyuk_sayi("Toplam bulgu", _sayi(ist["bulgu"]), f"varsayılan süzgeçte; ham {_sayi(ist['ham_bulgu'])}"),
+        _buyuk_sayi("Yanlış alarm oranı", alarm, "hata yerleştirilmiş test setinde" if deg else "değerlendirme sonucu yok"),
+    ]
+    st.markdown('<div style="display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 18px">' + "".join(kutular) + "</div>",
+                unsafe_allow_html=True)
+
+    sol, sag = st.columns(2, gap="large")
+    with sol:
+        st.subheader("Başarı ölçümü")
+        if deg:
+            satirlar = [(x["ad"], x["oran"], "#2e9e5b" if x["oran"] >= 70 else "#e0a030" if x["oran"] >= 40 else "#d9534f",
+                         f"%{x['oran']:.0f} ({x['bulunan']}/{x['yerlestirilen']})") for x in deg["satirlar"]]
+            st.markdown(_cubuklar(satirlar), unsafe_allow_html=True)
+            toplam = deg["bulunan"] / deg["yerlestirilen"] * 100 if deg["yerlestirilen"] else 0
+            tarih = f", {deg['tarih']}" if deg.get("tarih") else ""
+            st.caption(f"Bilinen yerlere yapay hata konulan kopya metinlerde bulunma oranı (toplam %{toplam:.0f}; "
+                       f"kitaplar: {', '.join(deg['kitaplar'])}; tohum {deg['tohum']}{tarih}). Kaynak: "
+                       f"`python -m dkds degerlendir` → `cikti\\{panel.DEGERLENDIRME_DOSYASI}`; panel yeniden hesaplamaz.")
+        else:
+            st.info("Değerlendirme sonucu yok. `python -m dkds degerlendir` komutunu bir kez çalıştırın; sonuç kaydedilir.")
+    with sag:
+        st.subheader("Bulguların kriterlere dağılımı")
+        toplam = {k: sum(d.get(k, 0) for d in ist["dagilim"].values()) for k in panel.KRITER_ADLARI}
+        en_cok = max(toplam.values(), default=0) or 1
+        renkler = {"yazim": "#4a90d9", "okunabilirlik": "#9b6bd1", "tutarlilik": "#e08a30"}
+        st.markdown(_cubuklar([(panel.KRITER_ADLARI[k], v / en_cok * 100, renkler.get(k, "#888"), _sayi(v))
+                               for k, v in toplam.items()]), unsafe_allow_html=True)
+        st.caption(f"{ist['kitap']} hazır kitabın varsayılan süzgeçte görünen bulguları.")
+
+    st.subheader("Sistem nasıl çalışır")
+    adimlar = [("1", "PDF", "Ders kitabı PDF olarak yüklenir"),
+               ("2", "Metin çıkarma", "Sayfalar okunur, temizlenir, paragraflara ayrılır"),
+               ("3", "3 kriter", "Yazım · sınıf düzeyi · kitap içi tutarlılık"),
+               ("4", "Rapor", "Sayfa ve paragraf gösterilir, PDF/Excel çıktısı")]
+    kartlar = []
+    for no, ad, aciklama in adimlar:
+        kartlar.append(f'<div style="flex:1;min-width:160px;padding:14px;border:1px solid rgba(128,128,128,.3);border-radius:10px">'
+                       f'<div style="font-size:.8rem;opacity:.6">Adım {no}</div><div style="font-size:1.15rem;font-weight:600">{ad}</div>'
+                       f'<div style="font-size:.85rem;opacity:.75">{aciklama}</div></div>')
+    st.markdown('<div style="display:flex;gap:8px;align-items:stretch;flex-wrap:wrap">'
+                + '<div style="align-self:center;font-size:1.4rem;opacity:.5">→</div>'.join(kartlar) + "</div>",
+                unsafe_allow_html=True)
+
+    st.markdown("&nbsp;")
+    with st.container(border=True):
+        st.markdown("#### 🎯 Canlı Meydan Okuma'yı deneyin")
+        st.write("Bir kitaptan paragraf getirin, metne kendi hatalarınızı yazın (harf silin, tarihi değiştirin, kelimeyi "
+                 "tekrarlayın) ve sistemin saniyeler içinde bulmasını izleyin.")
+        _sekmeye_git_dugmesi("Canlı Meydan")
 
 
 def kitabi_sec() -> tuple[dict | None, str]:
@@ -486,8 +584,10 @@ def main() -> None:
     st.title("DKDS – Ders Kitabı Denetim Sistemi")
     st.caption("Yazım ve dil hataları · sınıf düzeyine uygunluk · kitap içi tutarlılık")
     kayit, kitap_adi = kitabi_sec()
-    sekme_ozet, sekme_bulgu, sekme_one, sekme_meydan = st.tabs(
-        ["📊 Özet", "🔎 Bulgular", "⭐ Öne çıkan bulgular", "🎯 Canlı Meydan Okuma"])
+    sekme_genel, sekme_ozet, sekme_bulgu, sekme_one, sekme_meydan = st.tabs(
+        ["🏠 Genel Bakış", "📊 Özet", "🔎 Bulgular", "⭐ Öne çıkan bulgular", "🎯 Canlı Meydan Okuma"])
+    with sekme_genel:
+        genel_bakis_sekmesi()
     with sekme_one:
         one_cikanlar_sekmesi()
     with sekme_meydan:

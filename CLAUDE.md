@@ -432,6 +432,15 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   1000-2029 dışına çıkarsa (2023 → 2203) yıl sayılmaz, bulgu da çıkmaz. Rastgele hata yerleştirme `degerlendirme.py` işlevlerini
   kullanır (3-5 hata: 6 yazım türü, tarih/sayı %20, ≥ 4 cümleli paragrafta üçerli cümle birleştirme; birleştirme varsa
   «küçük harfle cümle» atlanır); skor yerleştirmelerin bulunup bulunmadığını eşleştirir.
+- **Genel Bakış (açılış sekmesi)**: büyük sayılar (kitap, sayfa, görünen bulgu, yanlış alarm oranı), hata türüne göre bulunma
+  çubukları, kriter dağılımı, 4 adımlı akış ve Canlı Meydan Okuma'ya yönlendiren kutu. Başarı verisi `cikti\degerlendirme.json`
+  dosyasından okunur (`panel.degerlendirme_ozeti`; panel yeniden hesaplamaz, `python -m dkds degerlendir` dosyayı yazar, artık
+  `tarih` de kaydeder). Yanlış alarm oranı = yanlış alarm / (bulunan hata + yanlış alarm); tolerans içi değişikliklerin ürettiği
+  bulgular da yanlış alarm sayılır. Yönlendirme düğmesi Streamlit sekmeyi koddan seçemediği için `st.iframe` içinde ilgili
+  sekme düğmesine tıklatır.
+- **Canlı sayfada sessiz kalmama**: tarih/sayı değişti ama bulgu çıkmadıysa bilgi kutusu nedeni söyler (kitapta başka yerde
+  geçmiyor / belirsiz (LLM'e gidecek) / tolerans içinde tutarlı / artık tarih sayılmıyor, ör. 2203). Skor tablosunda kaçan
+  yazım hatası geçerli bir kelime olduysa «Kaçtı – geçerli bir kelime oluştu» yazar (`meydan_okuma.kacma_nedeni`).
 - Süzgeç araçlarının anahtarı kitaba özeldir (`f_tur_<kitap>`): aynı anahtarla kitap değişince tarayıcı önceki kitabın seçili
   türlerini gösteriyordu.
 - Yazım «bilinmeyen kelime» ek sözlüğü: TDK (sozluk.gov.tr/gts?ara=SÖZCÜK, istemci `User-Agent` ister, ara sıra boş yanıt döner;

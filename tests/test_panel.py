@@ -33,6 +33,35 @@ BULGULAR = [
 ]
 
 
+class GenelBakisTest(unittest.TestCase):
+    def test_degerlendirme_ozeti(self):
+        veri = {"tarih": "2026-12-13", "tohum": 2026, "kitaplar": ["fen5"],
+                "ozet": [{"kriter": "yazim", "tur": "harf_silme", "yerlestirilen": 10, "bulunan": 8, "hata_mi": True, "duyarlilik": 0.8},
+                         {"kriter": "yazim", "tur": "kelime_tekrari", "yerlestirilen": 10, "bulunan": 2, "hata_mi": True, "duyarlilik": 0.2},
+                         {"kriter": "tutarlilik", "tur": "tolerans_ici", "yerlestirilen": 3, "bulunan": 0, "hata_mi": False, "duyarlilik": 0.0}],
+                "yanlis_alarm": [{"kriter": "yazim", "ozgun_bulgu": 5, "yanlis_alarm": 1, "ornekler": []}]}
+        with tempfile.TemporaryDirectory() as d:
+            yol = Path(d) / "degerlendirme.json"
+            self.assertIsNone(panel.degerlendirme_ozeti(yol))  # dosya yok
+            yol.write_text(json.dumps(veri), encoding="utf-8")
+            o = panel.degerlendirme_ozeti(yol)
+            self.assertEqual([x["ad"] for x in o["satirlar"]], ["Harf silme", "Kelime tekrarı"])
+            self.assertEqual((o["yerlestirilen"], o["bulunan"], o["yanlis_alarm"]), (20, 10, 1))
+            self.assertAlmostEqual(o["yanlis_alarm_orani"], 1 / 11)
+            yol.write_text("{bozuk", encoding="utf-8")
+            self.assertIsNone(panel.degerlendirme_ozeti(yol))  # bozuk dosya çökertmez
+
+    def test_genel_istatistik(self):
+        iyi = {"kriter": "yazim", "guven": 0.9, "tur": "yazim_hatasi"}
+        dusuk = {"kriter": "yazim", "guven": 0.3, "tur": "bilinmeyen_kelime"}
+        ist = panel.genel_istatistik({"a": {"sayfa_sayisi": 10, "bulgular": [iyi, dusuk]},
+                                      "b": {"sayfa_sayisi": 5, "bulgular": [dict(iyi, kriter="okunabilirlik")]}})
+        self.assertEqual((ist["kitap"], ist["sayfa"], ist["ham_bulgu"], ist["bulgu"]), (2, 15, 3, 2))
+        self.assertEqual(ist["dagilim"]["a"]["yazim"], 1)
+        self.assertEqual(ist["dagilim"]["b"]["okunabilirlik"], 1)
+
+
+
 class SuzmeTest(unittest.TestCase):
     def test_cikarim_sorunlari_varsayilan_olarak_gizli(self):
         sonuc = panel.bulgulari_suz(BULGULAR)

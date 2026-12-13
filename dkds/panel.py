@@ -253,3 +253,58 @@ def bulgu_isaretleri(bulgu: dict, ek: list[tuple[int, str]] | None = None,
 
 def _kutu(konum) -> tuple[float, float, float, float] | None:
     return tuple(konum) if konum else None
+
+
+# ------------------------------------------------------------------ genel bakış (açılış ekranı)
+
+DEGERLENDIRME_DOSYASI = "degerlendirme.json"  # python -m dkds degerlendir çıktısı; panel yeniden hesaplamaz, bunu okur
+HATA_TURU_ADLARI = {
+    "harf_silme": "Harf silme", "harf_degistirme": "Harf değiştirme", "harf_yer_degistirme": "İki harfin yeri",
+    "kelime_tekrari": "Kelime tekrarı", "noktalama_oncesi_bosluk": "Noktalamadan önce boşluk",
+    "kucuk_harfle_cumle": "Küçük harfle cümle", "celiski": "Tarih/sayı çelişkisi",
+    "uzun_cumle_tek": "Uzun cümle (tek cümle)", "uzun_cumle_uclu": "Uzun cümle (üçerli)",
+}
+
+
+def degerlendirme_ozeti(yol: Path) -> dict | None:
+    """Kaydedilmiş değerlendirme sonucundan (python -m dkds degerlendir) panelin kullandığı özet; dosya yoksa None.
+
+    `satirlar`: hata türü başına bulunma oranı. `yanlis_alarm_orani`: yanlış alarm / (bulunan hata + yanlış alarm); yanlış
+    alarm = değiştirilmiş metinde çıkıp hiçbir yerleştirmeye denk gelmeyen yeni bulgular + toleransın içinde kalan değişikliklerin
+    ürettiği bulgular."""
+    yol = Path(yol)
+    if not yol.exists():
+        return None
+    try:
+        veri = json.loads(yol.read_text(encoding="utf-8"))
+        satirlar, yerlestirilen, bulunan, tolerans_alarmi = [], 0, 0, 0
+        for r in veri["ozet"]:
+            if r["hata_mi"]:
+                satirlar.append({"kriter": r["kriter"], "tur": r["tur"], "ad": HATA_TURU_ADLARI.get(r["tur"], r["tur"]),
+                                 "yerlestirilen": r["yerlestirilen"], "bulunan": r["bulunan"],
+                                 "oran": r["duyarlilik"] * 100})
+                yerlestirilen += r["yerlestirilen"]
+                bulunan += r["bulunan"]
+            else:
+                tolerans_alarmi += r["bulunan"]
+        alarm = sum(r["yanlis_alarm"] for r in veri["yanlis_alarm"]) + tolerans_alarmi
+        return {"tarih": veri.get("tarih"), "tohum": veri.get("tohum"), "kitaplar": veri.get("kitaplar", []),
+                "satirlar": satirlar, "yerlestirilen": yerlestirilen, "bulunan": bulunan, "yanlis_alarm": alarm,
+                "yanlis_alarm_orani": alarm / (bulunan + alarm) if bulunan + alarm else 0.0}
+    except (KeyError, ValueError, TypeError):
+        return None
+
+
+def genel_istatistik(kayitlar: dict[str, dict]) -> dict:
+    """Hazır analizlerin toplamı: kitap, sayfa, ham ve varsayılan süzgeçte görünen bulgu, kitap başına kriter dağılımı."""
+    sonuc = {"kitap": len(kayitlar), "sayfa": 0, "ham_bulgu": 0, "bulgu": 0, "dagilim": {}}
+    for ad, kayit in kayitlar.items():
+        sonuc["sayfa"] += kayit.get("sayfa_sayisi") or 0
+        sonuc["ham_bulgu"] += len(kayit["bulgular"])
+        gorunen = [b for b in kayit["bulgular"] if varsayilan_gorunur_mu(b)]
+        sonuc["bulgu"] += len(gorunen)
+        sayac = {k: 0 for k in KRITER_ADLARI}
+        for b in gorunen:
+            sayac[b["kriter"]] = sayac.get(b["kriter"], 0) + 1
+        sonuc["dagilim"][ad] = sayac
+    return sonuc

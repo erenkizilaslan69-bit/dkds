@@ -99,8 +99,14 @@ class PanelAkisiTest(unittest.TestCase):
     def test_acilista_ozet_ve_uc_sekme(self):
         at = self.ac()
         self.assertEqual([t.label for t in at.tabs],
-                         ["📊 Özet", "🔎 Bulgular", "⭐ Öne çıkan bulgular", "🎯 Canlı Meydan Okuma"])
+                         ["🏠 Genel Bakış", "📊 Özet", "🔎 Bulgular", "⭐ Öne çıkan bulgular", "🎯 Canlı Meydan Okuma"])
         self.assertEqual(at.title[0].value, "DKDS – Ders Kitabı Denetim Sistemi")
+        genel = self.metinler(at)  # Genel Bakış: büyük sayılar, akış ve yönlendirme kutusu
+        for parca in ("Analiz edilen kitap", "Toplam sayfa", "Toplam bulgu", "Yanlış alarm oranı", "Canlı Meydan Okuma'yı deneyin"):
+            self.assertIn(parca, genel)
+        basliklar = [h.value for h in at.subheader]
+        for baslik in ("Başarı ölçümü", "Bulguların kriterlere dağılımı", "Sistem nasıl çalışır"):
+            self.assertIn(baslik, basliklar)
         etiketler = [m.label for m in at.metric]
         for beklenen in ("Yüksek güvenli bulgu", "Yazım", "Okunabilirlik", "Tutarlılık", "Aday çelişki"):
             self.assertIn(beklenen, etiketler)
