@@ -11,6 +11,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from dkds import meydan_okuma as md
 from dkds import panel
 from dkds.is_akisi import kitabi_analiz_et, sinifi_dosya_adindan_bul
 from dkds.one_cikan import ONE_CIKANLAR, one_cikani_bul
@@ -262,6 +263,170 @@ def one_cikanlar_sekmesi() -> None:
     bulgu_detayi(kayit, bulgu, f"oc_{oge.anahtar}", ek=list(oge.ek), ara=oge.ara)
 
 
+# ------------------------------------------------------------------ canlı meydan okuma
+
+
+@st.cache_resource(show_spinner=False)
+def _yazim_analizoru():
+    from dkds.analiz.yazim import YazimAnalizoru
+
+    return YazimAnalizoru()
+
+
+@st.cache_resource(show_spinner=False)
+def _meydan_baglami(kitap: str, kayit_yolu: str, degisim: float):
+    """Kitabın canlı denetim bağlamı (ilk seferde paragraflar PDF'ten okunur ve önbelleğe yazılır, sonra anında)."""
+    kayit = panel.kayit_yukle(Path(kayit_yolu))
+    pdf = panel.pdf_yolu(kayit, VERI)
+    if pdf is None:
+        return None
+    paragraflar, kopya = md.paragraflari_oku(kitap, pdf, CIKTI)
+    bulgulu = {(b["sayfa"], b["paragraf"]) for b in kayit["bulgular"] if b["kriter"] == "yazim"}
+    return md.baglam_olustur(kitap, paragraflar, kayit.get("sinif"), _yazim_analizoru(), bulgulu, kopya)
+
+
+def _md_baglam(kitap: str):
+    yol = panel.hazir_kayitlar(CIKTI)[kitap]
+    return _meydan_baglami(kitap, str(yol), yol.stat().st_mtime)
+
+
+def _md_paragraf_ayarla(baglam, p) -> None:
+    st.session_state["md_p"] = (p.sayfa, p.paragraf)
+    st.session_state["md_metin"] = p.metin
+    st.session_state.pop("md_sonuc", None)
+    st.session_state.pop("md_hata", None)
+
+
+def _md_yeni(kitap: str) -> None:
+    import random
+
+    baglam = _md_baglam(kitap)
+    if baglam is None:
+        return
+    _md_paragraf_ayarla(baglam, md.rastgele_paragraf(baglam, random.Random(), st.session_state.get("md_olgulu", False),
+                                                     st.session_state.get("md_p")))
+
+
+def _md_ozgun(kitap: str) -> None:
+    baglam = _md_baglam(kitap)
+    _md_paragraf_ayarla(baglam, _md_paragraf(baglam))
+
+
+def _md_paragraf(baglam):
+    sayfa, no = st.session_state["md_p"]
+    return next(q for q in baglam.paragraflar if (q.sayfa, q.paragraf) == (sayfa, no))
+
+
+def _md_hata_yerlestir(kitap: str) -> None:
+    import random
+
+    baglam = _md_baglam(kitap)
+    p = _md_paragraf(baglam)
+    hata = md.rastgele_hata_yerlestir(baglam, p, random.Random())
+    st.session_state["md_metin"] = hata.metin
+    denetim = md.denetle(baglam, p, hata.metin)
+    md.hata_skoru(baglam, p, hata, denetim)
+    st.session_state["md_sonuc"] = denetim
+    st.session_state["md_hata"] = hata
+
+
+def _md_denetle(kitap: str) -> None:
+    baglam = _md_baglam(kitap)
+    st.session_state["md_sonuc"] = md.denetle(baglam, _md_paragraf(baglam), st.session_state["md_metin"])
+    st.session_state.pop("md_hata", None)  # elle düzenlenmiş metinde yerleştirme skoru anlamsız
+
+
+def meydan_okuma_sekmesi() -> None:
+    st.write("Bir kitaptan paragraf getirin, metne kendi hatalarınızı yazın (harf silin, tarihi değiştirin, kelimeyi tekrarlayın, "
+             "çok uzun cümle kurun) ve **Denetle**ye basın: yalnızca bu metin mevcut modüllerle birkaç saniyede denetlenir. "
+             "Tutarlılık, metindeki tarih ve sayıları kitabın geri kalanındaki olgularla karşılaştırır.")
+    hazir = panel.hazir_kayitlar(CIKTI)
+    if not hazir:
+        st.info("Önce `python -m dkds on_hesapla` ile hazır analizleri üretin.")
+        return
+    adlar = list(hazir)
+    kitap = st.selectbox("Kitap", adlar, index=adlar.index(VARSAYILAN_KITAP) if VARSAYILAN_KITAP in adlar else 0,
+                         key="md_kitap")
+    if st.session_state.get("md_yuklu") != kitap:  # kitap değişince paragraf sıfırlanır
+        for anahtar in ("md_p", "md_metin", "md_sonuc", "md_hata"):
+            st.session_state.pop(anahtar, None)
+        st.session_state["md_yuklu"] = kitap
+    with st.spinner("Kitap bağlamı hazırlanıyor (ilk seferde yarım dakikaya kadar sürebilir)…"):
+        baglam = _md_baglam(kitap)
+    if baglam is None:
+        st.warning(f"{kitap} için PDF veri/ klasöründe bulunamadı; canlı denetim PDF metni gerektirir.")
+        return
+    if not baglam.uygun:
+        st.warning("Bu kitapta canlı denetim için uygun paragraf bulunamadı.")
+        return
+    if "md_p" not in st.session_state:
+        _md_yeni(kitap)
+    p = _md_paragraf(baglam)
+
+    d1, d2, d3, d4 = st.columns([1, 1, 1, 1.4])
+    d1.button("Başka paragraf getir", key="md_yeni", on_click=_md_yeni, args=(kitap,), width="stretch")
+    d2.button("Özgün metne dön", key="md_ozgun", on_click=_md_ozgun, args=(kitap,), width="stretch")
+    d3.checkbox("Tarih/sayı içeren paragraf", key="md_olgulu", help="Tutarlılık denenebilen (aynı olgu kitapta başka "
+                f"sayfada da geçen) {len(baglam.olgulu)} paragraftan getirir.")
+    d4.caption(f"{kitap} · s.{p.sayfa}, paragraf {p.paragraf}")
+    st.text_area("Metin (düzenleyin)", key="md_metin", height=190)
+    b1, b2, _ = st.columns([1, 1.4, 2])
+    b1.button("Denetle", type="primary", key="md_denetle", on_click=_md_denetle, args=(kitap,), width="stretch")
+    b2.button("🎲 Rastgele hata yerleştir", key="md_hata_yerlestir", on_click=_md_hata_yerlestir, args=(kitap,),
+              width="stretch", help="Paragrafın özgün metnine değerlendirme setindeki yerleştiricilerle 3-5 hata koyar ve denetler.")
+
+    denetim = st.session_state.get("md_sonuc")
+    if denetim is None:
+        return
+    hata = st.session_state.get("md_hata")
+    if denetim.metin != st.session_state["md_metin"]:
+        st.caption("Metin denetimden sonra değişti; güncel sonuç için yeniden «Denetle»ye basın.")
+    st.divider()
+    st.caption(f"Denetim {denetim.sure:.2f} saniyede bitti (yalnızca bu metin; kitap yeniden analiz edilmedi).")
+    vurgular = (hata.vurgular if hata else []) + denetim.vurgular
+    st.markdown(f'<div style="border:1px solid #8884;border-radius:8px;padding:12px;line-height:1.7">'
+                f'{md.vurgulu_html(denetim.metin, vurgular)}</div>', unsafe_allow_html=True)
+    st.caption("Sarı: yazım · Mor: tutarlılık" + (" · Yeşil: yerleştirilen ve bulunan hata · Kırmızı: yerleştirilen ama kaçan hata"
+                                                   if hata else ""))
+    if denetim.atesman:
+        a = denetim.atesman
+        c1, c2 = st.columns([1, 3])
+        c1.metric("Ateşman puanı", f"{a['puan']:.1f}", a["duzey"], delta_color="off")
+        c2.write(a["yorum"])
+    if hata:
+        _md_skor_tablosu(hata)
+    st.subheader(f"Bulgular ({len(denetim.kartlar)})")
+    if not denetim.kartlar:
+        st.success("Bu metinde yazım, tutarlılık ya da okunabilirlik bulgusu yok.")
+    for kart in denetim.kartlar:
+        with st.container(border=True):
+            ust, orta = st.columns([1, 4])
+            ust.markdown(f"**{panel.kriter_adi(kart.kriter)}**  \n{panel.tur_adi(kart.tur)}")
+            if kart.guven is not None:
+                ust.progress(min(max(kart.guven, 0.0), 1.0), text=f"Güven {kart.guven:.2f}")
+            if kart.sorunlu and kart.kriter != "okunabilirlik":
+                orta.markdown(f"**Sorunlu metin:** `{kart.sorunlu}`")
+            if kart.ek:
+                orta.info(kart.ek)
+            orta.write(kart.aciklama)
+            if kart.oneri:
+                orta.success(kart.oneri)
+
+
+def _md_skor_tablosu(hata) -> None:
+    st.subheader(md.skor_metni(hata.yerlestirmeler))
+    satirlar = []
+    for y in hata.yerlestirmeler:
+        renk = md.RENKLER["bulundu" if y.bulundu else "kacti"]
+        durum = "✅ Bulundu" if y.bulundu else "❌ Kaçtı"
+        neden = y.sonuc if y.bulundu else ("; ".join(y.notlar) if y.notlar and y.kriter == "yazim" else (y.sonuc or "—"))
+        satirlar.append(f'<tr style="background:{renk}55"><td>{durum}</td><td>{md.YERLESTIRME_ADLARI.get(y.tur, y.tur)}</td>'
+                        f"<td><code>{md.html.escape(str(y.once))}</code></td><td><code>{md.html.escape(str(y.sonra))}</code></td>"
+                        f"<td>{md.html.escape(str(neden))}</td></tr>")
+    st.markdown('<table style="width:100%;border-collapse:collapse"><tr><th>Durum</th><th>Hata</th><th>Önce</th><th>Sonra</th>'
+                "<th>Sonuç / neden</th></tr>" + "".join(satirlar) + "</table>", unsafe_allow_html=True)
+
+
 # ------------------------------------------------------------------ kenar çubuğu: kitap seçimi
 
 
@@ -321,9 +486,12 @@ def main() -> None:
     st.title("DKDS – Ders Kitabı Denetim Sistemi")
     st.caption("Yazım ve dil hataları · sınıf düzeyine uygunluk · kitap içi tutarlılık")
     kayit, kitap_adi = kitabi_sec()
-    sekme_ozet, sekme_bulgu, sekme_one = st.tabs(["📊 Özet", "🔎 Bulgular", "⭐ Öne çıkan bulgular"])
+    sekme_ozet, sekme_bulgu, sekme_one, sekme_meydan = st.tabs(
+        ["📊 Özet", "🔎 Bulgular", "⭐ Öne çıkan bulgular", "🎯 Canlı Meydan Okuma"])
     with sekme_one:
         one_cikanlar_sekmesi()
+    with sekme_meydan:
+        meydan_okuma_sekmesi()
     if kayit is None:
         with sekme_ozet:
             st.info("Soldan bir kitap seçin ya da yeni bir PDF yükleyin.")

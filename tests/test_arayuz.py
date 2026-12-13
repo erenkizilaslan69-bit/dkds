@@ -31,6 +31,12 @@ S31 = ("Türkiye, uzay alanındaki yeteneklerini ve teknolojik kapasitesini art�
 S31 = S31.translate(str.maketrans("ğşıĞŞİ", "gsiGSI"))  # PDF'e yazılan yerleşik yazı tipi bu harfleri taşımaz
 
 
+FETIH_1 = ("Fatih Sultan Mehmet’in ordusu İstanbul’u 1453 yılında fethetti. Bu olay Orta Çağ’ın sonu sayılır ve büyük bir "
+           "dönüm noktasıdır. Fetihten sonra şehir yeni bir başkent olarak hızla büyüdü.")
+FETIH_2 = ("İstanbul’un fethi 1453 yılında gerçekleşti ve Osmanlı tarihinin en önemli olaylarından biri olarak kabul edilir. "
+           "Öğrenciler bu olayı derslerinde ayrıntılı olarak incelerler ve sonuçlarını arkadaşlarıyla tartışırlar.")
+
+
 def ornek_kitap(klasor: Path) -> None:
     """veri/fen5.pdf (31 sayfa) ve cikti/fen5_bulgular.json (gerçek analiz) oluşturur."""
     from dkds.is_akisi import kitabi_analiz_et
@@ -48,6 +54,13 @@ def ornek_kitap(klasor: Path) -> None:
     belge.save(pdf)
     belge.close()
     kayit = kitabi_analiz_et(pdf, 5)
+    # canlı meydan okuma sekmesi paragrafları <kitap>_meydan.json önbelleğinden okur (Türkçe harfli, temiz metin)
+    paragraflar = [
+        {"sayfa": 20, "paragraf": 1, "metin": FETIH_1, "konum": [50, 100, 500, 160], "ocr": False, "tur": "govde"},
+        {"sayfa": 21, "paragraf": 1, "metin": FETIH_2, "konum": [50, 100, 500, 160], "ocr": False, "tur": "govde"},
+    ]
+    (klasor / "cikti" / "fen5_meydan.json").write_text(json.dumps({"paragraflar": paragraflar, "kopya": []},
+                                                                  ensure_ascii=False), encoding="utf-8")
     (klasor / "cikti" / "fen5_bulgular.json").write_text(json.dumps(kayit, ensure_ascii=False), encoding="utf-8")
     # ikinci kitap: farklı bulgu türleri (kitap değişince süzgeç seçimlerinin sıfırlandığını denemek için)
     ikinci = {**kayit, "kaynak": "turkce5.pdf", "sinif": 5, "bulgular": [
@@ -85,7 +98,8 @@ class PanelAkisiTest(unittest.TestCase):
 
     def test_acilista_ozet_ve_uc_sekme(self):
         at = self.ac()
-        self.assertEqual([t.label for t in at.tabs], ["📊 Özet", "🔎 Bulgular", "⭐ Öne çıkan bulgular"])
+        self.assertEqual([t.label for t in at.tabs],
+                         ["📊 Özet", "🔎 Bulgular", "⭐ Öne çıkan bulgular", "🎯 Canlı Meydan Okuma"])
         self.assertEqual(at.title[0].value, "DKDS – Ders Kitabı Denetim Sistemi")
         etiketler = [m.label for m in at.metric]
         for beklenen in ("Yüksek güvenli bulgu", "Yazım", "Okunabilirlik", "Tutarlılık", "Aday çelişki"):
@@ -142,6 +156,27 @@ class PanelAkisiTest(unittest.TestCase):
         self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
         self.assertIn("Raporu PDF olarak indir", etiketler(at))
         self.assertTrue(at.session_state["rapor_fen5"].startswith(b"%PDF"))
+
+    def test_canli_meydan_okuma_denetle_ve_rastgele_hata(self):
+        at = self.ac()
+        self.assertIn("md_metin", at.session_state)  # sekme ilk açılışta paragraf getirir
+        self.assertIn(at.session_state["md_metin"], (FETIH_1, FETIH_2))
+        at.button(key="md_denetle").click().run()
+        self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+        self.assertIn("saniyede bitti", " ".join(c.value for c in at.caption))
+        # tarih değiştirilince kitabın öbür sayfası söylenir
+        at.text_area(key="md_metin").set_value(FETIH_1.replace("1453", "1435")).run()
+        at.session_state["md_p"] = (20, 1)
+        at.button(key="md_denetle").click().run()
+        self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+        self.assertIn("Kitabın 21. sayfasında «1453» yazıyor", " ".join(i.value for i in at.info))
+        # rastgele hata yerleştirme skor tablosu verir
+        at.button(key="md_hata_yerlestir").click().run()
+        self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+        self.assertTrue(any(h.value.startswith("Yerleştirilen") and "hatadan" in h.value for h in at.subheader))
+        # özgün metne dönünce sonuç temizlenir
+        at.button(key="md_ozgun").click().run()
+        self.assertNotIn("md_sonuc", at.session_state)
 
     def test_bulgu_tablosu_ve_suzgecler(self):
         at = self.ac()
