@@ -295,6 +295,33 @@ def degerlendirme_ozeti(yol: Path) -> dict | None:
         return None
 
 
+def olcum_notu(ozet: dict) -> str:
+    """Başarı grafiğinin altındaki sade açıklama (komut ve dosya yolu içermez)."""
+    toplam = ozet["bulunan"] / ozet["yerlestirilen"] * 100 if ozet["yerlestirilen"] else 0
+    return (f"Ölçüm: {len(ozet['kitaplar'])} kitabın kopyasına bilinen yerlere yapay hatalar yerleştirildi; "
+            f"sistemin bunların kaçını bulduğu sayıldı (toplam %{toplam:.0f}).")
+
+
+def tutarlilik_notu(ozet: dict | None) -> str:
+    """Kriter dağılımındaki Tutarlılık satırının altındaki açıklama; oran kayıtlı değerlendirmeden gelir."""
+    metin = ("Kitap içi çelişkiler nadirdir; sistem yalnızca güçlü kanıtı olan çelişkileri gösterir "
+             "(ör. Sosyal Bilgiler 5, Çatalhöyük).")
+    celiski = next((x for x in (ozet or {}).get("satirlar", []) if x["tur"] == "celiski"), None)
+    if celiski:
+        metin += f" Test setinde değiştirilen tarih/sayıların %{celiski['oran']:.0f}'{_yuzde_eki(celiski['oran'])} bulundu."
+    return metin
+
+
+def _yuzde_eki(oran: float) -> str:
+    """Yüzde değerine gelen iyelik eki: %77'si, %80'i, %64'ü, %90'ı."""
+    n = round(oran)
+    if n == 100:
+        return "ü"
+    if n % 10:
+        return ["", "i", "si", "ü", "ü", "i", "sı", "si", "i", "u"][n % 10]
+    return ["ı", "u", "si", "u", "ı", "si", "ı", "i", "i", "ı"][n // 10]
+
+
 def genel_istatistik(kayitlar: dict[str, dict]) -> dict:
     """Hazır analizlerin toplamı: kitap, sayfa, ham ve varsayılan süzgeçte görünen bulgu, kitap başına kriter dağılımı."""
     sonuc = {"kitap": len(kayitlar), "sayfa": 0, "ham_bulgu": 0, "bulgu": 0, "dagilim": {}}

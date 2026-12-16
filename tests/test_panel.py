@@ -51,6 +51,19 @@ class GenelBakisTest(unittest.TestCase):
             yol.write_text("{bozuk", encoding="utf-8")
             self.assertIsNone(panel.degerlendirme_ozeti(yol))  # bozuk dosya çökertmez
 
+    def test_olcum_notu_komut_ve_yol_icermez(self):
+        ozet = {"kitaplar": ["a", "b", "c"], "bulunan": 79, "yerlestirilen": 100}
+        self.assertEqual(panel.olcum_notu(ozet), "Ölçüm: 3 kitabın kopyasına bilinen yerlere yapay hatalar yerleştirildi; "
+                         "sistemin bunların kaçını bulduğu sayıldı (toplam %79).")
+
+    def test_tutarlilik_notu(self):
+        temel = ("Kitap içi çelişkiler nadirdir; sistem yalnızca güçlü kanıtı olan çelişkileri gösterir "
+                 "(ör. Sosyal Bilgiler 5, Çatalhöyük).")
+        self.assertEqual(panel.tutarlilik_notu(None), temel)  # ölçüm yoksa oran söylenmez
+        for oran, beklenen in ((77.3, "%77'si"), (64, "%64'ü"), (80, "%80'i"), (90, "%90'ı"), (100, "%100'ü")):
+            self.assertEqual(panel.tutarlilik_notu({"satirlar": [{"tur": "celiski", "oran": oran}]}),
+                             f"{temel} Test setinde değiştirilen tarih/sayıların {beklenen} bulundu.")
+
     def test_genel_istatistik(self):
         iyi = {"kriter": "yazim", "guven": 0.9, "tur": "yazim_hatasi"}
         dusuk = {"kriter": "yazim", "guven": 0.3, "tur": "bilinmeyen_kelime"}

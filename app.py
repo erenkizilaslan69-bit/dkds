@@ -496,11 +496,7 @@ def genel_bakis_sekmesi() -> None:
             if any(x["tur"] == "kelime_tekrari" for x in deg["satirlar"]):
                 st.caption("**Kelime tekrarı:** İçerik sözcüğü tekrarları (ör. 'yavaş yavaş') ikilemelerle karışmaması için bilerek "
                            "işaretlenmez; yalnızca 've ve' gibi tekrarlar ile yüklem tekrarları aranır.")
-            toplam = deg["bulunan"] / deg["yerlestirilen"] * 100 if deg["yerlestirilen"] else 0
-            tarih = f", {deg['tarih']}" if deg.get("tarih") else ""
-            st.caption(f"Bilinen yerlere yapay hata konulan kopya metinlerde bulunma oranı (toplam %{toplam:.0f}; "
-                       f"kitaplar: {', '.join(deg['kitaplar'])}; tohum {deg['tohum']}{tarih}). Kaynak: "
-                       f"`python -m dkds degerlendir` → `cikti\\{panel.DEGERLENDIRME_DOSYASI}`; panel yeniden hesaplamaz.")
+            st.caption(panel.olcum_notu(deg))
         else:
             st.info("Değerlendirme sonucu yok. `python -m dkds degerlendir` komutunu bir kez çalıştırın; sonuç kaydedilir.")
     with sag:
@@ -510,6 +506,7 @@ def genel_bakis_sekmesi() -> None:
         renkler = gorunum.KRITER_RENKLERI
         st.markdown(_cubuklar([(panel.KRITER_ADLARI[k], v / en_cok * 100, renkler.get(k, "#888"), _sayi(v))
                                for k, v in toplam.items()]), unsafe_allow_html=True)
+        st.caption(panel.tutarlilik_notu(deg))
         st.caption(f"{ist['kitap']} hazır kitabın varsayılan süzgeçte görünen bulguları.")
 
     st.subheader("Sistem nasıl çalışır")
@@ -586,7 +583,8 @@ def rapor_dugmesi(kayit: dict, kitap_adi: str) -> None:
 
 def main() -> None:
     kayit, kitap_adi = kitabi_sec()
-    st.markdown(gorunum.ust_bant(kitap_adi if kayit else None, kayit.get("sinif") if kayit else None), unsafe_allow_html=True)
+    st.markdown(gorunum.ust_bant(kitap_adi if kayit else None, kayit.get("sinif") if kayit else None,
+                                 len(panel.hazir_kayitlar(CIKTI))), unsafe_allow_html=True)
     sekme_genel, sekme_ozet, sekme_bulgu, sekme_one, sekme_meydan = st.tabs(
         ["🏠 Genel Bakış", "📊 Özet", "🔎 Bulgular", "⭐ Öne çıkan bulgular", "🎯 Canlı Meydan Okuma"])
     with sekme_genel:

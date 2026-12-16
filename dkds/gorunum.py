@@ -30,6 +30,9 @@ html, body, .stApp, .stApp *:not([data-testid="stIconMaterial"]):not([class*="ma
 .dk-bant-baslik { font-size: 1.45rem; font-weight: 700; letter-spacing: .2px; }
 .dk-bant-alt { font-size: 1.05rem; color: #DCE6F5; }
 .dk-bant-alt b { color: #fff; }
+.dk-bant-genel { display: none; }
+.stApp:has([role="tab"]:first-of-type[aria-selected="true"]) .dk-bant:has(.dk-bant-genel) .dk-bant-kitap { display: none; }
+.stApp:has([role="tab"]:first-of-type[aria-selected="true"]) .dk-bant-genel { display: block; }
 
 /* Ortak kart: yuvarlatılmış köşe, ince kenarlık, hafif gölge, solda kriter renginde şerit */
 .dk-kart, [class*="st-key-kart-"], [data-testid="stMetric"] {
@@ -41,14 +44,19 @@ html, body, .stApp, .stApp *:not([data-testid="stIconMaterial"]):not([class*="ma
 [class*="st-key-kart-yazim-"] { --renk: __YAZIM__; }
 [class*="st-key-kart-okunabilirlik-"] { --renk: __OKUNABILIRLIK__; }
 [class*="st-key-kart-tutarlilik-"] { --renk: __TUTARLILIK__; }
-.dk-kart-baslik { font-size: .95rem; color: #3B4A63; }
+.dk-kart-baslik { font-size: 1rem; color: #24334F; }
 .dk-kart-deger { font-size: 2.6rem; font-weight: 800; line-height: 1.15; color: #10213D; }
-.dk-kart-alt { font-size: .85rem; color: #4A5A75; }
+.dk-kart-alt { font-size: .95rem; color: #2E3D59; }
+/* Gri açıklama notları: projektörde okunabilsin */
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: #2E3D59 !important; opacity: 1 !important; font-size: 1rem !important; }
 
 /* Başlıklar, sekmeler */
 h1, h2, h3 { color: __LACIVERT__; }
 [data-baseweb="tab-list"] { gap: 6px; }
-[data-baseweb="tab"] { font-size: 1.05rem; font-weight: 600; }
+[role="tab"], [role="tab"] p { font-size: 1.1rem !important; font-weight: 600; }
+[role="tab"] { padding: 6px 10px !important; border-radius: 8px 8px 0 0; }
+[role="tab"][aria-selected="true"] { background: #E3EAF5; box-shadow: inset 0 -3px 0 __LACIVERT__; }
+[role="tab"][aria-selected="true"], [role="tab"][aria-selected="true"] p { color: __LACIVERT__ !important; font-weight: 700; }
 [data-baseweb="tab-highlight"] { background-color: __LACIVERT__ !important; height: 3px !important; }
 
 /* Kenar çubuğu */
@@ -94,13 +102,15 @@ def css() -> str:
             .replace("__TUTARLILIK__", KRITER_RENKLERI["tutarlilik"]))
 
 
-def ust_bant(kitap: str | None, sinif) -> str:
+def ust_bant(kitap: str | None, sinif, kitap_sayisi: int = 0) -> str:
     if kitap:
         alt = f"Kitap: <b>{html.escape(str(kitap))}</b>" + (f" · <b>{html.escape(str(sinif))}. sınıf</b>" if sinif else "")
     else:
         alt = "Kitap seçilmedi"
+    # Sekmeler tarayıcıda değişir (sayfa yeniden çalışmaz): iki yazı da basılır, hangisinin görüneceğini CSS seçer.
+    ozet = f'<div class="dk-bant-alt dk-bant-genel"><b>{kitap_sayisi} kitabın özeti</b></div>' if kitap_sayisi else ""
     return (f'<div class="dk-bant"><div class="dk-bant-baslik">DKDS – Ders Kitabı Denetim Sistemi</div>'
-            f'<div class="dk-bant-alt">{alt}</div></div>')
+            f'<div class="dk-bant-alt dk-bant-kitap">{alt}</div>{ozet}</div>')
 
 
 def kart(baslik: str, deger: str, alt: str, renk: str = LACIVERT) -> str:
