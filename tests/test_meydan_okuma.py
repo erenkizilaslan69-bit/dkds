@@ -13,6 +13,7 @@ except ImportError:
     except ImportError:
         fitz = None
 
+from dkds.analiz.oneri import oneri_bul
 from dkds import meydan_okuma as md
 from dkds.analiz.tutarlilik import TutarlilikAnalizoru
 from dkds.analiz.yazim import YazimAnalizoru
@@ -316,6 +317,40 @@ class CanliDenemeDuzeltmeleriTest(unittest.TestCase):
             p(2, 1, "Ay’ın dönme hareketi yaklaşık 27 gün sürer.")])
         self.assertEqual([o.ifade for o in sonuc.olgular], ["yaklaşık 27 gün"])
         self.assertEqual(sonuc.belirsizler, [])
+
+
+class CumleBasiVeOneriTest(unittest.TestCase):
+    OZGUN = ("Ardından halk kütüphanesinden ulaştığınız metinlerden birini seçiniz. Elde ettiğiniz bilgileri sınıfta "
+             "paylaşınız. Süreci amaca uygunluk açısından Ankara ile birlikte değerlendiriniz.")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.yazim = YazimAnalizoru()
+        cls.paragraf = p(90, 1, cls.OZGUN)
+        cls.baglam = md.baglam_olustur("ornek", ornek_paragraflar() + [cls.paragraf], 5, cls.yazim)
+
+    def yazim_kartlari(self, metin):
+        return {k.sorunlu: k.oneri for k in md.denetle(self.baglam, self.paragraf, metin).kartlar if k.kriter == "yazim"}
+
+    def test_cumle_basi_ve_oneriler(self):
+        metin = (self.OZGUN.replace("Ardından", "Arıdndan").replace("ettiğiniz", "ettikiniz")
+                 .replace("sınıfta", "sınıfda").replace("amaca", "amaça"))
+        self.assertEqual(self.yazim_kartlari(metin),
+                         {"Arıdndan": "Ardından", "ettikiniz": "ettiğiniz", "sınıfda": "sınıfta", "amaça": "amaca"})
+
+    def test_cumle_ortasindaki_ozel_isme_ve_ozgun_metne_dokunulmaz(self):
+        self.assertEqual(self.yazim_kartlari(self.OZGUN.replace("Ankara", "Zxqvara")), {})
+        paragraf = p(91, 1, "Qwrtzu bu konuyu anlattı ve öğrenciler dinledi.")  # özgün metinde cümle başı yabancı ad
+        self.assertEqual([k.tur for k in md.denetle(self.baglam, paragraf, paragraf.metin).kartlar if k.kriter == "yazim"], [])
+
+    def test_oneri_secimi(self):
+        self.assertEqual(oneri_bul("kitab", {"kitap", "kitaba"}.__contains__), "kitap")  # karışan harf önce gelir
+        self.assertIsNone(oneri_bul("kala", {"kale", "hala"}.__contains__))  # harf değişimi listede yok
+        iki = {"masa", "kasa"}.__contains__
+        self.assertIsNone(oneri_bul("asa" + "x", iki))
+        self.assertIsNone(oneri_bul("xasa", iki))  # aynı kademede iki aday: kitapta yoksa öneri yok
+        self.assertIsNone(oneri_bul("asal", {"masal", "kasal"}.__contains__))
+        self.assertEqual(oneri_bul("asal", {"masal", "kasal"}.__contains__, {"masal": 9}), "masal")
 
 
 if __name__ == "__main__":

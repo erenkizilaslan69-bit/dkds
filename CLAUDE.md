@@ -449,6 +449,10 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   («secici gecirgen», «yuksek»), fen7 s.146 («sagılanan»). (3) `nokta_eksik`: yüklem (-mıştır/-maktadır ya da yalnızca yüklem
   okunabilen -dır) + özel isim olamayacak büyük harfli kelime. Geniş «-dır + büyük harf» kuralı kitaplarda 7/7 yanlış alarm
   verdi (silindir, noktalı tayin anahtarı, devrik cümle); daraltılmış kural altı kitapta 0 bulgu, test seti oranları aynı.
+- **Cümle başı ve öneri (yalnızca canlı sayfa, yalnızca yazılan/değiştirilen kelime):** cümle başındaki büyük harfli çözümsüz
+  kelime «bilinmeyen kelime»dir ("Arıdndan"); `analiz/oneri.py` tek işlemlik öneri üretir (karışan harf > yer değişimi >
+  silme/ekleme; aynı kademede tek aday ya da kitapta baskın aday). Kitap analizine alınmadı: altı kitapta cümle başı kuralı
+  yabancı adlar ve terimlerde yanlış alarm (biyoloji9 137), öneri ise geçerli kelimelere saçma aday veriyor ("internet"→"interne").
 - Süzgeç araçlarının anahtarı kitaba özeldir (`f_tur_<kitap>`): aynı anahtarla kitap değişince tarayıcı önceki kitabın seçili
   türlerini gösteriyordu.
 - Yazım «bilinmeyen kelime» ek sözlüğü: TDK (sozluk.gov.tr/gts?ara=SÖZCÜK, istemci `User-Agent` ister, ara sıra boş yanıt döner;
