@@ -113,6 +113,8 @@ TARIH_VARLIK_DISI = frozenset(
     cumhuriyet osmanlı türk türkler
     """.split()
 )
+# "son yedi yılda": geriye doğru sayılan zaman aralığıdır, varlığın süre/dönme/dolanma özelliği değil
+_GECEN_SURE = re.compile(r"\bson\s+(?:yaklaşık\s+)?$", re.IGNORECASE)
 _ETIKET_SONU = re.compile(r"\s+:")  # "Süre : 40 dk" gibi form etiketi
 _KUNYE_ETIKETI = re.compile(r"\b(?:Adı|Amaç|Süre|Konu|Kazanım|Araç|Gereç|Malzeme)\b")
 _SURE_ETIKETI = re.compile(r"\bSüre\s*:?\s*$")
@@ -677,6 +679,7 @@ class TutarlilikAnalizoru:
                     continue  # "Süre 80 dk" etkinlik künyesidir
                 adaylar.append((bas, son, o.alt, o.ust, o.yaklasik, o.tolerans, o.boyut, o.birim))
 
+            adaylar = [a for a in adaylar if not (a[6] == "zaman" and _GECEN_SURE.search(cumle[: a[0]]))]
             for bas, son, alt, ust, yaklasik, tolerans, boyut, birim in adaylar:
                 adlar = yakin_varliklar(cumle, bas, son, kucukler, orta_buyukler, kisa, tarih=boyut == "tarih",
                                         en_fazla=1 if boyut == "tarih" else OLCU_VARLIK_SAYISI)

@@ -24,13 +24,14 @@ from .analiz.okunabilirlik import (
 )
 from .analiz.tutarlilik import TutarlilikAnalizoru, celisiyor_mu, eslestir
 from .analiz.ulusal_metin import ulusal_metin_sayfalari
-from .analiz.yazim import YazimAnalizoru, _kelimeler, denetlenen_paragraflar
+from .analiz.yazim import KARAKTER_KAYBI_GUVEN, YazimAnalizoru, _kelimeler, denetlenen_paragraflar
 from . import gorunum
 from .models import Bulgu, Paragraf
 
 EN_AZ_KELIME = 25
 EN_COK_KELIME = 110
 HATA_SAYISI = (3, 5)  # rastgele yerleştirilen hata sayısı (alt, üst)
+TURKCE_KARAKTER_GUVEN = 0.7
 KISA_METIN_KELIME = 40  # ana analizde bundan kısa paragraflar komşularıyla birleştirilir
 RENKLER = gorunum.VURGU_ARKA_PLANLARI  # metin içi vurgu arka planları (renk şeması dkds/gorunum.py'de)
 
@@ -80,6 +81,7 @@ class Denetim:
     sure: float = 0.0
     notlar: list[str] = field(default_factory=list)  # tarih/sayı değişti ama bulgu çıkmadıysa nedeni (bilgi kutusu)
     bulgular: list[Bulgu] = field(default_factory=list)  # yazım + okunabilirlik + tutarlılık (eşleştirme için)
+    belirsizler: list[Kart] = field(default_factory=list)  # emin olunamayan çiftler: bulgu değildir, sayıya girmez
 
 
 # ------------------------------------------------------------------ bağlam
@@ -155,7 +157,24 @@ def _yazim_bulgulari(baglam: KitapBaglami, p: Paragraf, metin: str) -> list[Bulg
     yeni = Paragraf(sayfa=p.sayfa, paragraf=p.paragraf, metin=metin, konum=p.konum, tur="govde")
     bulgular = baglam.yazim.paragraf_incele(yeni)
     baglam.yazim._alan_terimlerini_isaretle(bulgular)
+    _yazilan_karakter_eksikleri(p, metin, bulgular)
     return [b for b in bulgular if b.guven >= 0.5 and b.tur not in ("karakter_kaybi", "cikarim_sorunu")]
+
+
+def _yazilan_karakter_eksikleri(p: Paragraf, metin: str, bulgular: list[Bulgu]) -> None:
+    """Kullanıcının yazdığı "oldukca" PDF sorunu değil yazım hatasıdır.
+
+    Kitap analizinde Türkçe karakterle geçerli olan çözümsüz kelime «karakter kaybı» (çıkarım sorunu) sayılıp gizlenir.
+    Canlı sayfada yalnızca özgün paragrafta OLMAYAN (kullanıcının yazdığı ya da değiştirdiği) kelime için «Türkçe
+    karakter eksik olabilir» bulgusuna çevrilir; özgün metindeki yazı tipi kaynaklı olanlar gizli kalır."""
+    ozgun = Counter(_kelimeler(p.metin))
+    yazilan = set(Counter(_kelimeler(metin)) - ozgun)
+    for b in bulgular:
+        kelimeler = _kelimeler(b.sorunlu_metin)
+        if b.tur != "karakter_kaybi" or b.guven != KARAKTER_KAYBI_GUVEN or not set(kelimeler) & yazilan:
+            continue
+        b.tur, b.guven = "turkce_karakter", TURKCE_KARAKTER_GUVEN
+        b.aciklama = f"Türkçe karakter eksik olabilir: {b.oneri}"
 
 
 def _okunabilirlik(baglam: KitapBaglami, p: Paragraf, metin: str):
@@ -298,7 +317,7 @@ def denetle(baglam: KitapBaglami, p: Paragraf, metin: str) -> Denetim:
         sonuc.kartlar.append(Kart("tutarlilik", b.tur, b.aciklama, b.oneri, b.guven, benim_ifadem or "",
                                   f"Kitabın {diger_sayfa}. sayfasında «{diger_ifade}» yazıyor; burada «{benim_ifadem}»."))
     for x in belirsiz:
-        sonuc.kartlar.append(Kart("tutarlilik", "belirsiz", f"«{x.varlik}» için {x.a.sayfa}. ve {x.b.sayfa}. sayfadaki değerler "
+        sonuc.belirsizler.append(Kart("tutarlilik", "belirsiz", f"«{x.varlik}» için {x.a.sayfa}. ve {x.b.sayfa}. sayfadaki değerler "
                                   f"(«{x.a.ifade}», «{x.b.ifade}») farklı ama aynı nicelik olup olmadığı anlaşılamadı: {x.neden}.",
                                   "Basılı sayfalarda kontrol edin.", None))
     sonuc.sure = time.time() - baslangic

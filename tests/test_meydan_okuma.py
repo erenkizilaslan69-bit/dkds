@@ -263,5 +263,60 @@ class DegisenOlguNotuTest(unittest.TestCase):
         self.assertEqual(md.skor_metni(hata.yerlestirmeler), "Yerleştirilen 1 hatadan 0 tanesi bulundu.")
 
 
+class CanliDenemeDuzeltmeleriTest(unittest.TestCase):
+    """Elle denemede görülenler: Türkçe karakteri eksik kelime, eksik nokta, belirsiz adaylar, "son N yıl"."""
+
+    OZGUN = ("Ay yüzeyinde kraterler oldukça fazladır. Bilim insanları bu konuda bir çalışma yapmıştır. "
+             "Bu çalışmada binlerce görüntü incelenerek kraterler sayılmıştır.")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.yazim = YazimAnalizoru()
+        cls.paragraf = p(80, 1, cls.OZGUN)
+        cls.baglam = md.baglam_olustur("ornek", ornek_paragraflar() + [cls.paragraf], 5, cls.yazim)
+
+    def turler(self, metin):
+        return [(k.tur, k.sorunlu) for k in md.denetle(self.baglam, self.paragraf, metin).kartlar if k.kriter == "yazim"]
+
+    def test_yazilan_turkce_karakter_eksigi(self):
+        d = md.denetle(self.baglam, self.paragraf, self.OZGUN.replace("oldukça", "oldukca"))
+        kart, = [k for k in d.kartlar if k.tur == "turkce_karakter"]
+        self.assertEqual((kart.sorunlu, kart.aciklama), ("oldukca", "Türkçe karakter eksik olabilir: oldukça"))
+
+    def test_ozgun_metindeki_karakter_kaybi_gizli_kalir(self):
+        # PDF yazı tipinden gelen "oldukca" özgün paragrafta varsa canlı sayfada da hata sayılmaz
+        paragraf = p(81, 1, self.OZGUN.replace("oldukça", "oldukca"))
+        self.assertNotIn("turkce_karakter", [k.tur for k in md.denetle(self.baglam, paragraf, paragraf.metin).kartlar])
+
+    def test_eksik_nokta(self):
+        for eski, yeni, beklenen in (("fazladır. Bilim", "fazladır Bilim", "fazladır Bilim"),
+                                     ("yapmıştır. Bu", "yapmışdır Bu", "yapmışdır Bu")):
+            self.assertIn(("nokta_eksik", beklenen), self.turler(self.OZGUN.replace(eski, yeni)))
+        self.assertEqual(self.turler(self.OZGUN), [])
+
+    def test_eksik_nokta_yanlis_alarm_vermez(self):
+        # kitaplardaki yanlış alarmlar: yalın isim, devrik cümle + özel isim, küçük harfle devam
+        for metin in ("Dereceli silindir Deney tüpü ve ampul gerekir.",
+                      "Filmin önemli karakterlerinden biridir Basri amca.",
+                      "Fırat Nehri’nin en önemli koludur Murat Nehri.",
+                      "Burası çok güzeldir bu yüzden herkes gelir."):
+            with self.subTest(metin=metin):
+                self.assertNotIn("nokta_eksik", [b.tur for b in self.yazim.paragraf_incele(p(1, 1, metin))])
+
+    def test_belirsiz_adaylar_bulgu_sayilmaz(self):
+        paragraflar = [p(50, 1, DegisenOlguNotuTest.AY_1), p(51, 1, DegisenOlguNotuTest.AY_2)]
+        baglam = md.baglam_olustur("ornek", paragraflar, 5, self.yazim)
+        d = md.denetle(baglam, paragraflar[0], paragraflar[0].metin.replace("30 gün", "36 gün"))
+        self.assertNotIn("belirsiz", [k.tur for k in d.kartlar])
+        self.assertTrue(all(k.tur == "belirsiz" for k in d.belirsizler))
+
+    def test_son_n_yil_olgu_sayilmaz(self):
+        sonuc = TutarlilikAnalizoru().incele([
+            p(1, 1, "Ay’ın yüzeyinde son yedi yılda çok sayıda krater oluştu."),
+            p(2, 1, "Ay’ın dönme hareketi yaklaşık 27 gün sürer.")])
+        self.assertEqual([o.ifade for o in sonuc.olgular], ["yaklaşık 27 gün"])
+        self.assertEqual(sonuc.belirsizler, [])
+
+
 if __name__ == "__main__":
     unittest.main()

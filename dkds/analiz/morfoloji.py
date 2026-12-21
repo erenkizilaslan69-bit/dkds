@@ -119,6 +119,19 @@ class Morfoloji:
                 return True
         return False
 
+    def bildirme_yuklemi_mi(self, kelime: str) -> bool:
+        """Kelime yalnızca yüklem olarak okunabiliyor mu ("fazladır")? Sözlükte yalın hâliyle de bulunan sözcükler
+        ("müdür", "silindir", "baldır") yüklem sayılmaz."""
+        cozumler = self._analizor._parse(kelime)
+        if any(not c.ending for c in cozumler):
+            return False
+        return any(m.id_ == "Cop" for c in cozumler for m, _ in c.morphemes)
+
+    def yalniz_siradan_mi(self, kelime: str) -> bool:
+        """Çözümlenebilen ve hiçbir çözümü özel isim olmayan kelime ("bu", "kraterlerle"; "Murat" değil)."""
+        cozumler = self._analizor._parse(kelime)
+        return bool(cozumler) and all(c.dict_item.secondary_pos.name != "ProperNoun" for c in cozumler)
+
     @property
     def onbellek_boyutu(self) -> int:
         return len(self._onbellek)

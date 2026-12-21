@@ -441,6 +441,14 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
 - **Canlı sayfada sessiz kalmama**: tarih/sayı değişti ama bulgu çıkmadıysa bilgi kutusu nedeni söyler (kitapta başka yerde
   geçmiyor / belirsiz (LLM'e gidecek) / tolerans içinde tutarlı / artık tarih sayılmıyor, ör. 2203). Skor tablosunda kaçan
   yazım hatası geçerli bir kelime olduysa «Kaçtı – geçerli bir kelime oluştu» yazar (`meydan_okuma.kacma_nedeni`).
+- **Elle denemeden sonra (21.12.2026):** (1) Belirsiz tutarlılık çiftleri canlı sayfada bulgu sayılmaz; kapalı «Belirsiz adaylar»
+  bölümündedir. «son yedi yılda» gibi geriye dönük süreler artık zaman olgusu değil (`_GECEN_SURE`); fen5 belirsiz çift 4 → 2.
+  (2) Türkçe karakteri eksik yazılan kelime («oldukca») yalnızca canlı sayfada ve yalnızca kullanıcının yazdığı/değiştirdiği
+  kelimede `turkce_karakter` bulgusudur; kitap analizinde `karakter_kaybi` (gizli) kalır, çünkü altı kitaptaki örneklerde yazı
+  tipi kaynaklı, dosya adı ve Latince ad yanlış alarmları var. Aynı listede basılıda da hatalı görünenler: biyoloji9 s.113
+  («secici gecirgen», «yuksek»), fen7 s.146 («sagılanan»). (3) `nokta_eksik`: yüklem (-mıştır/-maktadır ya da yalnızca yüklem
+  okunabilen -dır) + özel isim olamayacak büyük harfli kelime. Geniş «-dır + büyük harf» kuralı kitaplarda 7/7 yanlış alarm
+  verdi (silindir, noktalı tayin anahtarı, devrik cümle); daraltılmış kural altı kitapta 0 bulgu, test seti oranları aynı.
 - Süzgeç araçlarının anahtarı kitaba özeldir (`f_tur_<kitap>`): aynı anahtarla kitap değişince tarayıcı önceki kitabın seçili
   türlerini gösteriyordu.
 - Yazım «bilinmeyen kelime» ek sözlüğü: TDK (sozluk.gov.tr/gts?ara=SÖZCÜK, istemci `User-Agent` ister, ara sıra boş yanıt döner;

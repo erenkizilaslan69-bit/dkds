@@ -409,8 +409,15 @@ def meydan_okuma_sekmesi() -> None:
     st.subheader(f"Bulgular ({len(denetim.kartlar)})")
     if not denetim.kartlar:
         st.success("Bu metinde yazım, tutarlılık ya da okunabilirlik bulgusu yok.")
-    for sira, kart in enumerate(denetim.kartlar):
-        with st.container(border=True, key=f"kart-{kart.kriter}-{sira}"):
+    _md_kartlar(denetim.kartlar, "")
+    if denetim.belirsizler:  # bulgu sayılmaz; varsayılan olarak kapalı
+        with st.expander(f"Belirsiz adaylar ({len(denetim.belirsizler)}) – ileride yapay zekâ ile değerlendirilecek"):
+            _md_kartlar(denetim.belirsizler, "belirsiz-")
+
+
+def _md_kartlar(kartlar: list, onek: str) -> None:
+    for sira, kart in enumerate(kartlar):
+        with st.container(border=True, key=f"kart-{kart.kriter}-{onek}{sira}"):
             ust, orta = st.columns([1, 4])
             ust.markdown(f"**{panel.kriter_adi(kart.kriter)}**  \n{panel.tur_adi(kart.tur)}")
             if kart.guven is not None:

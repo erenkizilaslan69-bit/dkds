@@ -46,6 +46,7 @@ ALAN_TERIMI_GUVEN = 0.3
 KOK_ONEKI_UZUNLUGU = 6  # aynı aileden sayılmak için ortak ilk harf sayısı
 # Bu başlıklardan sonraki paragraflar (kaynak listesi: yabancı yazar ve başlıklar) yazım denetiminden çıkarılır
 _KAYNAKCA_BASLIGI = re.compile(r"^\s*kaynak(?:ça|lar)\s*$")
+NOKTA_EKSIK_GUVEN = 0.7
 KARAKTER_KAYBI_GUVEN = 0.3
 KARAKTER_KAYBI_BAGLAM_GUVEN = 0.2
 
@@ -127,6 +128,12 @@ _NOKTALAMA_SONRASI = re.compile(r"([^\W\d_]+)([,;:!?])([^\W\d_]+)")
 _NOKTA_SONRASI = re.compile(r"([a-zçğıöşü]{2,})\.([A-ZÇĞİÖŞÜ][a-zçğıöşü])")
 _TEKRAR = re.compile(r"\b(\w+)\s+(\1)\b", re.IGNORECASE)
 _KUCUK_HARFLE_CUMLE = re.compile(r"(\S*)([.!?])\s+([a-zçğıöşüâîû]\w*)")
+# Nokta eksik: yüklemden hemen sonra, arada noktalama olmadan büyük harfle başlayan sıradan bir kelime
+_YUKLEM_VE_BUYUK_HARF = re.compile(
+    r"(?<![\w'’´-])([a-zçğıöşüâîû]{4,})[ \t\n]+(?=([A-ZÇĞİÖŞÜ][a-zçğıöşüâîû]*)(?![\w'’´-]))")
+# Yanlış yazılsa da yüklem olduğu kesin olan bileşik ekler ("yapmışdır", "bulunmaktadır")
+_KESIN_YUKLEM = re.compile(r"..(?:m[ıiuü]ş[dt][ıiuü]r|m[ae]kt[ae]d[ıi]r)$")
+_BILDIRME_EKI = re.compile(r"[dt][ıiuü]r$")
 _ROMA_RAKAMI = re.compile(r"[IVXLC]+")
 # Sözlükçe maddesi: küçük harfli madde başı (en fazla üç kelime) ve hemen ardından ":"
 _SOZLUK_MADDESI = re.compile(r"(?:\s+[^\s.:;!?]+){0,2}:")
@@ -358,6 +365,18 @@ class YazimAnalizoru:
                 dogru = dogru[0].upper() + dogru[1:]
             sonuc.append(bulgu("sik_yanlis", yanlis, f"Sık yapılan bir yazım yanlışı; doğrusu '{dogru}'.",
                                dogru, guven=0.95))
+        if self.morfoloji is not None:
+            for m in _YUKLEM_VE_BUYUK_HARF.finditer(metin):
+                yuklem, sonraki = m.group(1), m.group(2)
+                if not (_KESIN_YUKLEM.search(yuklem)
+                        or (_BILDIRME_EKI.search(yuklem) and self.morfoloji.bildirme_yuklemi_mi(yuklem))):
+                    continue
+                # özel isim olabilecek kelimeden önce nokta aranmaz: devrik cümle ("biridir Basri amca")
+                if not self.morfoloji.yalniz_siradan_mi(_kucuk(sonraki)):
+                    continue
+                sonuc.append(bulgu("nokta_eksik", f"{yuklem} {sonraki}",
+                                   f"Nokta eksik olabilir: '{yuklem}' cümleyi bitiriyor gibi görünüyor, '{sonraki}' "
+                                   "büyük harfle başlıyor.", f"{yuklem}. {sonraki}", guven=NOKTA_EKSIK_GUVEN))
         # Bozuk kodlamalı metinde ("ezan�ar") kelimeler parçalanır; morfolojik denetim
         # anlamsız parçaları yazım hatası sanır. Bu sayfalar için cikarim.py zaten uyarı verir.
         if self.morfoloji is not None and "�" not in metin:
