@@ -321,21 +321,20 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   ikinci paragrafa kayıyordu: ilk 3 paragraf aranır; ilk dizeden önceki paragraflar marş dörtlüğü, sonraki tırnaksız olmalı).
   Sonra 21 → 9 (6 gerçek hepsi duruyor; kalanlar "çarçube" Farsça sözcük, s.99 okunabilirlik yönergesi, s.158 tutarlılık).
   Diğer altı kitapta yalnızca "Elâzığ !" bulguları kalktı (6 tane).
-- **zeyrek bazı sözcüklerde çalıştırmadan çalıştırmaya farklı karar veriyor** ("tıbbın": üç denemede Yanlış, Doğru, Yanlış).
-  Önce/sonra karşılaştırmasında ±1-2 bilinmeyen kelime bulgusu kural değişikliğinden değil bundan gelebilir; kesin karşılaştırma
-  için `PYTHONHASHSEED=0` kullanılır.
-- **Tutarlılık düzeltmesi (matematik5):** "Bilge Hanım" (s.156) ile "Asya Hanım" (s.158) son sözcük "hanım"la aynı varlık
-  sayılıp sahte çelişki veriyordu → unvanlar (hanım, bey, öğretmen, hoca, efendi) genel son sözcük listesinde; ayrıca "Problem N"
-  etiketinden sonra aynı sayfada sonraki başlığa kadar gelen paragraflar alıştırma gibi olgu dışı (`_PROBLEM_ETIKETI`). Etiket
-  yalnızca matematik5'te var (30 tane): olgu 94, belirsiz çift 52 → 11, aday 1 → 0; altı kitap ve test seti (çelişki %77,
-  yanlış alarm 0) değişmedi. Görünen bulgu 21 → 8, doğruluk 6/8. Kapsam dışı kaldı: etiketsiz hikâye cümleleri ("Elif öğretmen, …").
+- **Belirlenimcilik (26.12.2026):** zeyrek "tıbbın" gibi sözcüklerde çalıştırmadan çalıştırmaya farklı karar veriyordu (PYTHONHASHSEED
+  0, 3, 4, 5'te geçerli; 1, 2, 6, 7'de geçersiz). Kök neden: `morphotactics.generate_modified_root_nodes` sözlük maddesinin
+  özniteliklerini küme sırasıyla uyguluyor; "tıp" hem Voicing (p→b) hem Doubling taşır, önce Voicing "tıbb" (doğru), önce Doubling
+  "tıpb" (yanlış) verir. `morfoloji.py` yaması öznitelikleri enum tanım sırasıyla (Zemberek'in EnumSet sırası: Voicing, Doubling'den
+  önce) uygulatır. İkinci kaynak yazım analizörünün alan terimi açıklamasındaki aile örnekleriydi (küme sırası) → (geçiş, ad)
+  sırasıyla. Doğrulama: biyoloji9 ve matematik5 ayrı süreçlerde 3 kez, yedi kitap 2 kez, `degerlendir` 2 kez: çıktılar bayt bayt
+  aynı (PYTHONHASHSEED sabitlemeye gerek kalmadı); yedi kitabın bulgu sayıları ve test seti oranları yeniden üretimde değişmedi.
 - Kitap özellikleri: problem cümlelerindeki sayılar tutarlılıkta çok olgu üretir (94 olgu, 52 belirsiz çift); rakamlar ve
   semboller kelime sayılmadığı için sayı yoğun birimler Ateşman'da kolay görünür.
 
 ## Yazım analizörü notları
 
 - zeyrek 0.1.3'te durum bozulması hatası var (lru_cache'li küme değiştiriliyor); `morfoloji.py`
-  çalışma anında yamalıyor. Yama kaldırılırsa sonuçlar çalıştırmadan çalıştırmaya değişir.
+  çalışma anında yamalıyor. Yama kaldırılırsa sonuçlar çalıştırmadan çalıştırmaya değişir (yamanın üç parçası: durum bozulması, kopya, kök sırası).
   Yama bu sürümün iç yapısına bağlı: requirements.txt'de `zeyrek==0.1.3` sabit, yükseltme yapılırsa
   yamanın hâlâ işe yaradığı `tests/test_morfoloji.py` ile kontrol edilmeli.
 - fen5 s.56–57, 96–97: dekoratif Jokerman yazı tipi ş/ğ'yi s/g kodluyor; basılı hali doğru

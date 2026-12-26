@@ -73,6 +73,29 @@ def _zeyrek_yamasi() -> None:
         return yol
 
     morphotactics.SearchPath.initial = classmethod(baslangic)
+
+    # 3. Kök değişikliklerinin sırası. generate_modified_root_nodes(), sözlük maddesinin özniteliklerini küme sırasıyla
+    # uyguluyor; "tıp" gibi hem Voicing (p→b) hem Doubling (çift ünsüz) taşıyan köklerde sıra sonucu değiştiriyor:
+    # önce Voicing: "tıbb" (doğru), önce Doubling: "tıpb" (yanlış) ve "tıbbın" geçersiz çıkıyordu. Enum kümesi hash'e göre
+    # sıralandığından sonuç PYTHONHASHSEED'e bağlıydı. Çözüm: öznitelikler enum tanım sırasıyla (Zemberek'in EnumSet sırası:
+    # Voicing, Doubling'den önce) uygulanır.
+    from zeyrek.attributes import RootAttribute
+
+    sira = {oznitelik: i for i, oznitelik in enumerate(RootAttribute)}
+
+    class SiraliKume(set):
+        def __iter__(self):
+            return iter(sorted(set.__iter__(self), key=sira.__getitem__))
+
+    sinif = morphotactics.StemTransitionsMapBased
+    orijinal_kok = sinif.generate_modified_root_nodes
+
+    def sirali_kok(self, dict_item):
+        if not isinstance(dict_item.attributes, SiraliKume):
+            dict_item.attributes = SiraliKume(dict_item.attributes)
+        return orijinal_kok(self, dict_item)
+
+    sinif.generate_modified_root_nodes = sirali_kok
     _YAMA_UYGULANDI = True
 
 

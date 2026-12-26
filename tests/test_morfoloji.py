@@ -66,5 +66,22 @@ class MorfolojiTest(unittest.TestCase):
         self.assertEqual(self.morfoloji.onbellek_boyutu, boyut)
 
 
+class KokSirasiDeterminizmiTest(unittest.TestCase):
+    """zeyrek, Voicing+Doubling taşıyan köklerde ("tıp" -> "tıbb") öznitelikleri küme sırasıyla uyguluyordu;
+    sonuç PYTHONHASHSEED'e bağlıydı ("tıbbın" bazı çalıştırmalarda geçersiz)."""
+
+    def test_tibbin_her_tohumda_gecerli(self):
+        import os
+        import subprocess
+        import sys
+
+        kod = ("from dkds.analiz.morfoloji import Morfoloji; m = Morfoloji(); "
+               "print(all(m.gecerli_mi(k) for k in ('tıbbın', 'tıbbi', 'hakkı', 'sebebi')))")
+        for tohum in ("0", "1", "2", "6", "7"):  # eski kodda 1, 2, 6, 7 tohumları "tıbbın"ı geçersiz buluyordu
+            sonuc = subprocess.run([sys.executable, "-W", "ignore", "-c", kod], capture_output=True, text=True,
+                                   env={**os.environ, "PYTHONHASHSEED": tohum, "PYTHONPATH": os.getcwd()})
+            self.assertEqual(sonuc.stdout.strip(), "True", f"tohum {tohum}: {sonuc.stderr[-300:]}")
+
+
 if __name__ == "__main__":
     unittest.main()

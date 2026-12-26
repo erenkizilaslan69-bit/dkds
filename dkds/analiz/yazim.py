@@ -316,7 +316,7 @@ class YazimAnalizoru:
                 continue
             b.guven = ALAN_TERIMI_GUVEN
             if len(uyeler) > 1:
-                ornek = ", ".join(sorted(uyeler, key=lambda u: -self._kitap_kelimeleri[u])[:3])
+                ornek = ", ".join(sorted(uyeler, key=lambda u: (-self._kitap_kelimeleri[u], u))[:3])
                 b.aciklama = (f"'{b.sorunlu_metin}' Türkçe kök ve eklere ayrılamadı; kitapta bu kök ailesi ({ornek}...) "
                               f"{gecis} kez geçiyor, alan terimi olabilir.")
             else:
