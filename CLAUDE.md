@@ -104,7 +104,8 @@ Tutarlı örnek (yanlış alarm üretmemeli):
   serinin 1. kitabı), fen5 (152) ve sosyalbilgiler5 (154) → 5. sınıf (392 birim), fen7 (153 sayfa,
   1. kitap; sözlük ve kaynakçayla bittiği için eksik değil), biyoloji9 (184). Ara sınıflar (4, 6, 8)
   komşulardan doğrusal ara değerdir. Birim bazında Ateşman (düşük = zor), ölçüm sürümü 6 (sürüm 3'e göre: satır sonu
-  yumuşak tire birleştirmesi (4), ulusal metin sayfaları ölçüm dışı (5), negatif puan kuralı + sözlükçe/ad listesi atlama (6)):
+  yumuşak tire birleştirmesi (4), ulusal metin sayfaları ölçüm dışı (5), negatif puan kuralı + sözlükçe/ad listesi atlama (6);
+  sürüm 7 (26.12.2026) yalnızca ortancaları 0,0-0,1 oynattı, %10 sınırları aynı kaldı; tablo sürüm 7'dir):
 
   | sınıf | birim | %10 | ortanca | %90 | B-Y ortanca |
   |---|---|---|---|---|---|
@@ -114,7 +115,7 @@ Tutarlı örnek (yanlış alarm üretmemeli):
   | 6 | ara | 29,4 | 47,1 | 64,3 | 15,4 |
   | 7 | 208 | 27,2 | 45,0 | 62,3 | 16,0 |
   | 8 | ara | 25,3 | 43,1 | 60,3 | 17,4 |
-  | 9 | 338 | 23,4 | 41,2 | 58,3 | 18,9 |
+  | 9 | 338 | 23,4 | 41,1 | 58,3 | 18,9 |
 
 - **Sınıf eğilimi gerçek ama zayıf ve eşit adımlı değil** (ölçüm sürümü 3 değerleri; sürüm 4'te biyoloji9 ortancası -2,7 düştü
   ve bu aralıklar yeniden hesaplanmadı, fen7→biyoloji9 farkı büyümüş olmalı; bootstrap %95 aralığı):
@@ -559,3 +560,30 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   Yedi Türkçe kitabın bulguları ve `degerlendirme.json` bayt bayt aynı (dil kapısı: İngilizce oranı < %3). Sentetik test (32 paragraf, 3 kitap):
   16/16 hata bulundu, temiz paragrafta yanlış alarm 0. ingilizce5'in bir paragrafına 5 harf hatası konunca (silme, yer değiştirme, değiştirme,
   ekleme, çiftleme) iki paragrafta da 5/5 bulundu (öneriler doğru). Sınır: kitapta gerçek yazım hatası olmadığı için kesinlik ölçülemedi.
+
+## Doğrulama işaretlemesinden düzeltmeler (100 bulgu elle işaretlendi; 26.12.2026)
+
+- **İşaretli küme** (`cikti\dogrulama.json`, 21 gerçek / 77 yanlış / 2 emin değilim; doğruluk 21/98 = %21,4): yanlış alarmların 43'ü
+  «bilinmeyen kelime» (Latince adlar, tanımlı terimler, şekil etiketleri, listeler), 15'i «X :» etiketlerinde noktalama öncesi boşluk,
+  8'i okunabilirlik (çoğu etkinlik yönergesi), 5'i diyalogda küçük harfle cümle, 3'ü noktalama sonrası boşluk.
+- **Alan terimi kanıtları** (`yazim._terim_kanitlarini_isaretle`; kitapta 3 kezden az geçse de «bilinmeyen kelime» güven 0,3'e düşer):
+  A tanım kalıbı ("grana diye adlandırılır", "hif adı verilen", "Buz satrancı da denilen curling", "olarak bilinen kokoşnikle"),
+  B PDF'te kısa kalın/italik öbek (`yazi_bilgisi.vurgulu_kelimeler`, `CikarimSonucu.vurgulu_kelimeler`; öbek ≤ 4 kelime, uzunsa
+  yalnızca parantezden önceki Latince ad), C aynı sayfadaki `etiket` paragrafında geçiyor, D virgüllü listede diğer öğelerin ≥ %50'si
+  bilinmeyen/terim. Bir biçim bir yerde kanıtlanırsa kitapta her yerde terimdir. **Koruma:** tek işlemle kitapta geçen geçerli bir
+  kelimeye dönüşen biçim ("anektod" → "anekdot") hiçbir kanıtla gizlenmez (gerçek yazım hatası; ilk denemede C kuralı "Anektod kaydı"
+  etiketi yüzünden bunu gizliyordu). Sınır: tanım kalıbında gerçekten yanlış yazılmış ama öneri üretilemeyen kelime gizlenir
+  (biyoloji9 s.57 "makromoleküller" «olarak adlandırılır» önünde; basılı sayfada da böyle yazılı, işaret gözden geçirilmeli).
+- **Noktalama sonrası görsel boşluk** (`yazi_bilgisi.noktalama_bosluklari`, PyMuPDF rawdict karakter koordinatları): noktalamayla
+  sonraki harf arasındaki mesafe > 0,12 punto ya da yazı biçimi kalın→normal değişiyorsa ("ultrason:Yüksek" tanım maddesi) bulgu
+  yok. Yedi kitaptaki 12 bulgunun 11'inde karakterler gerçekten bitişik ("yaşar.Tohumlu", "Prof.Dr.", "Özyürek,A"; boşluk 0,0) ve
+  kalır; yalnızca fen7 s.150 "ultrason:Yüksek" yazı tipi sınırından düştü. Metin çıkarma 5,0 → 6,1 sn (306 sayfa).
+- **Okunabilirlik:** sayı okunuşları ("sekiz milyon beş yüz bin") hece ve kelime sayımına girmez (`sayi_okunusu_maskesi`; "bir", "yedi",
+  "yüz", "bin" gibi sıradan sözcükler yalnızca yanında başka sayı sözcüğü varsa; milyon/milyar/trilyon tek başına). Ölçüm sürümü 7,
+  referans yeniden üretildi. Sekiz kitapta yalnızca ≈15 birim sayı okunuşu içerir; bulgu değişmedi.
+  **Yapılmayan:** «ortalama cümle uzunluğu sınıf ortancasından kısaysa işaretleme». Sekiz kitapta 66 sınıf-üstü bulgudan 5'i bu
+  koşulu taşır ve işaretli kümede 1 gerçek (fen3 s.9), 2 yanlış (fen3 s.24, matematik5 s.99) içerir; fen3 s.9 ile s.24 aynı profilde
+  (etkinlik yönergesi, kısa cümle, "-ımız" ekli uzun kelimeler) olduğundan kural ikisini ayıramaz ve gerçek hatayı da düşürürdü.
+- **Sınır / yapılmayanlar:** fen5 "Tükiye" ve fen7 "Sindirilmeyenen" bu değişikliklerden önce de bulunmuyordu (özel isim / cümle başı büyük
+  harfli çözümsüz kelime kitap analizinde denetlenmez; yalnızca canlı sayfada). «X :» etiketlerinde noktalama öncesi boşluk (15/16
+  yanlış) ve diyalogda küçük harfle cümle (5/5 yanlış) henüz düzeltilmedi.
