@@ -130,5 +130,12 @@ class BaglamTest(unittest.TestCase):
         self.assertLessEqual(len(dg.baglam_cumlesi("a" * 1000, "a")), 401)
 
 
+class KitapSayisiYazisiTest(unittest.TestCase):
+    def test_sayiya_gore_yazilir(self):
+        self.assertEqual(dg.kitap_sayisi_yazisi(6), "Altı kitabın")
+        self.assertEqual(dg.kitap_sayisi_yazisi(8), "Sekiz kitabın")
+        self.assertEqual(dg.kitap_sayisi_yazisi(12), "12 kitabın")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 """Gerçek kitaplardaki bulguların doğruluğunun (precision) elle ölçümü.
 
-Altı kitabın varsayılan süzgeçte görünen bulgularından sabit tohumlu (2026) tabakalı bir örneklem seçilir; kullanıcı her
+Hazır analizdeki kitapların varsayılan süzgeçte görünen bulgularından sabit tohumlu (2026) tabakalı bir örneklem seçilir; kullanıcı her
 bulguyu «Gerçek hata» / «Yanlış alarm» / «Emin değilim» diye işaretler, işaretler `cikti/dogrulama.json`'a yazılır.
 Bu modül arayüzden bağımsızdır (Streamlit ve PyMuPDF'e bağlı değil): örneklem, kayıt, Wilson aralığı ve sonuç tabloları.
 """
@@ -24,6 +24,14 @@ KARARLAR = {GERCEK: "Gerçek hata", YANLIS: "Yanlış alarm", EMIN_DEGIL: "Emin 
 
 
 # ------------------------------------------------------------------ örneklem
+
+
+_SAYI_YAZISI = {1: "Bir", 2: "İki", 3: "Üç", 4: "Dört", 5: "Beş", 6: "Altı", 7: "Yedi", 8: "Sekiz", 9: "Dokuz", 10: "On"}
+
+
+def kitap_sayisi_yazisi(n: int) -> str:
+    """"Altı kitabın", "Sekiz kitabın"...: örneklemin geldiği kitap sayısına göre cümle başı ("Yedi kitabın")."""
+    return f"{_SAYI_YAZISI.get(n, str(n))} kitabın"
 
 
 def bulgu_kimligi(kitap: str, b: dict) -> str:

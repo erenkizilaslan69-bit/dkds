@@ -541,7 +541,8 @@ def dogrulama_sekmesi() -> None:
     isaretler = dogrulama.isaretleri_oku(yol)
     kimlikler = {o["id"] for o in ornek}
     yapilan = sum(1 for k in isaretler if k in kimlikler)
-    st.caption(f"Altı kitabın varsayılan süzgeçte görünen bulgularından tabakalı rastgele örneklem ({len(ornek)} bulgu, sabit tohum "
+    kitap_yazisi = dogrulama.kitap_sayisi_yazisi(len({o["kitap"] for o in ornek}))
+    st.caption(f"{kitap_yazisi} varsayılan süzgeçte görünen bulgularından tabakalı rastgele örneklem ({len(ornek)} bulgu, sabit tohum "
                f"{dogrulama.TOHUM}: herkes aynı örneklemi görür). Her bulguyu basılı sayfaya bakarak işaretleyin; işaretler "
                "kaydedilir, panel kapanıp açılınca kaldığınız yerden devam edersiniz.")
     st.progress(yapilan / len(ornek), text=f"{yapilan} / {len(ornek)} bulgu işaretlendi")
