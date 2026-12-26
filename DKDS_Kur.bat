@@ -40,7 +40,7 @@ if errorlevel 1 goto pip_hata
 rem --- 5. Kurulum denemesi
 echo.
 echo Kurulum denetleniyor...
-".venv\Scripts\python.exe" -c "import fitz, streamlit, openpyxl; from dkds.analiz.morfoloji import Morfoloji; assert Morfoloji().gecerli_mi('kitap')"
+".venv\Scripts\python.exe" -W ignore -c "import fitz, streamlit, openpyxl; from dkds.analiz.morfoloji import Morfoloji; assert Morfoloji().gecerli_mi('kitap')"
 if errorlevel 1 goto hata
 
 if not exist "veri" mkdir veri

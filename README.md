@@ -3,6 +3,8 @@
 Ders kitaplarında içerik ve tutarlılık hatalarını PDF üzerinden otomatik olarak tespit eden sistem.
 Tespit edilen her sorun, açıklamasıyla birlikte kitabın ilgili **sayfa ve paragrafında** gösterilir.
 
+**Kurulum:** `DKDS_Kur.bat`, sonra `DKDS_Baslat.bat`. Teknik olmayan kullanıcılar için: [docs/Kullanim_Kilavuzu.md](docs/Kullanim_Kilavuzu.md).
+
 ## Değerlendirme kriterleri
 
 | Kriter | Yöntem | Durum |
