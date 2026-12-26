@@ -59,7 +59,9 @@ def analiz_calistir(sonuc: CikarimSonucu, sinif: int | None, ilerleme: Ilerleme 
     # İngilizce ders kitabı: İngilizce paragraflar Türkçe kriterlere girmez (yalnızca İngilizce yazım denetimi alır)
     paragraflar, ingilizce, sonuc.dil_ozeti = dilleri_ayir(sonuc.paragraflar)
     bildir(0.35, "Yazım analizi (morfolojik kelime denetimi)")
-    bulgular: list[Bulgu] = YazimAnalizoru().analiz_et(
+    yazim = YazimAnalizoru()
+    yazim.vurgulu_kelimeler = {s: set(k) for s, k in sonuc.vurgulu_kelimeler.items()}
+    bulgular: list[Bulgu] = yazim.analiz_et(
         paragraflar, ilerleme=lambda o: bildir(0.35 + 0.4 * o, f"Yazım analizi (%{o * 100:.0f})"))
     if ingilizce:
         from .analiz.ingilizce_yazim import IngilizceYazim

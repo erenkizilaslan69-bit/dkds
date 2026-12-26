@@ -33,6 +33,7 @@ from itertools import combinations
 from ..models import Bulgu, Paragraf
 from .ulusal_metin import ulusal_metinleri_ayikla
 from .morfoloji import Morfoloji
+from .oneri import oneri_bul
 
 KRITER = "yazim"
 INCELENEN_TURLER = {"govde", "soru", "liste"}
@@ -44,6 +45,17 @@ BILINMEYEN_GUVEN = 0.5
 ALAN_TERIMI_EN_AZ_GECIS = 3
 ALAN_TERIMI_GUVEN = 0.3
 KOK_ONEKI_UZUNLUGU = 6  # aynı aileden sayılmak için ortak ilk harf sayısı
+# Terim kanıtları (kitapta 3 kezden az geçse de «bilinmeyen kelime» alan terimi sayılır; güven ALAN_TERIMI_GUVEN):
+#   A tanım kalıbı ("grana diye adlandırılır", "hif adı verilen", "Buz satrancı da denilen curling")
+#   B PDF'te kısa kalın/italik öbek (Latince tür adı "Pinus pinea"; yazi_bilgisi.py)
+#   C aynı sayfadaki şekil/görsel etiketinde geçiyor ("Grana")
+#   D virgülle sıralanmış listede öğelerin en az yarısı bilinmeyen/terim ("ksantofil, beta-karoten, lutein, likopen")
+LISTE_EN_AZ_OGE = 3
+LISTE_DIGER_OGE_ORANI = 0.5
+_TANIM_SONRA = (r"(?:(?:diye |olarak |adıyla )?(?:adlandırıl(?:ır|an|maktadır|mıştır)|isimlendiril(?:ir|en)|anıl(?:ır|an)|"
+                r"tanımlan(?:ır|an))|(?:olarak |diye )?bilin(?:ir|en|mektedir)|adı\s+veril(?:ir|en|mektedir|miştir|miş)|"
+                r"den(?:ir|il(?:ir|en|mektedir|miştir|miş)|en|mektedir|miş))\b")
+_TANIM_ONCE = (r"(?:(?:olarak |diye )?(?:bilinen|adlandırılan|isimlendirilen)|adı\s+verilen|denilen|denen)")
 # Bu başlıklardan sonraki paragraflar (kaynak listesi: yabancı yazar ve başlıklar) yazım denetiminden çıkarılır
 # Başlıkta yazı tipi artığı olabilir ("KAYNAKÇA�", matematik5 s.169)
 _KAYNAKCA_BASLIGI = re.compile(r"^\W*kaynak(?:ça|lar)\W*$")
@@ -278,6 +290,10 @@ class YazimAnalizoru:
         self.morfoloji = morfoloji if sozluk_denetimi else None
         self._turkce_bicim: dict[str, str | None] = {}  # kelime -> geçerli Türkçe karakterli biçimi
         self._kitap_kelimeleri: Counter[str] = Counter()
+        # sayfa -> kalın/italik kelimeler (CikarimSonucu.vurgulu_kelimeler); boşsa B kuralı çalışmaz
+        self.vurgulu_kelimeler: dict[int, set[str]] = {}
+        self._paragraf_metinleri: dict[tuple[int, int], str] = {}
+        self._etiket_kelimeleri: dict[int, Counter[str]] = {}
 
     def analiz_et(self, paragraflar: Iterable[Paragraf], ilerleme=None) -> list[Bulgu]:
         """`ilerleme(oran)`: isteğe bağlı, yaklaşık her 100 paragrafta (0-1) çağrılır."""
@@ -286,6 +302,11 @@ class YazimAnalizoru:
         # Kitaptaki kelime sıklıkları: "yasamın" gibi geçerli görünen ama karakter
         # kaybına uğramış kelimeleri ayırt etmek için kullanılır.
         self._kitap_kelimeleri = Counter(k for p in paragraflar for k in _kelimeler(p.metin))
+        self._paragraf_metinleri = {(p.sayfa, p.paragraf): p.metin for p in paragraflar}
+        self._etiket_kelimeleri = {}
+        for p in paragraflar:
+            if p.tur == "etiket":
+                self._etiket_kelimeleri.setdefault(p.sayfa, Counter()).update(_kelimeler(p.metin))
         bulgular: list[Bulgu] = []
         denetlenenler = list(denetlenen_paragraflar(paragraflar))
         for i, p in enumerate(denetlenenler):
@@ -326,6 +347,80 @@ class YazimAnalizoru:
             else:
                 b.aciklama = (f"'{b.sorunlu_metin}' Türkçe kök ve eklere ayrılamadı; kitapta {gecis} kez geçiyor, "
                               "alan terimi olabilir.")
+        self._terim_kanitlarini_isaretle(bulgular)
+
+    # ------------------------------------------------------------------ terim kanıtları (A-D)
+
+    def _kanit_tanim(self, kelime: str, metin: str) -> str | None:
+        """A: "X denir / X adı verilen / X olarak bilinir" ya da "denilen X / adı verilen X" kalıbı."""
+        k = re.escape(kelime)
+        sonra = re.search(rf"(?<![\w]){k}[\"”’')\]]*,?\s*(?:\([^)]{{0,40}}\)\s*)?{_TANIM_SONRA}", metin, re.I)
+        once = re.search(rf"{_TANIM_ONCE}\s+[\"“‘'(]?{k}(?![\w])", metin, re.I)
+        m = sonra or once
+        if not m:
+            return None
+        return f"tanım kalıbında geçiyor («{metin[max(0, m.start() - 15):m.end()].strip()}»)"
+
+    def _kanit_vurgu(self, sayfa: int, bicim: str) -> str | None:
+        """B: aynı sayfada kısa kalın/italik öbeğin içinde."""
+        return "PDF'te kalın ya da italik yazılmış" if bicim in self.vurgulu_kelimeler.get(sayfa, ()) else None
+
+    def _kanit_etiket(self, sayfa: int, paragraf: int, bicim: str) -> str | None:
+        """C: aynı sayfadaki şekil/görsel etiketinde geçiyor (başka paragrafta)."""
+        # bulgular yalnızca gövde/soru/liste paragraflarından gelir; etiket paragrafları hep başka paragraftır
+        return "aynı sayfadaki şekil/görsel etiketinde geçiyor" if self._etiket_kelimeleri.get(sayfa, {}).get(bicim) else None
+
+    def _kanit_liste(self, kelime: str, bicim: str, metin: str, bilinmeyenler: set[str]) -> str | None:
+        """D: virgülle sıralanmış listede diğer öğelerin en az yarısı bilinmeyen/terim."""
+        for m in re.finditer(rf"(?<![\w]){re.escape(kelime)}(?![\w])", metin):
+            bas = max((metin.rfind(c, 0, m.start()) for c in ".;:!?()"), default=-1) + 1
+            son = [i for i in (metin.find(c, m.end()) for c in ".;:!?()") if i >= 0]
+            parca = metin[bas:min(son) if son else len(metin)]
+            oge_metinleri = [o.strip() for o in re.split(r",|\s+(?:ve|veya|ile)\s+", parca) if o.strip()]
+            if len(oge_metinleri) < LISTE_EN_AZ_OGE:
+                continue
+            kendi = [o for o in oge_metinleri if re.search(rf"(?<![\w]){re.escape(kelime)}(?![\w])", o)]
+            if len(kendi) != 1 or len(kendi[0].split()) > 3:
+                continue
+            digerleri = [o for o in oge_metinleri if o is not kendi[0]]
+            bilinmeyen = sum(1 for o in digerleri if any(k in bilinmeyenler for k in _kelimeler(o)))
+            if len(digerleri) >= 2 and bilinmeyen / len(digerleri) >= LISTE_DIGER_OGE_ORANI:
+                return f"virgülle sıralanmış listede ({bilinmeyen}/{len(digerleri)} öğe bilinmeyen terim)"
+        return None
+
+    def _terim_kanitlarini_isaretle(self, bulgular: list[Bulgu]) -> None:
+        """A-D kanıtlarından birini taşıyan «bilinmeyen kelime»yi alan terimi (güven 0,3) yapar. Bir biçim bir yerde
+        terim olarak kanıtlanırsa kitapta aynı biçimle geçtiği her yerde de terimdir."""
+        aday = [b for b in bulgular if b.tur == "bilinmeyen_kelime" and b.guven > ALAN_TERIMI_GUVEN]
+        if not aday:
+            return
+        bilinmeyen_paragrafta: dict[tuple[int, int], set[str]] = {}
+        for b in bulgular:
+            if b.tur == "bilinmeyen_kelime":
+                bilinmeyen_paragrafta.setdefault((b.sayfa, b.paragraf), set()).add(_kucuk(_KESME.split(b.sorunlu_metin)[0]))
+        terim_bicimleri = {_kucuk(_KESME.split(b.sorunlu_metin)[0]) for b in bulgular
+                           if b.tur == "bilinmeyen_kelime" and b.guven <= ALAN_TERIMI_GUVEN}
+        kanitli: dict[str, str] = {}
+        for b in aday:
+            bicim = _kucuk(_KESME.split(b.sorunlu_metin)[0])
+            metin = self._paragraf_metinleri.get((b.sayfa, b.paragraf), "")
+            if self.morfoloji is not None and oneri_bul(bicim, self.morfoloji.gecerli_mi, self._kitap_kelimeleri):
+                continue  # tek işlemle kitapta geçen geçerli bir kelimeye dönüşüyor ("anektod" -> "anekdot"): yazım hatası olasılığı
+            kanit = (self._kanit_tanim(b.sorunlu_metin, metin) if metin else None) \
+                or self._kanit_vurgu(b.sayfa, bicim) \
+                or self._kanit_etiket(b.sayfa, b.paragraf, bicim) \
+                or (self._kanit_liste(b.sorunlu_metin, bicim, metin,
+                                      bilinmeyen_paragrafta[(b.sayfa, b.paragraf)] | terim_bicimleri) if metin else None)
+            if kanit:
+                kanitli.setdefault(bicim, kanit)
+                b.guven = ALAN_TERIMI_GUVEN
+                b.aciklama = f"'{b.sorunlu_metin}' Türkçe kök ve eklere ayrılamadı; {kanit}, alan terimi olabilir."
+        for b in aday:  # aynı biçimin kitaptaki öbür geçişleri
+            bicim = _kucuk(_KESME.split(b.sorunlu_metin)[0])
+            if b.guven > ALAN_TERIMI_GUVEN and bicim in kanitli:
+                b.guven = ALAN_TERIMI_GUVEN
+                b.aciklama = (f"'{b.sorunlu_metin}' Türkçe kök ve eklere ayrılamadı; kitabın başka yerinde terim olarak "
+                              f"geçiyor ({kanitli[bicim]}), alan terimi olabilir.")
 
     def turkce_bicim(self, kelime: str) -> str | None:
         """Kelimenin geçerli olan ilk Türkçe karakterli biçimi (yoksa None). Önbelleğe alınır."""

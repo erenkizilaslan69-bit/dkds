@@ -83,6 +83,8 @@ class CikarimSonucu:
     dil_ozeti: dict | None = None
     # Metin katmanı olmayan, OCR ile de okunamayan (taranmış görüntü) sayfalar
     okunamayan_sayfalar: list[int] = field(default_factory=list)
+    # Sayfa -> kısa kalın/italik öbeklerin kelimeleri (yazi_bilgisi.py); yazım analizörü terim ipucu olarak kullanır
+    vurgulu_kelimeler: dict[int, list[str]] = field(default_factory=dict)
 
     def sozluk(self) -> dict:
         return asdict(self)
