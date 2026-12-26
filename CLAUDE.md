@@ -324,6 +324,11 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
 - **zeyrek bazı sözcüklerde çalıştırmadan çalıştırmaya farklı karar veriyor** ("tıbbın": üç denemede Yanlış, Doğru, Yanlış).
   Önce/sonra karşılaştırmasında ±1-2 bilinmeyen kelime bulgusu kural değişikliğinden değil bundan gelebilir; kesin karşılaştırma
   için `PYTHONHASHSEED=0` kullanılır.
+- **Tutarlılık düzeltmesi (matematik5):** "Bilge Hanım" (s.156) ile "Asya Hanım" (s.158) son sözcük "hanım"la aynı varlık
+  sayılıp sahte çelişki veriyordu → unvanlar (hanım, bey, öğretmen, hoca, efendi) genel son sözcük listesinde; ayrıca "Problem N"
+  etiketinden sonra aynı sayfada sonraki başlığa kadar gelen paragraflar alıştırma gibi olgu dışı (`_PROBLEM_ETIKETI`). Etiket
+  yalnızca matematik5'te var (30 tane): olgu 94, belirsiz çift 52 → 11, aday 1 → 0; altı kitap ve test seti (çelişki %77,
+  yanlış alarm 0) değişmedi. Görünen bulgu 21 → 8, doğruluk 6/8. Kapsam dışı kaldı: etiketsiz hikâye cümleleri ("Elif öğretmen, …").
 - Kitap özellikleri: problem cümlelerindeki sayılar tutarlılıkta çok olgu üretir (94 olgu, 52 belirsiz çift); rakamlar ve
   semboller kelime sayılmadığı için sayı yoğun birimler Ateşman'da kolay görünür.
 

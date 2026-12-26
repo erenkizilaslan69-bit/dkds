@@ -664,5 +664,28 @@ class YalinYilTest(unittest.TestCase):
         self.assertEqual({b.ifade, b.ilgili_ifade}, {"1453", "1435"})  # Bulgu.ifade / ilgili_ifade
 
 
+class MatematikProblemiTest(unittest.TestCase):
+    """matematik5 s.156/158: farklı problemlerin kahramanları ("Bilge Hanım", "Asya Hanım") aynı varlık sayılıyordu."""
+
+    BILGE = "Bilge Hanım, köyündeki kenar uzunlukları 12 m ve 18 m olan dikdörtgen şeklindeki arsasına bir ev yaptırmak istiyor."
+    ASYA = "Asya Hanım, taban kenar uzunlukları 400 ve 500 cm olan dikdörtgen şeklindeki salonunun parkelerini değiştirmek istiyor."
+
+    def test_unvan_varlik_anahtari_degil(self):
+        self.assertEqual(varlik_anahtarlari("Asya Hanım"), ("asya hanım",))
+        self.assertEqual(varlik_anahtarlari("Ahmet Bey"), ("ahmet bey",))
+        self.assertEqual(varlik_anahtarlari("Sümer Kralı Urukagina"), ("sümer kralı urukagina", "urukagina"))  # eskisi gibi
+
+    def test_farkli_kahramanlar_celismez(self):
+        sonuc = TutarlilikAnalizoru().incele([paragraf(self.BILGE, 156, 2), paragraf(self.ASYA, 158, 12)])
+        self.assertEqual(sonuc.bulgular, [])
+
+    def test_problem_blogu_olgu_degildir(self):
+        etiket = Paragraf(sayfa=156, paragraf=1, metin="Problem 1", konum=(0, 0, 1, 1), tur="etiket")
+        baslik = Paragraf(sayfa=156, paragraf=4, metin="GEOMETRİK NİCELİKLER", konum=(0, 0, 1, 1), tur="baslik")
+        dis = TutarlilikAnalizoru.alistirma_paragraflari([etiket, paragraf(self.BILGE, 156, 2), paragraf(self.ASYA, 156, 3), baslik,
+                                                          paragraf(self.ASYA, 156, 5), paragraf(self.ASYA, 157, 1)])
+        self.assertEqual(dis, {(156, 1), (156, 2), (156, 3)})  # başlıktan sonrası ve sonraki sayfa dışarıda kalmaz
+
+
 if __name__ == "__main__":
     unittest.main()

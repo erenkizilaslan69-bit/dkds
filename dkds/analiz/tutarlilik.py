@@ -127,6 +127,9 @@ _YONERGE_ZAYIF = re.compile(  # zayıf: etkinlik yönergesi de olabilir; yalnız
     r"işaretleyiniz|işaretleyin|cevaplayınız|cevaplayın|eşleştiriniz", re.IGNORECASE)
 _MADDE_BASI = re.compile(r"^\(\s*[….\s]*\)")  # "(……) Türkiye'de ..." doğru/yanlış maddesi
 YONERGE_EN_COK_KELIME = 40  # daha uzun paragraf yönerge değil anlatımdır
+# Matematik problemi: "Problem 2" etiketinden sonra aynı sayfada (sonraki başlığa kadar) gelen hikâye ve işlem adımları
+# ("Asya Hanım, kenar uzunlukları 400 ve 500 cm olan salon") bilgi değil kurgudur; farklı problemler birbiriyle çelişmez
+_PROBLEM_ETIKETI = re.compile(r"^\s*Problem\s*\d*\s*$")
 BLOK_BITIREN_KELIME = 30  # alıştırma maddeleri kısadır; bundan uzun gövde paragrafı anlatım/okuma metnidir
 # Zamir çözümleme: varlığı olmayan cümle zamir/gösterme sözcüğüyle başlıyorsa varlık önceki cümleden alınır
 # (bağlaçla başlayan cümleler denendi: "Ardından tahminlerinize..." gibi yanlış varlık getirdi, kapsam dışı)
@@ -143,6 +146,7 @@ GENEL_SON_SOZCUKLER = frozenset(
     mağarası höyüğü tepe tepesi şehri kenti krallığı devleti savaşı medresesi camisi kralı imparatoru
     dağı nehri ırmağı gölü denizi boğazı adası yarımadası müzesi projesi anıtı sarayı kalesi köyü
     ovası vadisi uygarlığı medeniyeti toplumu halkı bakanlığı başkanı bakanı
+    hanım bey öğretmen hoca efendi
     """.split()
 )
 
@@ -605,7 +609,14 @@ class TutarlilikAnalizoru:
         dis: set[tuple[int, int]] = set()
         blok_sayfasi = None
         zayif_sayfasi = None
+        problem_sayfasi = None
         for p in paragraflar:
+            if _PROBLEM_ETIKETI.match(p.metin):
+                problem_sayfasi = p.sayfa
+            elif problem_sayfasi is not None and (p.sayfa != problem_sayfasi or p.tur == "baslik"):
+                problem_sayfasi = None
+            if problem_sayfasi is not None:
+                dis.add((p.sayfa, p.paragraf))
             kelime = len(p.metin.split())
             uzun = kelime > BLOK_BITIREN_KELIME
             if blok_sayfasi is not None and (p.sayfa != blok_sayfasi or (
