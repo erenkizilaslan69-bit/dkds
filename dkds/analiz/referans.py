@@ -80,6 +80,12 @@ class Referans:
     def sinif(self, sinif: int) -> SinifReferansi | None:
         return self.siniflar.get(sinif)
 
+    def en_yakin_sinif(self, sinif: int) -> int | None:
+        """Referansta bulunan, istenen sınıfa en yakın sınıf (eşitlikte alt sınıf); referans boşsa None."""
+        if not self.siniflar:
+            return None
+        return min(self.siniflar, key=lambda s: (abs(s - sinif), s))
+
     @property
     def kapsam(self) -> tuple[int, int] | None:
         return (min(self.siniflar), max(self.siniflar)) if self.siniflar else None

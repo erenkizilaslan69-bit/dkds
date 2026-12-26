@@ -525,7 +525,8 @@ class OkunabilirlikAnalizoru:
 
     def esik_belirle(self, birimler: list[Birim]) -> Esik | None:
         """Sınıfın referansı varsa onun %10 dilimi, yoksa kitabın kendi %10 dilimi."""
-        referans = self.referans.sinif(self.sinif)
+        yakin = self.referans.en_yakin_sinif(self.sinif)  # referansta olmayan sınıfta (1-2, 10-12) en yakın sınıf
+        referans = self.referans.sinif(yakin) if yakin is not None else None
         if referans:
             return Esik("sinif_referansi", referans.atesman.p10, referans.atesman.ortanca, referans)
         if not birimler:
@@ -573,6 +574,7 @@ class OkunabilirlikAnalizoru:
 
     def _referans_ifadesi(self, puan: float, esik: Esik) -> str:
         """Bulgunun referansa dayalı ilk cümlesi."""
+        ref_sinif = esik.sinif_referansi.sinif if esik.sinif_referansi else self.sinif
         if esik.yontem == "kitap_ici":
             kapsam = self.referans.kapsam
             kapsam_metni = (f"referans {kapsam[0]}-{kapsam[1]}. sınıf kitaplarını kapsıyor" if kapsam
@@ -589,9 +591,11 @@ class OkunabilirlikAnalizoru:
         else:
             tipik = (f"referanstaki hiçbir sınıfın tipik aralığına girmiyor: {sinif}. sınıf kitaplarındaki "
                      "paragrafların da %90'ından daha zor")
-        return (f"Bu paragraf, {self.sinif}. sınıf kitaplarındaki paragrafların %90'ından daha zor "
-                f"(Ateşman puanı {sayi_yaz(puan)}; {self.sinif}. sınıf referansında %10 sınırı "
-                f"{sayi_yaz(esik.p10)}, ortanca {sayi_yaz(esik.ortanca)}); {tipik}.")
+        yakin_notu = (f" {self.sinif}. sınıf için referans yok; en yakın referans sınıfı olan {ref_sinif}. sınıf kullanıldı."
+                      if ref_sinif != self.sinif else "")
+        return (f"Bu paragraf, {ref_sinif}. sınıf kitaplarındaki paragrafların %90'ından daha zor "
+                f"(Ateşman puanı {sayi_yaz(puan)}; {ref_sinif}. sınıf referansında %10 sınırı "
+                f"{sayi_yaz(esik.p10)}, ortanca {sayi_yaz(esik.ortanca)}); {tipik}.{yakin_notu}")
 
     def _bulgu(self, b: Birim, esik: Esik, kitap_oks: float) -> Bulgu:
         m = b.metrikler
@@ -607,7 +611,7 @@ class OkunabilirlikAnalizoru:
         yod_metni = f"Bezirci-Yılmaz puanı {sayi_yaz(yod)} ({bezirci_yilmaz_duzeyi(yod)})"
         if esik.sinif_referansi:
             by = esik.sinif_referansi.bezirci_yilmaz
-            yod_metni += (f"; {self.sinif}. sınıf referansının ortancası {sayi_yaz(by.ortanca)}, "
+            yod_metni += (f"; {esik.sinif_referansi.sinif}. sınıf referansının ortancası {sayi_yaz(by.ortanca)}, "
                           f"%90 sınırı {sayi_yaz(by.p90)}")
         aciklama = (
             f"{self._referans_ifadesi(puan, esik)} {yod_metni}. "
@@ -665,7 +669,9 @@ class OkunabilirlikAnalizoru:
             },
         )
         if esik:
-            referans = {"yontem": esik.yontem, "sinif": self.sinif, "p10": esik.p10, "ortanca": esik.ortanca,
+            kullanilan = esik.sinif_referansi.sinif if esik.sinif_referansi else self.sinif
+            referans = {"yontem": esik.yontem, "sinif": kullanilan, "istenen_sinif": self.sinif,
+                        "yakin_referans": kullanilan != self.sinif, "p10": esik.p10, "ortanca": esik.ortanca,
                         "medyan_farki": medyan - esik.ortanca}
             if esik.sinif_referansi:
                 r = esik.sinif_referansi

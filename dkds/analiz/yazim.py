@@ -279,14 +279,18 @@ class YazimAnalizoru:
         self._turkce_bicim: dict[str, str | None] = {}  # kelime -> geçerli Türkçe karakterli biçimi
         self._kitap_kelimeleri: Counter[str] = Counter()
 
-    def analiz_et(self, paragraflar: Iterable[Paragraf]) -> list[Bulgu]:
+    def analiz_et(self, paragraflar: Iterable[Paragraf], ilerleme=None) -> list[Bulgu]:
+        """`ilerleme(oran)`: isteğe bağlı, yaklaşık her 100 paragrafta (0-1) çağrılır."""
         # İstiklal Marşı, Gençliğe Hitabe, Öğrenci Andı sayfaları denetlenmez (arkaik sözcükler: serhaddim, vecd, hürriyyet)
         paragraflar = ulusal_metinleri_ayikla(paragraflar)
         # Kitaptaki kelime sıklıkları: "yasamın" gibi geçerli görünen ama karakter
         # kaybına uğramış kelimeleri ayırt etmek için kullanılır.
         self._kitap_kelimeleri = Counter(k for p in paragraflar for k in _kelimeler(p.metin))
         bulgular: list[Bulgu] = []
-        for p in denetlenen_paragraflar(paragraflar):
+        denetlenenler = list(denetlenen_paragraflar(paragraflar))
+        for i, p in enumerate(denetlenenler):
+            if ilerleme and i % 100 == 0:
+                ilerleme(i / len(denetlenenler))
             bulgular.extend(self.paragraf_incele(p))
         self._alan_terimlerini_isaretle(bulgular)
         return bulgular

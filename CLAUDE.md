@@ -520,3 +520,23 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   (16 temiz + 16 harf silme/yer değiştirme): özgün kitap bulguları aynı, İngilizce bölümde Türkçe bulgu 0, temiz paragraflarda
   yanlış alarm 0, yerleştirilen 16 hatanın 16'sı bulundu. Sınır: örnek küçük ve elle yazılmış; gerçek bir MEB İngilizce kitabıyla
   (küçük harfli özel adlar, Türkçe adlar, kısaltmalar) yeniden ölçülmeli.
+
+## «Yeni PDF yükle» akışı (panel; 26.12.2026)
+
+- **Taranmış PDF:** `cikarim.pdf_oku` metin katmanı olmayan ve OCR ile de okunamayan (Tesseract yok/kapalı) görüntü sayfalarını
+  `okunamayan_sayfalar`a yazar (kayıtta da var). Sayfaların < %10'unda metin varsa `is_akisi.OkunamayanPdfHatasi` ("Bu PDF'te
+  metin katmanı yok (taranmış görüntü); sistem okuyamıyor. N sayfanın M tanesi yalnızca görüntü…") fırlar; panel bunu kenar
+  çubuğunda hata olarak gösterir, çökmez; bozuk/parolalı/PDF olmayan dosya da aynı hatayla ("PDF açılamadı"). Kısmen taranmışsa
+  analiz sürer, Özet sekmesi «N sayfa okunamadı: sayfa 3, 6…» uyarısı verir. Yedi kitapta bu liste kapak/görsel sayfalardır
+  (fen5 1, 7, 148-150, 152; biyoloji9 5; matematik5 5...). Komut satırı `analiz`/`on_hesapla` aynı hatayı yazar (on_hesapla atlar, çıkış kodu 1).
+- **Referansta olmayan sınıf (1-2, 10-12):** okunabilirlik en yakın referans sınıfını kullanır (`Referans.en_yakin_sinif`; eşitlikte
+  alt sınıf: 1-2 → 3, 10-12 → 9). Bulgu açıklaması, Özet sekmesi (sarı uyarı), kenar çubuğu notu ve komut satırı bunu açıkça söyler;
+  kayıtta `referans.istenen_sinif` ve `yakin_referans`. Eskiden kitabın kendi %10 dilimi kullanılıyordu (artık yalnızca referans
+  tablosu hiç yoksa).
+- **İlerleme:** metin çıkarma sayfa sayfa (%2-30), yazım %35-75 (100 paragrafta bir), sonra okunabilirlik ve tutarlılık.
+- **Ölçüm (306 sayfa = fen5 + sosyal5 birleşik, 194 MB):** toplam 26 sn (metin çıkarma 5 sn, yazım 19 sn, okunabilirlik 0,2 sn,
+  tutarlılık 0,2 sn); tepe çalışma kümesi 351 MB. Bu bilgisayarda Tesseract kurulu değil; OCR'lı taranmış kitap süresi ölçülmedi
+  (OCR sayfa başına birkaç saniye ekler).
+- **Kaydet:** «Bu analizi kaydet» PDF'i `veri/<ad>.pdf`, kaydı `cikti/<ad>_bulgular.json` yazar (`panel.analizi_kaydet`); ad
+  dosya adından güvenli biçimde türetilir, aynı ad varsa üzerine yazma onayı ister. Sonra «Hazır analiz» listesinde, sayfa
+  görüntüleri ve Canlı Meydan Okuma ile birlikte çalışır.

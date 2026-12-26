@@ -81,6 +81,8 @@ class CikarimSonucu:
     kopya_katman_sayfalari: list[int] = field(default_factory=list)
     # Dil ayrımı özeti (analiz/dil.py: dilleri_ayir); analiz sırasında doldurulur
     dil_ozeti: dict | None = None
+    # Metin katmanı olmayan, OCR ile de okunamayan (taranmış görüntü) sayfalar
+    okunamayan_sayfalar: list[int] = field(default_factory=list)
 
     def sozluk(self) -> dict:
         return asdict(self)

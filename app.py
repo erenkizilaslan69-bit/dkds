@@ -14,7 +14,7 @@ import streamlit as st
 from dkds import dogrulama, gorunum
 from dkds import meydan_okuma as md
 from dkds import panel
-from dkds.is_akisi import kitabi_analiz_et, sinifi_dosya_adindan_bul
+from dkds.is_akisi import OkunamayanPdfHatasi, kitabi_analiz_et, sinifi_dosya_adindan_bul
 from dkds.one_cikan import ONE_CIKANLAR, one_cikani_bul
 
 KOK = Path(__file__).resolve().parent
@@ -172,6 +172,9 @@ def ozet_goster(kayit: dict) -> None:
         b.metric("Bezirci-Yılmaz puanı", f"{oku['bezirci_yilmaz']['puan']:.1f}", oku["bezirci_yilmaz"]["duzey"],
                  delta_color="off", help="Yüksek puan = zor metin (okuyucunun sınıf düzeyine yakın bir ölçü).")
         ref = oku.get("referans", {})
+        if ref.get("yakin_referans"):
+            st.warning(f"**{ref['istenen_sinif']}. sınıf için referans yok; en yakın referans sınıfı olan "
+                       f"{ref['sinif']}. sınıf kullanıldı.** Okunabilirlik bu sınıfın dağılımıyla karşılaştırıldı.")
         if ref.get("yontem") == "sinif_referansi":
             kaynak = "komşu sınıflardan ara değer" if ref.get("ara_deger") else ", ".join(ref.get("kitaplar", []))
             st.write(
@@ -712,20 +715,57 @@ def kitabi_sec() -> tuple[dict | None, str]:
     tahmin = sinifi_dosya_adindan_bul(dosya.name) if dosya else None
     sinif = st.sidebar.selectbox("Kitabın sınıf düzeyi", list(range(1, 13)), index=(tahmin or 5) - 1, key=f"sinif_{dosya.name if dosya else ''}",
                                  help="Okunabilirlik, kitabı bu sınıfın referans dağılımıyla karşılaştırır.")
+    yakin, farkli = panel.referans_sinifi(sinif)
+    if farkli:
+        st.sidebar.caption(f"ℹ️ {sinif}. sınıf için referans yok; okunabilirlikte en yakın referans sınıfı olan {yakin}. sınıf kullanılacak.")
     if st.sidebar.button("Analiz et", type="primary", disabled=dosya is None, key="analiz_et"):
         bayt = dosya.getvalue()
         cubuk = st.sidebar.progress(0.0, text="Başlıyor…")
-        with tempfile.TemporaryDirectory() as gecici:
-            yol = Path(gecici) / dosya.name
+        hata = None
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as gecici:
+            yol = Path(gecici) / (panel.guvenli_kitap_adi(dosya.name) + ".pdf")
             yol.write_bytes(bayt)
-            kayit = kitabi_analiz_et(yol, sinif, ilerleme=lambda oran, ad: cubuk.progress(oran, text=ad))
+            try:
+                kayit = kitabi_analiz_et(yol, sinif, ilerleme=lambda oran, ad: cubuk.progress(min(max(oran, 0.0), 1.0), text=ad))
+            except OkunamayanPdfHatasi as e:
+                hata = str(e)
+            except Exception as e:  # beklenmeyen hata: panel çökmesin
+                hata = f"Analiz sırasında beklenmeyen bir hata oluştu: {type(e).__name__}: {e}"
         cubuk.empty()
-        st.session_state["yuklenen"] = {"kayit": kayit, "bayt": bayt, "ad": Path(dosya.name).stem}
+        if hata:
+            st.session_state.pop("yuklenen", None)
+            st.session_state["yukleme_hatasi"] = hata
+        else:
+            st.session_state.pop("yukleme_hatasi", None)
+            st.session_state.pop("kaydedilen", None)
+            st.session_state["yuklenen"] = {"kayit": kayit, "bayt": bayt, "ad": panel.guvenli_kitap_adi(dosya.name)}
+    if st.session_state.get("yukleme_hatasi"):
+        st.sidebar.error(st.session_state["yukleme_hatasi"])
     yuklenen = st.session_state.get("yuklenen")
     if yuklenen:
         return yuklenen["kayit"], yuklenen["ad"]
     st.sidebar.info("PDF seçip sınıfı belirleyin, sonra «Analiz et»e basın. Büyük kitapta 20-60 saniye sürer.")
     return None, ""
+
+
+def yukleneni_kaydet_dugmesi(kayit: dict) -> None:
+    """Yüklenen kitabın analizini hazır analizlere ekler (PDF veri/, kayıt cikti/ klasörüne)."""
+    yuklenen = st.session_state.get("yuklenen")
+    if not yuklenen or yuklenen["kayit"] is not kayit:
+        return
+    ad = yuklenen["ad"]
+    if st.session_state.get("kaydedilen") == ad:
+        st.success(f"«{ad}» hazır analizlere eklendi. Soldan «Hazır analiz» seçip açabilirsiniz.")
+        return
+    var = (CIKTI / f"{ad}_bulgular.json").exists()
+    uzerine = True
+    if var:
+        uzerine = st.checkbox(f"«{ad}» adlı bir hazır analiz zaten var; üzerine yazılsın", key=f"uzerine_{ad}")
+    if st.button("Bu analizi kaydet", key=f"kaydet_{ad}", disabled=not uzerine,
+                 help="PDF veri/, analiz sonucu cikti/ klasörüne yazılır; sonra «Hazır analiz» listesinde görünür."):
+        panel.analizi_kaydet(kayit, yuklenen["bayt"], ad, CIKTI, VERI, uzerine_yaz=var)
+        st.session_state["kaydedilen"] = ad
+        st.rerun()
 
 
 def rapor_dugmesi(kayit: dict, kitap_adi: str) -> None:
@@ -765,6 +805,13 @@ def main() -> None:
         return
     with sekme_ozet:
         st.header(f"{kayit.get('kaynak', kitap_adi)} – {kayit.get('sayfa_sayisi', '?')} sayfa")
+        okunamayan = kayit.get("okunamayan_sayfalar") or []
+        if okunamayan:
+            gosterilen = ", ".join(str(s) for s in okunamayan[:30]) + (" …" if len(okunamayan) > 30 else "")
+            st.warning(f"**{len(okunamayan)} sayfa okunamadı** (metin katmanı yok, yalnızca görüntü; {kayit.get('sayfa_sayisi', '?')} "
+                       f"sayfanın {len(okunamayan)} tanesi): sayfa {gosterilen}. Bu sayfalar analize girmedi "
+                       "(kapak ve tam sayfa görseller için beklenir; metin sayfasıysa metni seçilebilir bir PDF ya da Tesseract OCR gerekir).")
+        yukleneni_kaydet_dugmesi(kayit)
         rapor_dugmesi(kayit, kitap_adi)
         ozet_goster(kayit)
     with sekme_bulgu:

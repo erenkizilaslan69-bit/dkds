@@ -80,19 +80,30 @@ def _kodlamayi_onar(sayfa, sayfa_no: int, bloklar: list[Blok], uyarilar: list[st
     return [replace(b, metin=m) for b, m in zip(kodlu, onarilmis)]
 
 
-def pdf_oku(yol: str | Path, ocr: bool = True, dil: str = "tur") -> CikarimSonucu:
-    """PDF'i okuyup sayfa/paragraf bilgisiyle temizlenmiş paragrafları döndürür."""
+def pdf_oku(yol: str | Path, ocr: bool = True, dil: str = "tur", ilerleme=None) -> CikarimSonucu:
+    """PDF'i okuyup sayfa/paragraf bilgisiyle temizlenmiş paragrafları döndürür.
+
+    `ilerleme(oran, metin)` her sayfada çağrılır (0-1). Metin katmanı olmayan ve OCR ile de okunamayan (taranmış) sayfalar
+    `okunamayan_sayfalar` listesine yazılır.
+    """
     yol = Path(yol)
     uyarilar: list[str] = []
     sayfalar: dict[int, list[Blok]] = {}
     yukseklikler: dict[int, float] = {}
     ocr_sayfalari: set[int] = set()
     tekrarli_sayfalar: list[int] = []
+    okunamayan: list[int] = []
 
     with fitz.open(yol) as doc:
+        if doc.needs_pass:
+            raise ValueError("PDF parola korumalı; açılamadı.")
         sayfa_sayisi = doc.page_count
         for i, sayfa in enumerate(doc, start=1):
+            if ilerleme and (i == 1 or i % 5 == 0 or i == sayfa_sayisi):
+                ilerleme(i / sayfa_sayisi, f"Metin çıkarılıyor (sayfa {i} / {sayfa_sayisi})")
             bloklar, ocr_oldu = _sayfa_bloklari(sayfa, i, ocr, dil, uyarilar)
+            if not bloklar and not ocr_oldu and sayfa.get_images():
+                okunamayan.append(i)  # metin katmanı yok, OCR yapılamadı: görüntü
             bloklar, silinen = tekrarli_metni_temizle(bloklar)
             if silinen:
                 tekrarli_sayfalar.append(i)
@@ -144,4 +155,5 @@ def pdf_oku(yol: str | Path, ocr: bool = True, dil: str = "tur") -> CikarimSonuc
         paragraflar=paragraflar,
         uyarilar=uyarilar,
         kopya_katman_sayfalari=tekrarli_sayfalar,
+        okunamayan_sayfalar=okunamayan,
     )

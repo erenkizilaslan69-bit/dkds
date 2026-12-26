@@ -71,6 +71,39 @@ def kitap_etiketi(ad: str, kayit: dict | None = None) -> str:
     return f"{ad} ({sinif}. sınıf)" if sinif else ad
 
 
+def referans_sinifi(sinif: int) -> tuple[int | None, bool]:
+    """(okunabilirlikte kullanılacak referans sınıfı, istenen sınıftan farklı mı). Referans yoksa (None, False)."""
+    from .analiz.okunabilirlik import OkunabilirlikAnalizoru
+
+    yakin = OkunabilirlikAnalizoru(sinif).referans.en_yakin_sinif(sinif)
+    return yakin, yakin is not None and yakin != sinif
+
+
+def guvenli_kitap_adi(ad: str) -> str:
+    """Yüklenen dosya adından kayıt adı: uzantısız, yol ayırıcısız."""
+    govde = Path(str(ad).replace("\\", "/")).stem
+    govde = "".join(c if c.isalnum() or c in "-_." else "_" for c in govde).strip("._")
+    return govde or "kitap"
+
+
+def analizi_kaydet(kayit: dict, pdf_bayt: bytes, ad: str, cikti: Path, veri: Path, uzerine_yaz: bool = False) -> Path:
+    """Yüklenen kitabın analizini hazır analizlere ekler: PDF veri/ klasörüne, kayıt cikti/ klasörüne yazılır.
+    Aynı adlı hazır analiz varsa uzerine_yaz olmadan FileExistsError verir."""
+    ad = guvenli_kitap_adi(ad)
+    hedef = Path(cikti) / f"{ad}_bulgular.json"
+    if hedef.exists() and not uzerine_yaz:
+        raise FileExistsError(ad)
+    veri, cikti = Path(veri), Path(cikti)
+    veri.mkdir(parents=True, exist_ok=True)
+    cikti.mkdir(parents=True, exist_ok=True)
+    kayit = {**kayit, "kaynak": f"{ad}.pdf"}  # panel PDF'i veri/<kaynak> yolundan bulur
+    (veri / kayit["kaynak"]).write_bytes(pdf_bayt)
+    gecici = hedef.with_suffix(".tmp")
+    gecici.write_text(json.dumps(kayit, ensure_ascii=False, indent=1), encoding="utf-8")
+    gecici.replace(hedef)
+    return hedef
+
+
 def pdf_yolu(kayit: dict, klasor: Path = VERI_KLASORU) -> Path | None:
     """Kaydın PDF'i veri/ klasöründeyse yolu, yoksa None."""
     yol = Path(klasor) / kayit.get("kaynak", "")

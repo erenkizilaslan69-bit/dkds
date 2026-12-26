@@ -59,7 +59,7 @@ def cikar(argumanlar: list[str]) -> int:
 
 
 def analiz(argumanlar: list[str]) -> int:
-    from .is_akisi import analiz_calistir, analiz_kaydi
+    from .is_akisi import OkunamayanPdfHatasi, analiz_calistir, analiz_kaydi, okunabilirligi_denetle
 
     ayrac = argparse.ArgumentParser(
         prog="dkds analiz", description="DKDS – PDF'te yazım, okunabilirlik ve tutarlılık analizi yapar."
@@ -75,7 +75,12 @@ def analiz(argumanlar: list[str]) -> int:
         print(f"Dosya bulunamadı: {arg.pdf}", file=sys.stderr)
         return 1
 
-    sonuc = pdf_oku(arg.pdf, ocr=not arg.ocr_kapali)
+    try:
+        sonuc = pdf_oku(arg.pdf, ocr=not arg.ocr_kapali)
+        okunabilirligi_denetle(sonuc)
+    except (OkunamayanPdfHatasi, ValueError, RuntimeError) as hata:
+        print(f"Hata: {hata}", file=sys.stderr)
+        return 1
     bulgular, okunabilirlik, tutarlilik = analiz_calistir(sonuc, arg.sinif)
 
     cikti = arg.cikti or Path("cikti") / f"{arg.pdf.stem}_bulgular.json"
@@ -101,7 +106,7 @@ def on_hesapla(argumanlar: list[str]) -> int:
     """veri/ klasöründeki bütün PDF'leri analiz edip sonuçları cikti/ klasörüne kaydeder (panel anında açsın diye)."""
     import time
 
-    from .is_akisi import kitabi_analiz_et, sinifi_dosya_adindan_bul
+    from .is_akisi import OkunamayanPdfHatasi, kitabi_analiz_et, sinifi_dosya_adindan_bul
 
     ayrac = argparse.ArgumentParser(
         prog="dkds on_hesapla", description="DKDS – klasördeki bütün PDF'lerin tam analizini önceden hesaplar."
@@ -115,16 +120,22 @@ def on_hesapla(argumanlar: list[str]) -> int:
     if not pdfler:
         print(f"PDF bulunamadı: {arg.veri}", file=sys.stderr)
         return 1
+    atlanan = 0
     for pdf in pdfler:
         sinif = sinifi_dosya_adindan_bul(pdf)
         baslangic = time.time()
         print(f"{pdf.name} (sınıf {sinif or 'bilinmiyor'}) analiz ediliyor...", flush=True)
-        kayit = kitabi_analiz_et(pdf, sinif)
+        try:
+            kayit = kitabi_analiz_et(pdf, sinif)
+        except OkunamayanPdfHatasi as hata:
+            print(f"  ATLANDI: {hata}", file=sys.stderr, flush=True)
+            atlanan += 1
+            continue
         yol = arg.cikti / f"{pdf.stem}_bulgular.json"
         _json_yaz(yol, kayit)
         sayac = Counter(b["kriter"] for b in kayit["bulgular"])
         print(f"  {len(kayit['bulgular'])} bulgu {dict(sayac)}; {time.time() - baslangic:.0f} sn -> {yol}", flush=True)
-    return 0
+    return 1 if atlanan else 0
 
 
 def rapor(argumanlar: list[str]) -> int:
@@ -260,6 +271,9 @@ def _okunabilirlik_ozeti_yaz(ozet: dict) -> None:
         kaynak = ("komşu sınıflardan ara değer" if r["ara_deger"]
                   else f"{', '.join(r['kitaplar'])}; {r['birim_sayisi']} birim")
         fark = f"{r['medyan_farki']:+.1f}".replace(".", ",")
+        if r.get("yakin_referans"):
+            print(f"  Referans sınıfı : {r['istenen_sinif']}. sınıf için referans yok; en yakın referans sınıfı "
+                  f"olan {r['sinif']}. sınıf kullanıldı")
         print(f"  Referans        : {r['sinif']}. sınıf kitapları ({kaynak}): %10 sınırı {sayi_yaz(r['p10'])}, "
               f"ortanca {sayi_yaz(r['ortanca'])}; bu kitabın ortancası referanstan {fark} puan farklı")
     elif r:

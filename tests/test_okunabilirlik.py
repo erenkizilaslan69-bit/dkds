@@ -383,18 +383,22 @@ class AnalizTest(unittest.TestCase):
         self.assertAlmostEqual(r["p10"], 54.0)
         self.assertAlmostEqual(r["ortanca"], 70.0)
 
-    def test_referansi_olmayan_sinifta_kitap_ici_esik(self):
-        # referans yalnızca 5-7. sınıfları kapsar; 3. sınıf kitabı için kitabın kendi %10 dilimi kullanılır
+    def test_referansi_olmayan_sinifta_en_yakin_referans_sinifi_kullanilir(self):
+        # test referansı yalnızca 5-7. sınıfları kapsar; 3. sınıf kitabı için en yakın sınıf (5) kullanılır ve söylenir
         s = self.sonuc([paragraf(KOLAY, no=1), paragraf(ZOR, no=2)], sinif=3)
         self.assertEqual([b.paragraf for b in s.bulgular], [2])
-        aciklama = s.bulgular[0].aciklama
-        self.assertIn("Bu paragraf, bu kitaptaki paragrafların %90'ından daha zor", aciklama)
-        self.assertIn("3. sınıf için referans tablosu yok (referans 5-7. sınıf kitaplarını kapsıyor); "
-                      "bu yüzden kitabın kendi dağılımı kullanıldı.", aciklama)
-        self.assertNotIn("Bezirci-Yılmaz puanı 122,7 (akademik);", aciklama)  # referans karşılaştırması yok
-        self.assertEqual(s.ozet["referans"]["yontem"], "kitap_ici")
-        # iki birimin puanları 6,55 ve 114,04: kitabın %10 sınırı 6,55 + 107,48 × 0,1 = 17,30
-        self.assertAlmostEqual(s.ozet["referans"]["p10"], 17.30, places=1)
+        self.assertIn("3. sınıf için referans yok; en yakın referans sınıfı olan 5. sınıf kullanıldı.", s.bulgular[0].aciklama)
+        r = s.ozet["referans"]
+        self.assertEqual((r["yontem"], r["sinif"], r["istenen_sinif"], r["yakin_referans"]), ("sinif_referansi", 5, 3, True))
+
+    def test_en_yakin_sinif(self):
+        r = REFERANS
+        self.assertEqual([r.en_yakin_sinif(n) for n in (1, 2, 3, 5, 7, 10, 12)], [5, 5, 5, 5, 7, 7, 7])
+        self.assertIsNone(Referans().en_yakin_sinif(5))
+
+    def test_varsayilan_referansta_1_2_ve_10_12(self):
+        for sinif, beklenen in ((1, 3), (2, 3), (4, 4), (10, 9), (11, 9), (12, 9)):
+            self.assertEqual(OkunabilirlikAnalizoru(sinif).referans.en_yakin_sinif(sinif), beklenen)
 
     def test_referans_hic_yoksa_kitap_ici(self):
         s = self.sonuc([paragraf(KOLAY, no=1), paragraf(ZOR, no=2)], referans=Referans())
@@ -403,7 +407,7 @@ class AnalizTest(unittest.TestCase):
 
     def test_kitap_ici_tek_birimde_bulgu_olmaz(self):
         # tek birimin puanı kendi %10 sınırına eşittir: "altında" değil
-        self.assertEqual(self.sonuc([paragraf(ZOR)], sinif=3).bulgular, [])
+        self.assertEqual(self.sonuc([paragraf(ZOR)], sinif=3, referans=Referans()).bulgular, [])
 
     def test_varsayilan_referans_depodaki_dosyadan_yuklenir(self):
         a = OkunabilirlikAnalizoru(5)
