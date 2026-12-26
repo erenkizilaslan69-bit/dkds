@@ -453,6 +453,15 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   kelime «bilinmeyen kelime»dir ("Arıdndan"); `analiz/oneri.py` tek işlemlik öneri üretir (karışan harf > yer değişimi >
   silme/ekleme; aynı kademede tek aday ya da kitapta baskın aday). Kitap analizine alınmadı: altı kitapta cümle başı kuralı
   yabancı adlar ve terimlerde yanlış alarm (biyoloji9 137), öneri ise geçerli kelimelere saçma aday veriyor ("internet"→"interne").
+- **Doğrulama sekmesi** (`dkds/dogrulama.py`, panelde 6. sekme): gerçek kitaplardaki bulguların doğruluğunu (precision) elle ölçer.
+  Altı kitabın varsayılan süzgeçte görünen bulgularından (390) tohum 2026 ile tabakalı örneklem (≈100; tabaka = kitap × kriter,
+  orantılı, boş olmayan her tabakadan en az 1; sıra karıştırılmış). Bulgunun sayfası kırmızı kutulu, bağlam cümlesi
+  (`<kitap>_meydan.json` önbelleğinden) ve açıklaması görünür; «Gerçek hata» / «Yanlış alarm» / «Emin değilim» düğmeleri ya da
+  1 / 2 / 3 tuşları (tarayıcıda parent belgeye dinleyici; gizli sekmelerin düğmelerine dokunmaz). İşaretler `cikti\dogrulama.json`
+  (git'e girmez), bulgu kimliği = kitap|sayfa|paragraf|kriter|tür|metin; panel açılınca ilk işaretsizden devam eder. Doğruluk =
+  Gerçek / (Gerçek + Yanlış), «Emin değilim» paydaya girmez; genel, kritere ve kitaba göre %95 Wilson aralığıyla; yanlış alarmlar
+  (kriter, tür) bazında gruplanır. Genel Bakış'ta «Gerçek kitaplarda doğruluk» kartı kesin karar (Gerçek/Yanlış) varsa görünür.
+  Sınır: örneklem yazım ağırlıklı (biyoloji9 yazım ≈ %40), tutarlılık tek bulgu; kriter başına aralıklar geniş olur.
 - Süzgeç araçlarının anahtarı kitaba özeldir (`f_tur_<kitap>`): aynı anahtarla kitap değişince tarayıcı önceki kitabın seçili
   türlerini gösteriyordu.
 - Yazım «bilinmeyen kelime» ek sözlüğü: TDK (sozluk.gov.tr/gts?ara=SÖZCÜK, istemci `User-Agent` ister, ara sıra boş yanıt döner;

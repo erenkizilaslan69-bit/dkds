@@ -96,10 +96,22 @@ class PanelAkisiTest(unittest.TestCase):
     def metinler(self, at) -> str:
         return "\n".join(m.value for m in at.markdown)
 
+    def test_dogrulama_sekmesi_isaretler_kaydeder_ve_karti_gosterir(self):
+        dosya = self.kok / "cikti" / "dogrulama.json"
+        dosya.unlink(missing_ok=True)
+        self.addCleanup(lambda: dosya.unlink(missing_ok=True))
+        at = self.ac()
+        self.assertNotIn("Gerçek kitaplarda doğruluk", self.metinler(at))  # işaret yokken kart görünmez
+        at.button(key="dg_gercek").click().run()
+        self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+        self.assertTrue(dosya.exists())
+        self.assertIn("1 bulgu incelendi", self.metinler(self.ac()))  # yeniden açılışta kayıt okunur, Genel Bakış'ta kart var
+        self.assertIn("Gerçek kitaplarda doğruluk", self.metinler(self.ac()))
+
     def test_acilista_ozet_ve_uc_sekme(self):
         at = self.ac()
         self.assertEqual([t.label for t in at.tabs],
-                         ["🏠 Genel Bakış", "📊 Özet", "🔎 Bulgular", "⭐ Öne çıkan bulgular", "🎯 Canlı Meydan Okuma"])
+                         ["🏠 Genel Bakış", "📊 Özet", "🔎 Bulgular", "⭐ Öne çıkan bulgular", "🎯 Canlı Meydan Okuma", "✅ Doğrulama"])
         self.assertIn("DKDS – Ders Kitabı Denetim Sistemi", self.metinler(at))  # üst bant
         genel = self.metinler(at)  # Genel Bakış: büyük sayılar, akış ve yönlendirme kutusu
         for parca in ("Analiz edilen kitap", "Toplam sayfa", "Toplam bulgu", "Test setinde yanlış alarm", "Canlı Meydan Okuma'yı deneyin"):
@@ -219,7 +231,7 @@ class PanelAkisiTest(unittest.TestCase):
         self.assertIn("fen5 s.31 – yarım kalmış kelime", " ".join(h.value for h in at.subheader))
         self.assertIn("hedeflenmektedi", " ".join(i.value for i in at.info))  # sorunlu metin kutusu
         self.assertIn("sayfa 31", metin)
-        self.assertEqual(len(at.get("image")), 1)  # sayfa görüntüsü
+        self.assertEqual(len(at.get("image")), 2)  # öne çıkan bulgunun sayfası + Doğrulama sekmesindeki ilk bulgunun sayfası
         self.assertEqual(len(at.warning), 0)
 
     def test_pdf_yoksa_uyari_verir_ama_bozulmaz(self):

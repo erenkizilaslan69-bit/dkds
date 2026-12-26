@@ -1,0 +1,208 @@
+"""Gerçek kitaplardaki bulguların doğruluğunun (precision) elle ölçümü.
+
+Altı kitabın varsayılan süzgeçte görünen bulgularından sabit tohumlu (2026) tabakalı bir örneklem seçilir; kullanıcı her
+bulguyu «Gerçek hata» / «Yanlış alarm» / «Emin değilim» diye işaretler, işaretler `cikti/dogrulama.json`'a yazılır.
+Bu modül arayüzden bağımsızdır (Streamlit ve PyMuPDF'e bağlı değil): örneklem, kayıt, Wilson aralığı ve sonuç tabloları.
+"""
+from __future__ import annotations
+
+import json
+import math
+import random
+import re
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+
+from . import panel
+
+DOGRULAMA_DOSYASI = "dogrulama.json"
+TOHUM = 2026
+ORNEKLEM_BUYUKLUGU = 100
+GERCEK, YANLIS, EMIN_DEGIL = "gercek", "yanlis", "emin_degil"
+KARARLAR = {GERCEK: "Gerçek hata", YANLIS: "Yanlış alarm", EMIN_DEGIL: "Emin değilim"}
+
+
+# ------------------------------------------------------------------ örneklem
+
+
+def bulgu_kimligi(kitap: str, b: dict) -> str:
+    return f"{kitap}|{b['sayfa']}|{b['paragraf']}|{b['kriter']}|{b['tur']}|{b['sorunlu_metin']}"
+
+
+def _kontenjanlar(boyutlar: dict[tuple, int], toplam: int) -> dict[tuple, int]:
+    """Her tabakaya (kitap, kriter) orantılı pay; boş olmayan her tabakadan en az 1 bulgu. Toplam ≈ `toplam`."""
+    N = sum(boyutlar.values())
+    if N <= toplam:
+        return dict(boyutlar)
+    kota = {t: n * toplam / N for t, n in boyutlar.items()}
+    pay = {t: max(1, int(k)) for t, k in kota.items()}
+    sirali = sorted(kota, key=lambda t: (-(kota[t] - int(kota[t])), t))
+    i = 0
+    while sum(pay.values()) < toplam:  # en büyük kalanlara birer tane daha
+        pay[sirali[i % len(sirali)]] += 1
+        i += 1
+    while sum(pay.values()) > toplam:  # fazlayı en çok payı olan tabakadan al (en az 1 kalır)
+        en_buyuk = max((t for t in pay if pay[t] > 1), key=lambda t: (pay[t] - kota[t], pay[t], t), default=None)
+        if en_buyuk is None:
+            break
+        pay[en_buyuk] -= 1
+    return {t: min(p, boyutlar[t]) for t, p in pay.items()}
+
+
+def ornekle(kayitlar: dict[str, dict], toplam: int = ORNEKLEM_BUYUKLUGU, tohum: int = TOHUM) -> list[dict]:
+    """Varsayılan süzgeçte görünen bulgulardan tabakalı rastgele örneklem: [{"id", "kitap", "bulgu"}]. Aynı girdi ve tohum
+    herkese aynı örneklemi verir; sıra karıştırılmıştır (işaretlerken aynı kriter arka arkaya gelmesin)."""
+    tabakalar: dict[tuple, list[dict]] = defaultdict(list)
+    gorulen: set[str] = set()
+    for kitap in sorted(kayitlar):
+        for b in kayitlar[kitap]["bulgular"]:
+            kimlik = bulgu_kimligi(kitap, b)
+            if panel.varsayilan_gorunur_mu(b) and kimlik not in gorulen:
+                gorulen.add(kimlik)
+                tabakalar[(kitap, b["kriter"])].append({"id": kimlik, "kitap": kitap, "bulgu": b})
+    kontenjan = _kontenjanlar({t: len(v) for t, v in tabakalar.items()}, toplam)
+    secilen: list[dict] = []
+    for t in sorted(tabakalar):
+        secilen += random.Random(f"{tohum}|{t[0]}|{t[1]}").sample(tabakalar[t], kontenjan[t])
+    random.Random(f"{tohum}|sira").shuffle(secilen)
+    return secilen
+
+
+# ------------------------------------------------------------------ kayıt
+
+
+def dosya_yolu(klasor: Path) -> Path:
+    return Path(klasor) / DOGRULAMA_DOSYASI
+
+
+def isaretleri_oku(yol: Path) -> dict[str, dict]:
+    """{bulgu kimliği: {"karar", "kitap", "kriter", "tur", "zaman"}}; dosya yoksa ya da bozuksa boş."""
+    try:
+        veri = json.loads(Path(yol).read_text(encoding="utf-8"))
+        return {k: v for k, v in veri["isaretler"].items() if v.get("karar") in KARARLAR}
+    except (OSError, ValueError, KeyError, AttributeError, TypeError):
+        return {}
+
+
+def isaretle(yol: Path, oge: dict, karar: str) -> dict[str, dict]:
+    """Örneklem öğesini işaretler ve dosyaya yazar (geçici dosyaya yazıp yer değiştirir: yarım dosya kalmaz)."""
+    if karar not in KARARLAR:
+        raise ValueError(f"Bilinmeyen karar: {karar}")
+    yol = Path(yol)
+    isaretler = isaretleri_oku(yol)
+    isaretler[oge["id"]] = {"karar": karar, "kitap": oge["kitap"], "kriter": oge["bulgu"]["kriter"],
+                            "tur": oge["bulgu"]["tur"], "zaman": datetime.now().isoformat(timespec="seconds")}
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    gecici = yol.with_suffix(".json.tmp")
+    gecici.write_text(json.dumps({"tohum": TOHUM, "isaretler": isaretler}, ensure_ascii=False, indent=1), encoding="utf-8")
+    gecici.replace(yol)
+    return isaretler
+
+
+def isareti_sil(yol: Path, kimlik: str) -> dict[str, dict]:
+    yol = Path(yol)
+    isaretler = isaretleri_oku(yol)
+    if isaretler.pop(kimlik, None) is not None:
+        gecici = yol.with_suffix(".json.tmp")
+        gecici.write_text(json.dumps({"tohum": TOHUM, "isaretler": isaretler}, ensure_ascii=False, indent=1), encoding="utf-8")
+        gecici.replace(yol)
+    return isaretler
+
+
+def ilk_isaretsiz(ornek: list[dict], isaretler: dict[str, dict]) -> int:
+    """Kaldığın yer: işaretlenmemiş ilk öğenin sırası (hepsi işaretliyse sonuncu)."""
+    for i, oge in enumerate(ornek):
+        if oge["id"] not in isaretler:
+            return i
+    return max(len(ornek) - 1, 0)
+
+
+# ------------------------------------------------------------------ sonuç
+
+
+def wilson_araligi(gercek: int, toplam: int, z: float = 1.96) -> tuple[float, float]:
+    """Oran için %95 Wilson güven aralığı (toplam 0 ise (0, 1))."""
+    if toplam <= 0:
+        return 0.0, 1.0
+    p = gercek / toplam
+    payda = 1 + z * z / toplam
+    merkez = (p + z * z / (2 * toplam)) / payda
+    yaricap = z * math.sqrt(p * (1 - p) / toplam + z * z / (4 * toplam * toplam)) / payda
+    return max(0.0, merkez - yaricap), min(1.0, merkez + yaricap)
+
+
+def _satir(sayac: dict[str, int]) -> dict:
+    gercek, yanlis = sayac.get(GERCEK, 0), sayac.get(YANLIS, 0)
+    kesin = gercek + yanlis
+    alt, ust = wilson_araligi(gercek, kesin)
+    return {"gercek": gercek, "yanlis": yanlis, "emin_degil": sayac.get(EMIN_DEGIL, 0), "kesin": kesin,
+            "oran": gercek / kesin if kesin else None, "alt": alt, "ust": ust}
+
+
+def sonuc_hesapla(ornek: list[dict], isaretler: dict[str, dict]) -> dict:
+    """Güncel örneklemdeki işaretlerden: genel, kritere ve kitaba göre doğruluk (+ Wilson aralığı) ve yanlış alarmların
+    (kriter, tür) dağılımı. Doğruluk = Gerçek / (Gerçek + Yanlış); «Emin değilim» paydaya girmez, ayrıca sayılır."""
+    genel: dict[str, int] = defaultdict(int)
+    kriter: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    kitap: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    turler: dict[tuple[str, str], dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    for oge in ornek:
+        kayit = isaretler.get(oge["id"])
+        if not kayit:
+            continue
+        karar, b = kayit["karar"], oge["bulgu"]
+        genel[karar] += 1
+        kriter[b["kriter"]][karar] += 1
+        kitap[oge["kitap"]][karar] += 1
+        turler[(b["kriter"], b["tur"])][karar] += 1
+    yanlis_turler = sorted(
+        ({"kriter": k, "tur": t, "ad": panel.tur_adi(t), "yanlis": s[YANLIS], "gercek": s[GERCEK],
+          "emin_degil": s[EMIN_DEGIL]} for (k, t), s in turler.items() if s[YANLIS]),
+        key=lambda x: (-x["yanlis"], x["kriter"], x["tur"]))
+    return {"ornek": len(ornek), "incelenen": sum(genel.values()), "genel": _satir(genel),
+            "kriter": {k: _satir(v) for k, v in sorted(kriter.items())},
+            "kitap": {k: _satir(v) for k, v in sorted(kitap.items())}, "yanlis_turler": yanlis_turler}
+
+
+def yuzde(oran: float | None, ondalik: int = 0) -> str:
+    return "—" if oran is None else f"%{oran * 100:.{ondalik}f}".replace(".", ",")
+
+
+def aralik_metni(satir: dict) -> str:
+    return "—" if satir["oran"] is None else f"{yuzde(satir['alt'])} – {yuzde(satir['ust'])}"
+
+
+def genel_bakis_karti(ornek: list[dict], isaretler: dict[str, dict]) -> tuple[str, str] | None:
+    """Genel Bakış kartı için (değer, alt yazı); kesin karar (Gerçek/Yanlış) yoksa None (kart gösterilmez)."""
+    sonuc = sonuc_hesapla(ornek, isaretler)
+    genel = sonuc["genel"]
+    if not genel["kesin"]:
+        return None
+    return yuzde(genel["oran"]), f"{sonuc['incelenen']} bulgu incelendi; %95 aralık {aralik_metni(genel)}"
+
+
+# ------------------------------------------------------------------ bağlam cümlesi
+
+_CUMLE_SONU = re.compile(r"(?<=[.!?…])\s+(?=[A-ZÇĞİÖŞÜ0-9\"“(])")
+
+
+def paragraf_metinleri(klasor: Path, kitap: str) -> dict[tuple[int, int], str]:
+    """`<kitap>_meydan.json` önbelleğinden {(sayfa, paragraf): metin}; önbellek yoksa boş."""
+    try:
+        veri = json.loads((Path(klasor) / f"{kitap}_meydan.json").read_text(encoding="utf-8"))
+        return {(p["sayfa"], p["paragraf"]): p["metin"] for p in veri["paragraflar"]}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def baglam_cumlesi(paragraf: str | None, sorunlu: str, en_cok: int = 400) -> str | None:
+    """Sorunlu metni içeren cümle; bulunamazsa paragrafın başı; paragraf yoksa None."""
+    if not paragraf:
+        return None
+    aranan = " ".join(sorunlu.split())
+    duz = " ".join(paragraf.split())
+    for cumle in _CUMLE_SONU.split(duz):
+        if aranan and aranan in cumle:
+            return cumle if len(cumle) <= en_cok else cumle[:en_cok].rstrip() + "…"
+    return duz if len(duz) <= en_cok else duz[:en_cok].rstrip() + "…"

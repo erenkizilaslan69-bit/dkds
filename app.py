@@ -11,7 +11,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from dkds import gorunum
+from dkds import dogrulama, gorunum
 from dkds import meydan_okuma as md
 from dkds import panel
 from dkds.is_akisi import kitabi_analiz_et, sinifi_dosya_adindan_bul
@@ -454,6 +454,154 @@ def _md_skor_tablosu(hata) -> None:
 # ------------------------------------------------------------------ kenar çubuğu: kitap seçimi
 
 
+# ------------------------------------------------------------------ doğrulama (gerçek kitaplarda doğruluk)
+
+
+@st.cache_data(show_spinner=False)
+def _dogrulama_ornegi(imza: tuple) -> list[dict]:
+    """Sabit tohumlu tabakalı örneklem (analiz dosyaları değişince `imza` değişir, örneklem yeniden kurulur)."""
+    hazir = panel.hazir_kayitlar(CIKTI)
+    return dogrulama.ornekle({ad: panel.kayit_yukle(yol) for ad, yol in hazir.items()})
+
+
+def _dogrulama_imza() -> tuple:
+    return tuple((ad, yol.stat().st_mtime) for ad, yol in panel.hazir_kayitlar(CIKTI).items())
+
+
+def _dogrulama_kisayollari() -> None:
+    """1 / 2 / 3 tuşları görünen kararların düğmelerini tıklatır (gizli sekmelerdeki düğmelere ve yazı alanlarına dokunmaz)."""
+    st.iframe(
+        """<script>
+        const d = window.parent.document;
+        if (window.parent.__dkdsDogrulama) d.removeEventListener('keydown', window.parent.__dkdsDogrulama);
+        window.parent.__dkdsDogrulama = (e) => {
+          if (e.ctrlKey || e.altKey || e.metaKey || !['1','2','3'].includes(e.key)) return;
+          const t = e.target && e.target.tagName;
+          if (t === 'INPUT' || t === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
+          const dugme = [...d.querySelectorAll('button')].find(b => b.offsetParent !== null && b.innerText.trim().startsWith(e.key + ' ·'));
+          if (dugme) { e.preventDefault(); dugme.click(); }
+        };
+        d.addEventListener('keydown', window.parent.__dkdsDogrulama);
+        </script>""", height=1)
+
+
+def _dogrulama_sonuc_goster(ornek: list[dict], isaretler: dict) -> None:
+    sonuc = dogrulama.sonuc_hesapla(ornek, isaretler)
+    genel = sonuc["genel"]
+    if not genel["kesin"]:
+        st.info("Henüz «Gerçek hata» ya da «Yanlış alarm» işareti yok; sonuçlar ilk işaretlemeden sonra görünür.")
+        return
+    kutular = [
+        gorunum.kart("Genel doğruluk", dogrulama.yuzde(genel["oran"]), f"{genel['gercek']} gerçek / {genel['kesin']} kesin karar"),
+        gorunum.kart("%95 güven aralığı", dogrulama.aralik_metni(genel), "Wilson yöntemi"),
+        gorunum.kart("İncelenen", f"{sonuc['incelenen']} / {sonuc['ornek']}", f"{genel['emin_degil']} bulgu «emin değilim»"),
+    ]
+    st.markdown('<div class="dk-sayilar">' + "".join(kutular) + "</div>", unsafe_allow_html=True)
+    st.caption("Doğruluk = Gerçek hata / (Gerçek hata + Yanlış alarm). «Emin değilim» hesaba girmez. Örneklem küçük olduğu için "
+               "oranın yanında %95 güven aralığı verilir; işaretlenen sayı arttıkça aralık daralır.")
+
+    def tablo(satirlar: dict, ad: str, adlandir=lambda x: x) -> None:
+        st.markdown(f"**{ad}**")
+        st.dataframe([{ad: adlandir(k), "Gerçek": s["gercek"], "Yanlış": s["yanlis"], "Emin değil": s["emin_degil"],
+                       "Doğruluk": dogrulama.yuzde(s["oran"]), "%95 aralık": dogrulama.aralik_metni(s)}
+                      for k, s in satirlar.items()], hide_index=True, width="stretch")
+
+    sol, sag = st.columns(2, gap="large")
+    with sol:
+        tablo(sonuc["kriter"], "Kriter", panel.kriter_adi)
+    with sag:
+        tablo(sonuc["kitap"], "Kitap")
+
+    st.markdown("**Yanlış alarmlar, türe göre** (hangi kuralın düzeltilmesi gerektiğini gösterir)")
+    if sonuc["yanlis_turler"]:
+        st.markdown(_cubuklar([(f"{panel.kriter_adi(x['kriter'])} · {x['ad']}", x["yanlis"] / sonuc["yanlis_turler"][0]["yanlis"] * 100,
+                                gorunum.KRITER_RENKLERI.get(x["kriter"], gorunum.LACIVERT),
+                                f"{x['yanlis']} kez yanlış" + (f" ({x['gercek']} gerçek)" if x["gercek"] else ""))
+                               for x in sonuc["yanlis_turler"]]), unsafe_allow_html=True)
+    else:
+        st.success("İşaretlenen bulgular arasında yanlış alarm yok.")
+
+
+def dogrulama_sekmesi() -> None:
+    st.subheader("Gerçek kitaplarda doğruluk ölçümü")
+    ornek = _dogrulama_ornegi(_dogrulama_imza())
+    if not ornek:
+        st.info("Hazır analiz yok. Önce `python -m dkds on_hesapla` komutunu çalıştırın.")
+        return
+    yol = dogrulama.dosya_yolu(CIKTI)
+    isaretler = dogrulama.isaretleri_oku(yol)
+    kimlikler = {o["id"] for o in ornek}
+    yapilan = sum(1 for k in isaretler if k in kimlikler)
+    st.caption(f"Altı kitabın varsayılan süzgeçte görünen bulgularından tabakalı rastgele örneklem ({len(ornek)} bulgu, sabit tohum "
+               f"{dogrulama.TOHUM}: herkes aynı örneklemi görür). Her bulguyu basılı sayfaya bakarak işaretleyin; işaretler "
+               "kaydedilir, panel kapanıp açılınca kaldığınız yerden devam edersiniz.")
+    st.progress(yapilan / len(ornek), text=f"{yapilan} / {len(ornek)} bulgu işaretlendi")
+
+    if "dg_sira" not in st.session_state:
+        st.session_state["dg_sira"] = dogrulama.ilk_isaretsiz(ornek, isaretler)
+    sira = min(max(st.session_state["dg_sira"], 0), len(ornek) - 1)
+    oge = ornek[sira]
+    b = oge["bulgu"]
+    karar = isaretler.get(oge["id"], {}).get("karar")
+
+    def git(yeni: int) -> None:
+        st.session_state["dg_sira"] = min(max(yeni, 0), len(ornek) - 1)
+
+    def kaydet(secim: str) -> None:
+        dogrulama.isaretle(yol, oge, secim)
+        tum = dogrulama.isaretleri_oku(yol)
+        sonraki = next((i for i in list(range(sira + 1, len(ornek))) + list(range(0, sira)) if ornek[i]["id"] not in tum), None)
+        git(sonraki if sonraki is not None else sira)
+
+    ust = st.columns([1, 5, 1])
+    ust[0].button("← Önceki", on_click=git, args=(sira - 1,), disabled=sira == 0, key="dg_onceki")
+    ust[1].markdown(f"**Bulgu {sira + 1} / {len(ornek)}** · {oge['kitap']} · "
+                    + (f"işaretin: **{dogrulama.KARARLAR[karar]}**" if karar else "henüz işaretlenmedi"))
+    ust[2].button("Sonraki →", on_click=git, args=(sira + 1,), disabled=sira == len(ornek) - 1, key="dg_sonraki")
+
+    d1, d2, d3 = st.columns(3)
+    for sutun, anahtar, etiket in zip((d1, d2, d3), (dogrulama.GERCEK, dogrulama.YANLIS, dogrulama.EMIN_DEGIL), ("1", "2", "3")):
+        sutun.button(f"{etiket} · {dogrulama.KARARLAR[anahtar]}", on_click=kaydet, args=(anahtar,), key=f"dg_{anahtar}",
+                     type="primary" if karar == anahtar else "secondary", width="stretch")
+    st.caption("Klavye: 1 = Gerçek hata, 2 = Yanlış alarm, 3 = Emin değilim (işaretledikten sonra sıradaki işaretsiz bulguya geçilir).")
+    _dogrulama_kisayollari()
+
+    hazir = panel.hazir_kayitlar(CIKTI)
+    kayit = _kayit(str(hazir[oge["kitap"]]), hazir[oge["kitap"]].stat().st_mtime)
+    with st.container(border=True, key=f"kart-{b['kriter']}-d-dogrulama"):
+        st.markdown(f"**{panel.kriter_adi(b['kriter'])} · {panel.tur_adi(b['tur'])}** — sayfa {b['sayfa']}, paragraf "
+                    f"{b['paragraf']} · güven %{round(b['guven'] * 100)}")
+        sol, sag = st.columns([3, 2])
+        with sag:
+            paragraflar = dogrulama.paragraf_metinleri(CIKTI, oge["kitap"])
+            cumle = dogrulama.baglam_cumlesi(paragraflar.get((b["sayfa"], b["paragraf"])), b["sorunlu_metin"])
+            st.markdown("**Sorunlu metin**")
+            st.info(b["sorunlu_metin"] if len(b["sorunlu_metin"]) <= 300 else b["sorunlu_metin"][:300] + "…")
+            st.markdown("**Bağlam cümlesi**")
+            st.write(cumle or "(paragraf metni önbellekte yok; sayfa görüntüsüne bakın)")
+            st.markdown("**Sistemin açıklaması**")
+            st.write(b["aciklama"])
+            if b.get("oneri"):
+                st.markdown("**Öneri**")
+                st.success(b["oneri"])
+            if b.get("ilgili_ifade") or b.get("ilgili_sayfa"):
+                st.markdown(f"**Çelişen yer:** sayfa {b.get('ilgili_sayfa')}" + (f" — {b['ilgili_ifade']}" if b.get("ilgili_ifade") else ""))
+        with sol:
+            kaynak = panel.pdf_yolu(kayit, VERI)
+            if kaynak is None:
+                st.warning(f"Sayfa görüntüsü için PDF bulunamadı ({kayit.get('kaynak', '?')} veri/ klasöründe olmalı).")
+            else:
+                yakin = st.toggle("Yalnızca işaretli bölgeyi göster (yakınlaştır)", value=True, key="dg_yakin")
+                for isaret in panel.bulgu_isaretleri(b):
+                    resim, _ = _gorsel(kaynak, isaret, yakin)
+                    st.image(resim, caption=isaret.baslik, width="stretch")
+
+
+    st.divider()
+    st.subheader("Sonuç")
+    _dogrulama_sonuc_goster(ornek, isaretler)
+
+
 # ------------------------------------------------------------------ genel bakış (açılış)
 
 
@@ -490,6 +638,9 @@ def genel_bakis_sekmesi() -> None:
         _buyuk_sayi("Toplam bulgu", _sayi(ist["bulgu"]), f"varsayılan süzgeçte; ham {_sayi(ist['ham_bulgu'])}"),
         _buyuk_sayi("Test setinde yanlış alarm", alarm, "Yapay hata yerleştirilen metinlerde ölçülmüştür." if deg else "değerlendirme sonucu yok"),
     ]
+    karti = dogrulama.genel_bakis_karti(_dogrulama_ornegi(_dogrulama_imza()), dogrulama.isaretleri_oku(dogrulama.dosya_yolu(CIKTI)))
+    if karti:  # doğrulama yapılmadıysa kart görünmez
+        kutular.append(_buyuk_sayi("Gerçek kitaplarda doğruluk", karti[0], karti[1]))
     st.markdown('<div class="dk-sayilar">' + "".join(kutular) + "</div>", unsafe_allow_html=True)
 
     sol, sag = st.columns(2, gap="large")
@@ -592,14 +743,16 @@ def main() -> None:
     kayit, kitap_adi = kitabi_sec()
     st.markdown(gorunum.ust_bant(kitap_adi if kayit else None, kayit.get("sinif") if kayit else None,
                                  len(panel.hazir_kayitlar(CIKTI))), unsafe_allow_html=True)
-    sekme_genel, sekme_ozet, sekme_bulgu, sekme_one, sekme_meydan = st.tabs(
-        ["🏠 Genel Bakış", "📊 Özet", "🔎 Bulgular", "⭐ Öne çıkan bulgular", "🎯 Canlı Meydan Okuma"])
+    sekme_genel, sekme_ozet, sekme_bulgu, sekme_one, sekme_meydan, sekme_dogrulama = st.tabs(
+        ["🏠 Genel Bakış", "📊 Özet", "🔎 Bulgular", "⭐ Öne çıkan bulgular", "🎯 Canlı Meydan Okuma", "✅ Doğrulama"])
     with sekme_genel:
         genel_bakis_sekmesi()
     with sekme_one:
         one_cikanlar_sekmesi()
     with sekme_meydan:
         meydan_okuma_sekmesi()
+    with sekme_dogrulama:
+        dogrulama_sekmesi()
     if kayit is None:
         with sekme_ozet:
             st.info("Soldan bir kitap seçin ya da yeni bir PDF yükleyin.")
