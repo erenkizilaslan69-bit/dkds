@@ -657,3 +657,28 @@ class NegatifPuanGercekKitaplarTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SayiOkunuslariTest(unittest.TestCase):
+    """Sayı okunuşları ("sekiz milyon beş yüz bin") hece ve kelime sayımına girmez (ölçüm sürümü 7)."""
+
+    def test_sayi_okunusu_maskesi(self):
+        from dkds.analiz.okunabilirlik import sayi_okunusu_maskesi
+
+        k = "Nüfus yüz kırk dokuz milyon beş yüz bin kişidir".split()
+        self.assertEqual([w for w, m in zip(k, sayi_okunusu_maskesi(k)) if m],
+                         ["yüz", "kırk", "dokuz", "milyon", "beş", "yüz", "bin"])
+
+    def test_siradan_sozcukler_maskelenmez(self):
+        from dkds.analiz.okunabilirlik import sayi_okunusu_maskesi
+
+        for cumle in ("Ali elma yedi", "Bu bir yüz ifadesidir", "Ata bin ve git", "On kişi geldi"):
+            k = cumle.split()
+            self.assertEqual(sayi_okunusu_maskesi(k), [False] * len(k), cumle)
+
+    def test_sayi_okunusu_hece_ve_kelime_saymaz(self):
+        from dkds.analiz.okunabilirlik import metrikleri_hesapla
+
+        sade = metrikleri_hesapla(["Okulumuzda öğrenci vardır."])
+        sayili = metrikleri_hesapla(["Okulumuzda sekiz milyon beş yüz bin öğrenci vardır."])
+        self.assertEqual((sade.kelime, sade.hece), (sayili.kelime, sayili.hece))

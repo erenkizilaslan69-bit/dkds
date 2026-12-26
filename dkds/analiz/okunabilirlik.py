@@ -164,11 +164,31 @@ class Metrikler:
         return bezirci_yilmaz_puani(self.ortalama_cumle_uzunlugu, self.h3 / c, self.h4 / c, self.h5 / c, self.h6 / c)
 
 
+# Sayı okunuşları ("sekiz milyon beş yüz bin") uzun kelime değildir; hece ve kelime sayımına girmez. "bir", "yedi" (yemek),
+# "yüz" (yüzmek), "bin" (binmek), "on", "altı" sıradan sözcüklerle aynı yazıldığı için bir sözcük ancak yanındaki sözcük de
+# sayı okunuşuysa sayılır ("on sekiz", "yüz kırk"); "milyon", "milyar", "trilyon" tek başına da sayıdır.
+_SAYI_SOZCUKLERI = frozenset({"sıfır", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz", "on", "yirmi", "otuz",
+                              "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan", "yüz", "bin"})
+_BUYUK_SAYILAR = frozenset({"milyon", "milyar", "trilyon"})
+
+
+def sayi_okunusu_maskesi(kelimeler: list[str]) -> list[bool]:
+    """Her kelime için: sayı okunuşunun parçası mı (hece/kelime sayımı dışı)?"""
+    k = [w.replace("İ", "i").replace("I", "ı").lower() for w in kelimeler]
+    sayi = [w in _SAYI_SOZCUKLERI or w in _BUYUK_SAYILAR for w in k]
+    return [w in _BUYUK_SAYILAR or (sayi[i] and ((i > 0 and sayi[i - 1]) or (i + 1 < len(k) and sayi[i + 1])))
+            for i, w in enumerate(k)]
+
+
 def metrikleri_hesapla(cumleler: list[str]) -> Metrikler:
-    """Cümle listesinin kelime, hece ve uzun kelime sayımlarını çıkarır."""
+    """Cümle listesinin kelime, hece ve uzun kelime sayımlarını çıkarır (sayı okunuşları sayılmaz)."""
     m = Metrikler(cumle=len(cumleler))
     for cumle in cumleler:
-        for kelime in kelimeleri_bul(cumle):
+        kelimeler = kelimeleri_bul(cumle)
+        sayi_mi = sayi_okunusu_maskesi(kelimeler)
+        for kelime, sayidir in zip(kelimeler, sayi_mi):
+            if sayidir:
+                continue
             h = hece_say(kelime)
             m.kelime += 1
             m.hece += h
@@ -243,7 +263,7 @@ INCELENEN_TURLER = {"govde"}
 # Ölçümü değiştiren her düzenlemede (cümle ayırma, hece/kelime sayımı, birim oluşturma,
 # atlama kuralları, formüller) artırılır. referans.json bu sürümle üretilir; sürüm
 # uyuşmazsa referans yeniden üretilmelidir: python -m dkds referans (bkz. README).
-OLCUM_SURUMU = 6  # 6: Ateşman < 0 tek başına çıkarım şüphesi değil (tekrar/kopya katman kanıtı gerekir); 5: ulusal metin sayfaları ölçüm dışı; 2: form/künye atlanıyor; 3: kopya metin katmanı temizleniyor, çıkarım şüphesi birimleri ölçüm dışı; 4: satır sonu yumuşak tire birleştiriliyor
+OLCUM_SURUMU = 7  # 7: sayı okunuşları ("sekiz milyon beş yüz bin") hece/kelime sayımı dışı; 6: Ateşman < 0 tek başına çıkarım şüphesi değil (tekrar/kopya katman kanıtı gerekir); 5: ulusal metin sayfaları ölçüm dışı; 2: form/künye atlanıyor; 3: kopya metin katmanı temizleniyor, çıkarım şüphesi birimleri ölçüm dışı; 4: satır sonu yumuşak tire birleştiriliyor
 
 # Bundan az kelimeli gövde paragrafları aynı sayfadaki komşu gövde paragraflarıyla
 # birleştirilerek değerlendirilir; çok kısa metinde formüller güvenilir sonuç vermez.

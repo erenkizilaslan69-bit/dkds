@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "olcum_surumu": 6,
+  "olcum_surumu": 7,
   "aciklama": "Sınıf başına paragraf (birim) bazında Ateşman ve Bezirci-Yılmaz puanlarının ortancası, %10 ve %90 dilimleri. Ateşman'da düşük puan, Bezirci-Yılmaz'da yüksek puan zordur. Ara_deger=true olan sınıflar komşu sınıflardan doğrusal ara değerdir. olcum_surumu, referansı üreten okunabilirlik.py ölçümünün sürümüdür; ölçüm değişirse referans yeniden üretilmelidir. Üretim: python -m dkds referans -k SINIF PDF ...",
   "siniflar": {
     "3": {
@@ -23,7 +23,7 @@
     "4": {
       "ara_deger": true,
       "atesman": {
-        "ortanca": 52.524,
+        "ortanca": 52.516,
         "p10": 34.944,
         "p90": 71.817
       },
@@ -40,7 +40,7 @@
     "5": {
       "ara_deger": false,
       "atesman": {
-        "ortanca": 49.24,
+        "ortanca": 49.223,
         "p10": 31.631,
         "p90": 66.263
       },
@@ -58,7 +58,7 @@
     "6": {
       "ara_deger": true,
       "atesman": {
-        "ortanca": 47.141,
+        "ortanca": 47.133,
         "p10": 29.409,
         "p90": 64.28
       },
@@ -92,7 +92,7 @@
     "8": {
       "ara_deger": true,
       "atesman": {
-        "ortanca": 43.14,
+        "ortanca": 43.09,
         "p10": 25.31,
         "p90": 60.297
       },
@@ -109,7 +109,7 @@
     "9": {
       "ara_deger": false,
       "atesman": {
-        "ortanca": 41.237,
+        "ortanca": 41.138,
         "p10": 23.435,
         "p90": 58.296
       },
