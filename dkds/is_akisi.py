@@ -34,15 +34,23 @@ def analiz_calistir(sonuc: CikarimSonucu, sinif: int | None, ilerleme: Ilerleme 
         if ilerleme:
             ilerleme(oran, ad)
 
+    from .analiz.dil import dilleri_ayir
+
+    # İngilizce ders kitabı: İngilizce paragraflar Türkçe kriterlere girmez (yalnızca İngilizce yazım denetimi alır)
+    paragraflar, ingilizce, sonuc.dil_ozeti = dilleri_ayir(sonuc.paragraflar)
     bildir(0.35, "Yazım analizi (morfolojik kelime denetimi)")
-    bulgular: list[Bulgu] = YazimAnalizoru().analiz_et(sonuc.paragraflar)
+    bulgular: list[Bulgu] = YazimAnalizoru().analiz_et(paragraflar)
+    if ingilizce:
+        from .analiz.ingilizce_yazim import IngilizceYazim
+
+        bulgular += IngilizceYazim().analiz_et(ingilizce)
     okunabilirlik = None
     if sinif:
         bildir(0.75, "Okunabilirlik analizi")
-        okunabilirlik = OkunabilirlikAnalizoru(sinif).incele(sonuc.paragraflar, sonuc.kopya_katman_sayfalari)
+        okunabilirlik = OkunabilirlikAnalizoru(sinif).incele(paragraflar, sonuc.kopya_katman_sayfalari)
         bulgular += okunabilirlik.bulgular
     bildir(0.9, "Tutarlılık analizi")
-    tutarlilik = TutarlilikAnalizoru().incele(sonuc.paragraflar)
+    tutarlilik = TutarlilikAnalizoru().incele(paragraflar)
     bulgular += tutarlilik.bulgular
     return bulgular, okunabilirlik, tutarlilik
 
@@ -57,6 +65,8 @@ def analiz_kaydi(sonuc: CikarimSonucu, bulgular: list[Bulgu], okunabilirlik, tut
     if okunabilirlik:
         kayit["okunabilirlik_ozeti"] = okunabilirlik.ozet
     kayit["tutarlilik_ozeti"] = tutarlilik.ozet
+    if sonuc.dil_ozeti and sonuc.dil_ozeti.get("ayrildi"):
+        kayit["dil_ozeti"] = sonuc.dil_ozeti
     kayit["tutarlilik_belirsiz"] = [x.sozluk() for x in tutarlilik.belirsizler]
     return kayit
 

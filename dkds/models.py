@@ -79,6 +79,8 @@ class CikarimSonucu:
     uyarilar: list[str] = field(default_factory=list)
     # Kopya metin katmanı temizlenen sayfalar (duzen.tekrarli_metni_temizle): okunabilirlikte çıkarım sorunu kanıtı
     kopya_katman_sayfalari: list[int] = field(default_factory=list)
+    # Dil ayrımı özeti (analiz/dil.py: dilleri_ayir); analiz sırasında doldurulur
+    dil_ozeti: dict | None = None
 
     def sozluk(self) -> dict:
         return asdict(self)

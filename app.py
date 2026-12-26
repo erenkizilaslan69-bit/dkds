@@ -130,6 +130,12 @@ def ozet_goster(kayit: dict) -> None:
     sayac = Counter(b["kriter"] for b in yuksek_liste)
     gizli = Counter(b["kriter"] for b in bulgular if not panel.varsayilan_gorunur_mu(b, esik))
 
+    dil = kayit.get("dil_ozeti")
+    if dil:
+        st.info(f"Kitabın %{dil['ingilizce_oran'] * 100:.0f}'i İngilizce ({dil['ingilizce_paragraf']} paragraf"
+                + (f", {dil['karisik_paragraf']} karışık" if dil["karisik_paragraf"] else "")
+                + "). Bu kısımlar Türkçe kriterlerle (Türkçe yazım, okunabilirlik, tutarlılık) denetlenmedi; "
+                  "İngilizce paragraflarda yalnızca «İngilizce yazım» denetimi yapıldı.")
     st.subheader("Kriter başına bulgu sayısı")
     st.markdown(f"**{yuksek} yüksek güvenli**, {dusuk} düşük güvenli ya da olası çıkarım sorunu (varsayılan olarak gizli) "
                 f"— toplam {len(bulgular)}.")

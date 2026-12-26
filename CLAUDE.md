@@ -499,3 +499,24 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
 - Haftalık rapor için: her haftanın sonunda yapılanları, karşılaşılan problemleri ve kullanılan önemli
   promptları özetlemeye yardım et. Rapordaki bilgiler gerçekte yapılanlarla birebir uyuşmalı.
 - İletişim dili Türkçe.
+
+## Dil tanıma ve İngilizce kitaplar (`dkds/analiz/dil.py`, `ingilizce_yazim.py`; 26.12.2026)
+
+- **Amaç:** İngilizce ders kitabında her İngilizce kelime «bilinmeyen kelime», her İngilizce paragraf «sınıf düzeyinin üstünde»
+  olurdu. Çevrimdışı sezgisel kural (ek kütüphane yok): İngilizce işlev sözcükleri (the, is, you, my...; Türkçede de anlamlı olan
+  on/at/an/do listede yok) ve Türkçe işaretler (ç ğ ı ö ş ü harfli küçük harfli kelimeler, ve/bir/için/bu...). < 4 kelimelik birim
+  (başlık, kelime listesi, madde) «belirsiz»: sayfadaki kesin paragrafların ≥ %70'i İngilizceyse İngilizce, sayfada hiç kesin yoksa
+  kitap İngilizce ağırlıklıysa İngilizce, aksi hâlde Türkçe (eski davranış). Cümleleri iki dilde güvenle ayrışan paragraf «karışık»:
+  İngilizce cümleler boşlukla maskelenir (konumlar bozulmaz), Türkçe kısım denetlenir.
+- **Kapı:** paragrafların < %3'ü İngilizce/karışıksa (`KITAP_EN_ESIGI`) hiçbir şey ayrılmaz; Türkçe kitaplarda sonuçlar dil
+  tanımasından etkilenmez. Yedi kitapta İngilizce/karışık: fen3 3+2 (kaynakça başlıkları), sosyal5 0+1 (kaynakça), diğerleri 0
+  (hepsi %0,3'ün altı); yani Türkçe paragraflardan yanlışlıkla İngilizce sayılan 0. Yedi kitabın `*_bulgular.json` dosyaları ve
+  `degerlendirme.json` yeniden üretimde bayt bayt aynı.
+- **İngilizce kitapta:** İngilizce paragraflar yazım (Türkçe), okunabilirlik ve tutarlılığa girmez; `dil_ozeti` kayda yazılır,
+  Özet sekmesi «Kitabın %X'i İngilizce, bu kısımlar Türkçe kriterlerle denetlenmedi» der.
+- **İngilizce yazım** (`tur="ingilizce_yazim"`, kriter yazım, güven 0,6; pyspellchecker 0.8.3 sözlüğü, çevrimdışı): büyük harf içeren
+  sözcük (özel ad/kısaltma), < 4 harf, kitapta 3+ kez geçen sözcük atlanır; Britanya yazımı (colour, centre, realise) hata değil.
+  Ölçüm (gerçek İngilizce kitap yok): fen5/sosyal5/turkce5'in ilk 40 sayfasına elle yazılmış 32 İngilizce paragraf eklendi
+  (16 temiz + 16 harf silme/yer değiştirme): özgün kitap bulguları aynı, İngilizce bölümde Türkçe bulgu 0, temiz paragraflarda
+  yanlış alarm 0, yerleştirilen 16 hatanın 16'sı bulundu. Sınır: örnek küçük ve elle yazılmış; gerçek bir MEB İngilizce kitabıyla
+  (küçük harfli özel adlar, Türkçe adlar, kısaltmalar) yeniden ölçülmeli.

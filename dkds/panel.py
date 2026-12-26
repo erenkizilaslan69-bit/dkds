@@ -27,7 +27,7 @@ TUR_ADLARI = {
     "noktalama_oncesi_bosluk": "Noktalama öncesi boşluk", "noktalama_sonrasi_bosluk": "Noktalama sonrası boşluk",
     "kucuk_harfle_cumle": "Cümle küçük harfle başlıyor", "sik_yanlis": "Sık yapılan yazım yanlışı",
     "bosluklu_tire": "Boşluklu tire", "belirsiz": "Emin olunamadı (LLM'e gider)",
-    "nokta_eksik": "Nokta eksik olabilir", "turkce_karakter": "Türkçe karakter eksik olabilir",
+    "ingilizce_yazim": "İngilizce yazım", "nokta_eksik": "Nokta eksik olabilir", "turkce_karakter": "Türkçe karakter eksik olabilir",
 }
 # Metin çıkarma hatasından kaynaklanması olası bulgu türleri: varsayılan olarak gizlenir
 CIKARIM_TURLERI = ("cikarim_sorunu", "karakter_kaybi")
