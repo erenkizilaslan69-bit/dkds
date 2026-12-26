@@ -1,13 +1,13 @@
 @echo off
+chcp 65001 >nul
 rem DKDS demo panelini baslatir: cift tikla.
 cd /d "%~dp0"
-if not exist ".venv\Scripts\activate.bat" (
-    echo Sanal ortam bulunamadi. Once kurulum yapin: python -m venv .venv ve pip install -r requirements.txt
+if not exist ".venv\Scripts\python.exe" (
+    echo Kurulum yapılmamış. Önce DKDS_Kur.bat dosyasına çift tıklayın.
     pause
     exit /b 1
 )
-call ".venv\Scripts\activate.bat"
-echo DKDS paneli aciliyor. Tarayici kendiliginden acilmazsa http://localhost:8501 adresine gidin.
-echo Kapatmak icin bu pencereyi kapatin.
-streamlit run app.py
+echo DKDS paneli açılıyor. Tarayıcı kendiliğinden açılmazsa http://localhost:8501 adresine gidin.
+echo Kapatmak için bu pencereyi kapatın.
+".venv\Scripts\python.exe" -m streamlit run app.py
 pause
