@@ -36,6 +36,61 @@ class IngilizceYazimTest(unittest.TestCase):
         self.assertEqual(self.incele("My favourite colour is blue and I visit the theatre in the city centre."), [])
 
 
+class GercekKitapDuzeltmeleriTest(unittest.TestCase):
+    """ingilizce5.pdf incelemesinden (26.12.2026): kıvrık kesme, Türkçe harfli adlar, sözlük eksikleri, alıştırmalar."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.denetci = IngilizceYazim()
+
+    def incele(self, *metinler, tur="govde"):
+        ps = [Paragraf(sayfa=1, paragraf=i + 1, metin=m, konum=(0, 0, 1, 1), tur=tur) for i, m in enumerate(metinler)]
+        return self.denetci.analiz_et(ps)
+
+    def test_kivrik_kesme_isareti_kelimeyi_bolmez(self):
+        self.assertEqual(self.incele("You mustn’t run. They aren’t here. He hasn’t gone. We needn’t wait. I couldn’t see."), [])
+        self.assertEqual([b.sorunlu_metin for b in self.incele("Every stduent’s book is on the desk here.")], ["stduent’s"])
+
+    def test_turkce_harfli_sozcukler_denetlenmez(self):
+        self.assertEqual(self.incele("We visited İzmir and Yedigöller National Park with Şevika last summer."), [])
+
+    def test_sozluk_eksikleri_izin_listesinde(self):
+        self.assertEqual(self.incele("I wear a hoodie and my pyjamas while I listen to a playlist."), [])
+
+    def test_karisik_harf_aliştirmasi(self):
+        # tek bir harf yer değiştirmesi gerçek hatadır; aynı paragrafta ≥ 3 anagram alıştırmadır
+        self.assertEqual([b.sorunlu_metin for b in self.incele("My brothre lives in a small village near the sea.")], ["brothre"])
+        self.assertEqual(self.incele("meusum lesact ribged hosppnig alml iyarrbl"), [])
+
+    def test_alistirma_yonergesi_kapsami(self):
+        ps = [
+            ("govde", "Look at the descriptions and fill in the table."),
+            ("govde", "Simge has got brwon eyes."),                        # yönerge dışı: gerçek hata
+            ("govde", "Find and correct the mistakes. Put a tick if there is no mistake."),
+            ("liste", "1. He have got a long nose and he is more beautifuler than me."),
+            ("govde", "Read the text again and unscramble the words in brackets."),
+            ("govde", "Dear guests, welcome to our city! I am happy to see you here and I like to wlak."),
+            ("govde", "Complete the table according to the text."),         # yeni yönerge: kapsam biter
+            ("govde", "The childern play in the garden."),
+        ]
+        paragraflar = [Paragraf(sayfa=3, paragraf=i + 1, metin=m, konum=(0, 0, 1, 1), tur=t) for i, (t, m) in enumerate(ps)]
+        from dkds.analiz.ingilizce_yazim import alistirma_paragraflari
+
+        self.assertEqual(sorted(n for _, n in alistirma_paragraflari(paragraflar)), [3, 4, 5, 6])
+        bulunan = {b.sorunlu_metin for b in self.denetci.analiz_et(paragraflar)}
+        self.assertEqual(bulunan, {"brwon", "childern"})  # beautifuler ve wlak alıştırma içinde: bulgu yok
+
+    def test_alistirma_kapsami_sayfa_ve_baslikta_biter(self):
+        from dkds.analiz.ingilizce_yazim import alistirma_paragraflari
+
+        ps = [Paragraf(1, 1, "Find the mistakes in the sentences.", (0, 0, 1, 1), tur="govde"),
+              Paragraf(1, 2, "She go to scool.", (0, 0, 1, 1), tur="liste"),
+              Paragraf(1, 3, "THEME 2", (0, 0, 1, 1), tur="baslik"),
+              Paragraf(1, 4, "The cheese is on the tabel.", (0, 0, 1, 1), tur="govde"),
+              Paragraf(2, 1, "He sleeps in the bedrom.", (0, 0, 1, 1), tur="govde")]
+        self.assertEqual(alistirma_paragraflari(ps), {(1, 1), (1, 2)})
+
+
 class IsAkisiDilTest(unittest.TestCase):
     def test_ingilizce_paragraflar_turkce_kriterlere_girmez(self):
         ps = [paragraf(1 + i // 4, 1 + i % 4, m) for i, m in enumerate(INGILIZCE)]

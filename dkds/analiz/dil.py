@@ -27,7 +27,7 @@ likes likes look listen read write say tell ask answer match complete choose cir
               "say", "tell", "ask", "answer", "match", "complete", "choose", "circle", "fill", "colour", "color", "years",
               "from", "yes", "please", "thank", "thanks", "hello", "morning", "afternoon", "evening", "listen", "very"}
 TURKCE_ISLEV = frozenset("""
-ve bir bu şu o ile için de da ki mi mı mu mü ama fakat çünkü gibi kadar daha çok en her hangi nasıl neden niçin kim ne
+ve bir bu şu ile için de da ki mi mı mu mü ama fakat çünkü gibi kadar daha çok en hangi nasıl neden niçin kim ne
 olarak olan olur oldu olmak değil var yok ise ya veya hem ancak sonra önce göre arasında üzerinde içinde
 """.split())
 _KELIME = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?")
@@ -46,6 +46,8 @@ def _ozellikler(metin: str) -> tuple[int, int, int, int]:
     n = en = tr = harfli = 0
     for m in _KELIME.finditer(metin):
         k = m.group()
+        if len(k) == 1:  # tek harf (bulmaca, şık işareti, "I"/"a") dil kanıtı değildir; "o" ve "her" iki dilde de var
+            continue
         n += 1
         kucuk = k.split("'")[0].split("’")[0].replace("İ", "i").replace("I", "ı").lower()
         en += kucuk in INGILIZCE_ISLEV and not _TR_HARF.search(k)
@@ -57,6 +59,10 @@ def _ozellikler(metin: str) -> tuple[int, int, int, int]:
 
 def birim_dili(metin: str) -> str:
     """Tek bir metin parçasının (paragraf ya da cümle) dili; yeterli kanıt yoksa BELIRSIZ."""
+    kelimeler = [m.group() for m in _KELIME.finditer(metin)]
+    if len(kelimeler) >= 3 and all(len(k) == 1 for k in kelimeler):
+        # aralıklı harf dizisi ("M O Ğ O L İ S T A N"): Türkçe'ye özgü harf varsa Türkçe kanıt, yoksa (bulmaca) belirsiz
+        return TR if _TR_HARF.search(metin) else BELIRSIZ
     n, en, tr, harfli = _ozellikler(metin)
     if n < EN_AZ_KELIME:
         return BELIRSIZ
@@ -93,7 +99,8 @@ def ingilizce_cumleleri_maskele(metin: str) -> str:
 
 
 def kitap_dilleri(paragraflar: Iterable[Paragraf]) -> dict[tuple[int, int], str]:
-    """{(sayfa, paragraf): TR/EN/KARISIK}; BELIRSIZ olanlar sayfa çoğunluğundan, o da yoksa kitabın baskın dilinden alır."""
+    """{(sayfa, paragraf): TR/EN/KARISIK}; BELIRSIZ olanlar İngilizce ağırlıklı kitapta İngilizce (sayfada kesin Türkçe
+    çoğunluk yoksa), diğer kitaplarda sayfanın kesin çoğunluğundan, o da yoksa Türkçe sayılır."""
     paragraflar = list(paragraflar)
     ham = {(p.sayfa, p.paragraf): paragraf_dili(p.metin) for p in paragraflar}
     sayfa_sayac: dict[int, Counter] = {}
@@ -111,9 +118,11 @@ def kitap_dilleri(paragraflar: Iterable[Paragraf]) -> dict[tuple[int, int], str]
         if dil == BELIRSIZ:
             sayac = sayfa_sayac[p.sayfa]
             kesin_sayfa = sum(v for d, v in sayac.items() if d != BELIRSIZ)
-            if kesin_sayfa >= 2 and sayac[EN] / kesin_sayfa >= SAYFA_COGUNLUGU:
+            if kitap_ingilizce and not (kesin_sayfa >= 2 and sayac[TR] > sayac[EN]):
+                # İngilizce ağırlıklı kitapta dili belirsiz birim (kelime listesi, tema kutusu, tanım) İngilizcedir;
+                # yalnızca sayfada kesin Türkçe birimler İngilizceden çoksa (harita, künye, ulusal metin) Türkçe kalır
                 dil = EN
-            elif kesin_sayfa == 0 and kitap_ingilizce:
+            elif kesin_sayfa >= 2 and sayac[EN] / kesin_sayfa >= SAYFA_COGUNLUGU:
                 dil = EN
             else:
                 dil = TR

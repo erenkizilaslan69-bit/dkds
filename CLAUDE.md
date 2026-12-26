@@ -540,3 +540,22 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
 - **Kaydet:** «Bu analizi kaydet» PDF'i `veri/<ad>.pdf`, kaydı `cikti/<ad>_bulgular.json` yazar (`panel.analizi_kaydet`); ad
   dosya adından güvenli biçimde türetilir, aynı ad varsa üzerine yazma onayı ister. Sonra «Hazır analiz» listesinde, sayfa
   görüntüleri ve Canlı Meydan Okuma ile birlikte çalışır.
+
+## Gerçek İngilizce kitap: `veri/ingilizce5.pdf` (WORKBOOK 1, 77 sayfa, sınıf 5 varsayıldı; 26.12.2026)
+
+- **İlk ölçüm (düzeltmeden önce):** görünen 171 bulgunun 0'ı gerçek hata (%0): 152 Türkçe «bilinmeyen kelime» (İngilizce kelime listeleri 95,
+  tema kutuları 25, tanım cümleleri 31, "karışık" yanlış kararı 1: hepsi dili belirsiz kalıp Türkçeye düşmüştü) + 19 İngilizce yazım
+  (kıvrık kesme işareti 5, Türkçe harfli ad 4, sözlükte olmayan geçerli sözcük 3, bilerek hatalı alıştırma 7). Dil kararı: 644 İngilizce /
+  682 Türkçe / 1 karışık; gerçekte 179 paragraf (98'i bulmaca harfi) İngilizce olduğu halde Türkçe sayılmıştı.
+- **Düzeltmeler:** (1) İngilizce ağırlıklı kitapta (kesin paragrafların ≥ %40'ı İngilizce) dili belirsiz birim İngilizce sayılır; yalnızca
+  sayfada kesin Türkçe birim İngilizceden çoksa (harita, künye, ulusal metin) Türkçe kalır. (2) Tek harfler dil kanıtı değil; "o" ve "her"
+  Türkçe işlev listesinden çıktı; "M O Ğ O L İ S T A N" gibi aralıklı harf dizisi Türkçe harf içeriyorsa Türkçe, yoksa belirsiz.
+  (3) İngilizce yazım `’` kesme işaretini tanır. (4) ASCII olmayan harfli sözcük (İzmir, Yedigöller) denetlenmez. (5) Küçük izin
+  listesi (hoodie, playlist, pyjamas…); bir paragrafta sözlükte karşılığı olan ≥ 3 harf karışığı sözcük varsa karışık harf alıştırması.
+  (6) **Alıştırma filtresi** (`ingilizce_yazim.alistirma_paragraflari`): "Find and correct the mistakes", "What is wrong", "Unscramble",
+  "letters in order" gibi yönergeden (kendisi dahil) sonra, aynı sayfada bir sonraki başlığa ya da emir kipiyle başlayan yeni yönergeye
+  kadar paragraflar İngilizce yazım bulgusu üretmez (sayfa değişince kapsam biter).
+- **Sonuç:** ingilizce5 görünen bulgu 171 → 0 (ham 187 → 0); dil kararı 825 İngilizce / 502 Türkçe / 0 karışık (harita sayfaları 471/471 Türkçe).
+  Yedi Türkçe kitabın bulguları ve `degerlendirme.json` bayt bayt aynı (dil kapısı: İngilizce oranı < %3). Sentetik test (32 paragraf, 3 kitap):
+  16/16 hata bulundu, temiz paragrafta yanlış alarm 0. ingilizce5'in bir paragrafına 5 harf hatası konunca (silme, yer değiştirme, değiştirme,
+  ekleme, çiftleme) iki paragrafta da 5/5 bulundu (öneriler doğru). Sınır: kitapta gerçek yazım hatası olmadığı için kesinlik ölçülemedi.

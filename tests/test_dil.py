@@ -48,6 +48,40 @@ class DilTanimaTest(unittest.TestCase):
         self.assertEqual(dil.kitap_dilleri(ps)[(6, 9)], dil.TR)
 
 
+class GercekKitapDilKararlariTest(unittest.TestCase):
+    """ingilizce5.pdf incelemesinden: kelime listeleri, tema kutuları, tanımlar, bulmaca harfleri, harita sayfaları."""
+
+    def kitap(self):
+        ps = [paragraf(1 + i // 4, 1 + i % 4, m) for i, m in enumerate(INGILIZCE)]  # sayfa 1-4: İngilizce metin
+        ps += [paragraf(5, 1, "Find the verbs in the puzzle."), paragraf(5, 2, "borrow"), paragraf(5, 3, "clean"),
+               paragraf(5, 4, "F E H E V A E L A N J O"), paragraf(5, 5, "O Q N P V I A J Y D A S C Y R"),
+               paragraf(6, 1, "1. head foot leg pretty 8. tall old short hand", "liste"),
+               paragraf(6, 2, "Sub-themes", "etiket"),
+               paragraf(6, 3, "School rules People, roles, and responsibilities at school School routines"),
+               paragraf(6, 4, "1. A combination of two slices of cooked bread and cheese. 2. A person who cooks in a restaurant.", "liste")]
+        # harita sayfası: Türkçe etiketler baskın
+        ps += [paragraf(7, 1 + i, m, "etiket") for i, m in enumerate(
+            ["KARA VE DENİZ KOMŞULARI HARİTASI", "M O Ğ O L İ S T A N", "Sarıkamış G.", "Lefkoşa", "Kura N.", "D e n i z i"])]
+        ps += [paragraf(8, 1, "Her hakkı saklıdır ve Millî Eğitim Bakanlığına aittir.")]
+        return ps
+
+    def test_belirsiz_birimler_ingilizce_kitapta_ingilizce(self):
+        d = dil.kitap_dilleri(self.kitap())
+        for sayfa, no in ((5, 2), (5, 3), (5, 4), (5, 5), (6, 1), (6, 2), (6, 3), (6, 4)):
+            self.assertEqual(d[(sayfa, no)], dil.EN, (sayfa, no))
+
+    def test_harita_ve_kunye_sayfalari_turkce_kalir(self):
+        d = dil.kitap_dilleri(self.kitap())
+        for no in range(1, 7):
+            self.assertEqual(d[(7, no)], dil.TR, no)
+        self.assertEqual(d[(8, 1)], dil.TR)
+
+    def test_tek_harfler_dil_kaniti_degil(self):
+        self.assertEqual(dil.birim_dili("O Q N P V I A J Y D A S C Y R"), dil.BELIRSIZ)
+        self.assertEqual(dil.birim_dili("M O Ğ O L İ S T A N"), dil.TR)
+        self.assertEqual(dil.paragraf_dili("My mum’s birthday is next Saturday. I her a gift."), dil.EN)  # "her" Türkçe sayılmaz
+
+
 class DilleriAyirTest(unittest.TestCase):
     def test_turkce_kitapta_hicbir_sey_degismez(self):
         ps = [paragraf(1 + i // 5, i, m) for i, m in enumerate(TURKCE * 10)]
