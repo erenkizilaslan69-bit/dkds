@@ -19,6 +19,11 @@ from ..models import Paragraf
 
 BASLIKLAR = ("istiklal marsi", "genclige hitabe", "ogrenci andi", "andimiz")
 ILK_DIZE = "korkma, sönmez bu şafaklarda"
+# İki sütunlu marş sayfalarında (matematik5 s.3) okuma sırası ilk dizeyi ikinci paragrafa kaydırabilir
+ILK_PARAGRAF_PENCERESI = 3
+# Pencerede ilk dizeden önce gelen paragraflar da marşın dörtlükleri olmalı (aksi halde ders metninin ikinci paragrafı marş sayılırdı)
+MARS_DORTLUKLARI = ("bastığın yerleri toprak", "kim bu cennet", "çatma, kurban", "ruhumun senden", "ben ezelden",
+                    "garbın âfâkını", "arkadaş, yurduma", "dalgalan sen de")
 
 _BASLIK_TURLERI = ("baslik", "etiket")
 _HARF_DISI = re.compile(r"[^\w\s,]", re.UNICODE)
@@ -41,15 +46,20 @@ def _dize_basi(metin: str) -> str:
 def ulusal_metin_sayfalari(paragraflar: Iterable[Paragraf]) -> set[int]:
     """Ulusal metin (İstiklal Marşı, Gençliğe Hitabe, Öğrenci Andı) içeren sayfaların numaraları."""
     sayfalar: set[int] = set()
-    ilk: dict[int, Paragraf] = {}
+    basta: dict[int, list[Paragraf]] = {}
     for p in paragraflar:
-        if p.sayfa not in ilk or p.paragraf < ilk[p.sayfa].paragraf:
-            ilk[p.sayfa] = p
+        basta.setdefault(p.sayfa, []).append(p)
         if p.tur in _BASLIK_TURLERI and _bicimsiz(p.metin) in BASLIKLAR:
             sayfalar.add(p.sayfa)
-    for sayfa, p in ilk.items():
-        if _dize_basi(p.metin).startswith(ILK_DIZE):
-            sayfalar.add(sayfa)
+    for sayfa, liste in basta.items():
+        oncekiler_mars = True
+        for sira, p in enumerate(sorted(liste, key=lambda x: x.paragraf)[:ILK_PARAGRAF_PENCERESI]):
+            # İlk paragraf tırnaklı da olabilir; sonrakilerde tırnak alıntı demektir (sosyal5 s.82)
+            tirnakli = p.metin.lstrip().startswith(("\"", "“", "'", "‘", "«"))
+            if _dize_basi(p.metin).startswith(ILK_DIZE) and (sira == 0 or (oncekiler_mars and not tirnakli)):
+                sayfalar.add(sayfa)
+                break
+            oncekiler_mars = oncekiler_mars and _dize_basi(p.metin).startswith(MARS_DORTLUKLARI)
     return sayfalar
 
 

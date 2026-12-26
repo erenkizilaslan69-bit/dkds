@@ -309,6 +309,24 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   (6) MS için referans yıl 2000 ("MS 1071" = 929 yıl önce, gerçek 954). (7) Yalnızca tek aday bulunduğundan
   kesinlik (precision) ve duyarlılık (recall) ölçülemez; hata yerleştirilmiş test seti (hafta 12) gerekir.
 
+## Üçüncü test kitabı sınıfı: `veri/matematik5.pdf` (5. Sınıf Matematik, 171 sayfa; 26.12.2026)
+
+- İlk analiz: görünen 21 bulgunun yalnızca **6'sı gerçek** (karşılatırarak s.46, keşistiği s.47, öçüsü s.47, açılarlardan s.56,
+  uygularak s.113 ve s.122), 15'i yanlış alarm (doğruluk %29). Yanlış alarm nedenleri ve alınan önlemler:
+  harita/tablo kısa etiketi ("Elâzığ !", "5. Dağ ?" → ≤ 4 kelimelik paragrafta `?`/`!` öncesi boşluk bulgu değil; bu "Elâzığ !"
+  fen3, fen5, fen7, biyoloji9, sosyal5, turkce5'te de vardı), geometri simgesi artığı ("AW ,", `\\\\`, ", , ," → o paragrafta
+  noktalama öncesi boşluk bulgusu yok), sözlük harf başlığı ("- B - birimkare" boşluklu tire sayılmaz), kapak yazı tipi
+  ("Mate atematik matik": 10 sayfadan uzun kitapta 1-2. sayfa yazımda denetlenmez), kaynakça ("KAYNAKÇA�" başlığındaki artık
+  tanınır; başlığı tanınmasa da ≥ 3 yazar-yıl künyeli sayfa kaynakçadır), ulusal metin (iki sütunlu marş sayfasında ilk dize
+  ikinci paragrafa kayıyordu: ilk 3 paragraf aranır; ilk dizeden önceki paragraflar marş dörtlüğü, sonraki tırnaksız olmalı).
+  Sonra 21 → 9 (6 gerçek hepsi duruyor; kalanlar "çarçube" Farsça sözcük, s.99 okunabilirlik yönergesi, s.158 tutarlılık).
+  Diğer altı kitapta yalnızca "Elâzığ !" bulguları kalktı (6 tane).
+- **zeyrek bazı sözcüklerde çalıştırmadan çalıştırmaya farklı karar veriyor** ("tıbbın": üç denemede Yanlış, Doğru, Yanlış).
+  Önce/sonra karşılaştırmasında ±1-2 bilinmeyen kelime bulgusu kural değişikliğinden değil bundan gelebilir; kesin karşılaştırma
+  için `PYTHONHASHSEED=0` kullanılır.
+- Kitap özellikleri: problem cümlelerindeki sayılar tutarlılıkta çok olgu üretir (94 olgu, 52 belirsiz çift); rakamlar ve
+  semboller kelime sayılmadığı için sayı yoğun birimler Ateşman'da kolay görünür.
+
 ## Yazım analizörü notları
 
 - zeyrek 0.1.3'te durum bozulması hatası var (lru_cache'li küme değiştiriliyor); `morfoloji.py`

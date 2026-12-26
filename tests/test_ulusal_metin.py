@@ -83,5 +83,17 @@ class OkunabilirlikIleBirlikteTest(unittest.TestCase):
         self.assertGreaterEqual(OLCUM_SURUMU, 5)  # çıkarılan sayfalar referansı değiştirir
 
 
+class IkiSutunluMarsTest(unittest.TestCase):
+    def test_ilk_dize_ikinci_paragrafta(self):
+        """matematik5 s.3: sütun okuma sırası ilk dizeyi ikinci paragrafa kaydırıyor."""
+        sayfa = [p(3, 1, "Bastığın yerleri toprak diyerek geçme, tanı: Düşün altındaki binlerce kefensiz yatanı."), p(3, 2, MARS)]
+        self.assertEqual(ulusal_metin_sayfalari(sayfa), {3})
+
+    def test_tirnakli_alinti_ikinci_ya_da_ucuncu_paragrafta_marş_sayilmaz(self):
+        sayfa = [p(82, 1, "Vatan işgal edildi."), p(82, 2, "Şair şöyle yazdı."), p(82, 3, "“" + MARS + "”")]
+        self.assertEqual(ulusal_metin_sayfalari(sayfa), set())
+        self.assertEqual(ulusal_metin_sayfalari([p(7, 1, "a"), p(7, 2, "b"), p(7, 3, "c"), p(7, 4, MARS)]), set())  # pencere 3
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -7,7 +7,7 @@ from dkds.models import Paragraf
 
 
 def paragraf(metin, tur="govde"):
-    return Paragraf(sayfa=1, paragraf=1, metin=metin, konum=(0, 0, 100, 20), tur=tur)
+    return Paragraf(sayfa=10, paragraf=1, metin=metin, konum=(0, 0, 100, 20), tur=tur)
 
 
 class KesinKurallarTest(unittest.TestCase):
@@ -295,6 +295,46 @@ class KarakterKaybiTest(unittest.TestCase):
     def test_turkce_karakterli_bicimler(self):
         self.assertIn("güneş", list(turkce_karakterli_bicimler("günes")))
         self.assertEqual(list(turkce_karakterli_bicimler("ağaç")), [])
+
+
+class MatematikKitabiYanlisAlarmlariTest(unittest.TestCase):
+    """matematik5 incelemesinde çıkan yanlış alarmlar (bkz. CLAUDE.md); gerçek hatalar yine bulunur."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.analizor = YazimAnalizoru()
+
+    def p(self, sayfa, no, metin, tur="govde"):
+        return Paragraf(sayfa=sayfa, paragraf=no, metin=metin, konum=(0, 0, 1, 1), tur=tur)
+
+    def turler(self, *paragraflar):
+        return [(b.tur, b.sorunlu_metin) for b in self.analizor.analiz_et(list(paragraflar))]
+
+    def test_kisa_etiket_ve_tablo_hucresi(self):
+        self.assertEqual(self.turler(self.p(10, 1, "İL MERKEZİ Elâzığ !"), self.p(10, 2, "5. Dağ ?", "soru")), [])
+        self.assertIn("noktalama_oncesi_bosluk", [t for t, _ in self.turler(self.p(10, 1, "Bu soruyu hiç anlamadım ve cevaplayamadım ?"))])
+        self.assertIn("noktalama_oncesi_bosluk", [t for t, _ in self.turler(self.p(10, 1, "Kısa cümle ."))])
+
+    def test_geometri_gosterimi_artigi(self):
+        self.assertEqual(self.turler(self.p(12, 1, "Sembol ve Gösterimler ⊥ , // , AB, d, m ( ) m ABC \\\\ , r, R")), [])
+        self.assertEqual(self.turler(self.p(63, 1, "Yandaki dörtgenin iç açıları , , , DAB ABC BCD CDA \\\\ \\\\ dır.")), [])
+
+    def test_sozluk_harf_basligi(self):
+        self.assertEqual(self.turler(self.p(168, 1, "- B - birimkare: Alanın ölçü birimi olarak kullanılan karedir.", "liste")), [])
+        self.assertIn("bosluklu_tire", [t for t, _ in self.turler(self.p(30, 1, "Bu işlemi sınıflandırabil - ceksiniz diye yazmışlar."))])
+
+    def test_kapak_sayfalari_denetlenmez(self):
+        kitap = [self.p(20, 1, "Bu bölümde açıları ölçeceğiz.")]
+        self.assertEqual(self.turler(self.p(1, 2, "Mate atematik matik 5.Sınıf"), *kitap), [])
+        self.assertTrue(self.turler(self.p(3, 2, "Tabloyu karşılatırarak doldurunuz."), *kitap))
+        self.assertTrue(self.turler(self.p(1, 2, "Mate atematik matik 5.Sınıf")))  # kısa belgede ilk sayfa da denetlenir
+
+    def test_kaynakca_basligindaki_yazi_tipi_artigi_ve_kunye_sayfasi(self):
+        liste = [self.p(9, 1, "KAYNAKÇA\ufffd", "baslik"), self.p(9, 2, "Matınpour, M. (2018). İslami geometrik desenlerin origamik potansiyelleri.")]
+        self.assertEqual(self.turler(*liste), [])
+        kunyeler = [self.p(9, i, f"Yazaroğlu, A. (201{i}). İslami origamik potansiyelleri üzerine deneme.") for i in range(1, 5)]
+        self.assertEqual(self.turler(*kunyeler), [])
+        self.assertTrue(self.turler(self.p(9, 1, "Matınpour, M. (2018). İslami geometrik desenlerin origamik potansiyelleri.")))  # tek künye: kaynakça sayılmaz
 
 
 if __name__ == "__main__":

@@ -45,7 +45,19 @@ ALAN_TERIMI_EN_AZ_GECIS = 3
 ALAN_TERIMI_GUVEN = 0.3
 KOK_ONEKI_UZUNLUGU = 6  # aynı aileden sayılmak için ortak ilk harf sayısı
 # Bu başlıklardan sonraki paragraflar (kaynak listesi: yabancı yazar ve başlıklar) yazım denetiminden çıkarılır
-_KAYNAKCA_BASLIGI = re.compile(r"^\s*kaynak(?:ça|lar)\s*$")
+# Başlıkta yazı tipi artığı olabilir ("KAYNAKÇA�", matematik5 s.169)
+_KAYNAKCA_BASLIGI = re.compile(r"^\W*kaynak(?:ça|lar)\W*$")
+# Yazar-yıl biçimli kaynak künyesi: "Aktaş, M. (2013). ..."; başlığı tanınmayan sayfada da kaynakça sayılır
+_KUNYE = re.compile(r"^[^()]{2,90}\(\d{4}[a-z]?\)\.")
+KUNYE_EN_AZ = 3
+# Kapak ve iç kapak (sayfa 1-2): süslü başlık yazı tipi harfleri ayrı kutulara böler ("Mate atematik matik")
+KAPAK_SAYFASI = 2
+KAPAK_EN_AZ_KITAP_SAYFASI = 10  # kısa belgelerde (örnek PDF, tek sayfalık metin) ilk sayfalar kapak sayılmaz
+# Geometri gösterimi artığı: ⊥ // ∠ simgeleri, "m ( )" açı ölçüsü, yay/üst çizgi işaretinin "\\\\" artığı, art arda virgüller
+_GOSTERIM_ARTIGI = re.compile(r"[⊥∥∠△⌒]|\\\\|(?:\s*,){2,}\s|\)\s*m\s*\(|\bm\s*\(\s*\)")
+# Sözlük maddesi harf başlığı: "- B - birimkare: ..."
+_SOZLUK_HARF_BASLIGI = re.compile(r"^\s*-\s*[A-ZÇĞİÖŞÜ]\s*$")
+KISA_ETIKET_EN_FAZLA_KELIME = 4  # "5. Dağ ?" (boş tablo hücresi), "İL MERKEZİ Elâzığ !" (harita simgesi)
 NOKTA_EKSIK_GUVEN = 0.7
 KARAKTER_KAYBI_GUVEN = 0.3
 KARAKTER_KAYBI_BAGLAM_GUVEN = 0.2
@@ -235,7 +247,13 @@ def denetlenen_paragraflar(paragraflar: Iterable[Paragraf]) -> list[Paragraf]:
     kaynakçası" gibi kaynakçaya ait olanlar değil) kapatır."""
     sonuc = []
     kaynakcada = False
-    for p in ulusal_metinleri_ayikla(paragraflar):
+    paragraflar = list(ulusal_metinleri_ayikla(paragraflar))
+    if max((p.sayfa for p in paragraflar), default=0) > KAPAK_EN_AZ_KITAP_SAYFASI:
+        paragraflar = [p for p in paragraflar if p.sayfa > KAPAK_SAYFASI]
+    kunyeli = _kunye_sayfalari(paragraflar)
+    for p in paragraflar:
+        if p.sayfa in kunyeli and _KUNYE.match(p.metin.strip()):
+            continue
         if p.tur in ("baslik", "etiket"):
             kucuk = _kucuk(p.metin)
             if _KAYNAKCA_BASLIGI.match(kucuk):
@@ -245,6 +263,11 @@ def denetlenen_paragraflar(paragraflar: Iterable[Paragraf]) -> list[Paragraf]:
         if not kaynakcada and p.tur in INCELENEN_TURLER:
             sonuc.append(p)
     return sonuc
+
+
+def _kunye_sayfalari(paragraflar: Iterable[Paragraf]) -> set[int]:
+    sayac: Counter[int] = Counter(p.sayfa for p in paragraflar if p.tur == "govde" and _KUNYE.match(p.metin.strip()))
+    return {sayfa for sayfa, n in sayac.items() if n >= KUNYE_EN_AZ}
 
 
 class YazimAnalizoru:
@@ -319,9 +342,14 @@ class YazimAnalizoru:
         # halinde hizalanmış satırlar. Metin katmanındaki boşluk hizalamadan gelir.
         form = len(_FORM_ETIKETI.findall(metin)) >= 2
 
+        # Matematik gösterimi ve kısa etiketler: "AW ," (geometri simgesi artığı), "5. Dağ ?" (tablo hücresi), "Elâzığ !"
+        gosterim = bool(_GOSTERIM_ARTIGI.search(metin))
+        kisa_etiket = len(_KELIME.findall(metin)) <= KISA_ETIKET_EN_FAZLA_KELIME and metin.rstrip().endswith(("?", "!"))
         sonuc = []
         for m in _NOKTALAMA_ONCESI.finditer(metin):
             if form and m.group(3) == ":":
+                continue
+            if gosterim or (kisa_etiket and m.group(3) in "?!"):
                 continue
             sonuc.append(bulgu("noktalama_oncesi_bosluk", m.group(),
                                f"'{m.group(3)}' işaretinden önce boşluk bırakılmaz.",
@@ -401,6 +429,9 @@ class YazimAnalizoru:
         atlanacak: set[int] = set()
         for m in _BOSLUKLU_TIRE.finditer(metin):
             sol, sag = _kucuk(m.group(1)), m.group(2)
+            if len(m.group(1)) == 1 and _SOZLUK_HARF_BASLIGI.match(metin[: m.end(1)]):
+                atlanacak.update((m.start(1), m.start(2)))  # "- B - birimkare": sözlük harf başlığı, bölünmüş kelime değil
+                continue
             birlesik = m.group(1) + sag
             if self.morfoloji.gecerli_mi(sag):
                 continue  # "Neden - sonuç": sağdaki bağımsız bir kelime, gerçek tire
