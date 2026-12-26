@@ -66,3 +66,41 @@ def vurgulu_kelimeler(ham: dict) -> set[str]:
                     obek.append(_span_metni(s))
                     tur = yeni
     return sonuc
+
+
+# --- noktalama sonrası görsel boşluk --------------------------------------------------------------------------------
+# Noktalamadan sonra boşluk karakteri yoksa yazım analizörü "yaşar.Tohumlu" diye bulgu üretir. Ama sayfada iki durumda
+# bu bir hata değildir:
+#   1. Mesafe: iki yana yaslı düzende bazı PDF'lerde kelime arası boşluk karakter olarak değil karakterler arasındaki
+#      mesafe olarak durur; noktalamayı izleyen harfle arasındaki mesafe punto büyüklüğünün GORSEL_BOSLUK_EM katından
+#      büyükse sayfada boşluk vardır.
+#   2. Yazı tipi sınırı: "ultrason:Yüksek frekanslı..." gibi kalın (ya da italik) terim + normal yazı tanımı; noktalamadan
+#      sonra yazı biçimi değişir, görsel olarak ayrıktır (sözlük/tanım maddesi biçimi).
+_NOKTALAMA = ".,;:!?"
+GORSEL_BOSLUK_EM = 0.12
+
+
+def noktalama_bosluklari(ham: dict) -> set[str]:
+    """Metin katmanında boşluksuz ama sayfada ayrık görünen öbekler ("yaşar.Tohumlu"): yukarıdaki iki durumdan biri."""
+    sonuc: set[str] = set()
+    for blok in ham.get("blocks", []):
+        for satir in blok.get("lines", []):
+            karakterler = [(c, s.get("size") or 0, vurgulu_mu(s), i) for i, s in enumerate(satir.get("spans", []))
+                           for c in s.get("chars", [])]
+            belirtec: list[str] = []
+            ayrik = False
+            for i, (c, boyut, vurgulu, span_no) in enumerate(karakterler + [({"c": " "}, 0, False, -1)]):
+                if c.get("c", " ").isspace():
+                    if belirtec and ayrik:
+                        sonuc.add("".join(belirtec))
+                    belirtec, ayrik = [], False
+                    continue
+                belirtec.append(c["c"])
+                if i + 1 < len(karakterler) and c["c"] in _NOKTALAMA:
+                    sonraki, _, sonraki_vurgulu, sonraki_span = karakterler[i + 1]
+                    if not sonraki.get("c", " ").isalpha():
+                        continue
+                    mesafe = (sonraki["bbox"][0] - c["bbox"][2]) / boyut if boyut else 0.0
+                    if mesafe > GORSEL_BOSLUK_EM or (sonraki_span != span_no and sonraki_vurgulu != vurgulu):
+                        ayrik = True
+    return sonuc

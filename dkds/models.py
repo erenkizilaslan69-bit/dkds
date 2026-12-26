@@ -85,6 +85,8 @@ class CikarimSonucu:
     okunamayan_sayfalar: list[int] = field(default_factory=list)
     # Sayfa -> kısa kalın/italik öbeklerin kelimeleri (yazi_bilgisi.py); yazım analizörü terim ipucu olarak kullanır
     vurgulu_kelimeler: dict[int, list[str]] = field(default_factory=dict)
+    # Sayfa -> metin katmanında boşluksuz ama sayfada ayrık görünen öbekler ("yaşar.Tohumlu"; yazi_bilgisi.noktalama_bosluklari)
+    noktalama_bosluklari: dict[int, list[str]] = field(default_factory=dict)
 
     def sozluk(self) -> dict:
         return asdict(self)

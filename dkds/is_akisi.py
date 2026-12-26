@@ -61,6 +61,7 @@ def analiz_calistir(sonuc: CikarimSonucu, sinif: int | None, ilerleme: Ilerleme 
     bildir(0.35, "Yazım analizi (morfolojik kelime denetimi)")
     yazim = YazimAnalizoru()
     yazim.vurgulu_kelimeler = {s: set(k) for s, k in sonuc.vurgulu_kelimeler.items()}
+    yazim.noktalama_bosluklari = {s: set(k) for s, k in sonuc.noktalama_bosluklari.items()}
     bulgular: list[Bulgu] = yazim.analiz_et(
         paragraflar, ilerleme=lambda o: bildir(0.35 + 0.4 * o, f"Yazım analizi (%{o * 100:.0f})"))
     if ingilizce:

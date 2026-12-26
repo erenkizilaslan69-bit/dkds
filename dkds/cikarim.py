@@ -16,7 +16,7 @@ except ImportError:  # eski sürümler yalnızca "fitz" adıyla gelir
 from .duzen import bolunmus_paragraflari_birlestir, tekrarli_metni_temizle, ust_alt_bilgi_temizle
 from .models import Blok, CikarimSonucu, Paragraf
 from .siniflandirma import sayfa_turleri
-from .yazi_bilgisi import vurgulu_kelimeler
+from .yazi_bilgisi import noktalama_bosluklari, vurgulu_kelimeler
 from .temizleme import dolgu_mu, harf_iceriyor_mu, kodlama_bozuk_mu, kodlamayi_onar, temizle
 
 # Bir sayfada bundan az karakter varsa ve görsel içeriyorsa "taranmış" kabul edilir.
@@ -95,6 +95,7 @@ def pdf_oku(yol: str | Path, ocr: bool = True, dil: str = "tur", ilerleme=None) 
     tekrarli_sayfalar: list[int] = []
     okunamayan: list[int] = []
     vurgulu: dict[int, list[str]] = {}
+    bosluklar: dict[int, list[str]] = {}
 
     with fitz.open(yol) as doc:
         if doc.needs_pass:
@@ -107,9 +108,13 @@ def pdf_oku(yol: str | Path, ocr: bool = True, dil: str = "tur", ilerleme=None) 
             if not bloklar and not ocr_oldu and sayfa.get_images():
                 okunamayan.append(i)  # metin katmanı yok, OCR yapılamadı: görüntü
             if bloklar and not ocr_oldu:
-                vurgulu_sayfa = vurgulu_kelimeler(sayfa.get_text("rawdict", flags=METIN_BAYRAKLARI))
+                ham_yazi = sayfa.get_text("rawdict", flags=METIN_BAYRAKLARI)
+                vurgulu_sayfa = vurgulu_kelimeler(ham_yazi)
                 if vurgulu_sayfa:
                     vurgulu[i] = sorted(vurgulu_sayfa)
+                ayrik = noktalama_bosluklari(ham_yazi)
+                if ayrik:
+                    bosluklar[i] = sorted(ayrik)
             bloklar, silinen = tekrarli_metni_temizle(bloklar)
             if silinen:
                 tekrarli_sayfalar.append(i)
@@ -163,4 +168,5 @@ def pdf_oku(yol: str | Path, ocr: bool = True, dil: str = "tur", ilerleme=None) 
         kopya_katman_sayfalari=tekrarli_sayfalar,
         okunamayan_sayfalar=okunamayan,
         vurgulu_kelimeler=vurgulu,
+        noktalama_bosluklari=bosluklar,
     )

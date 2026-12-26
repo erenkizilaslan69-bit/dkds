@@ -292,6 +292,8 @@ class YazimAnalizoru:
         self._kitap_kelimeleri: Counter[str] = Counter()
         # sayfa -> kalın/italik kelimeler (CikarimSonucu.vurgulu_kelimeler); boşsa B kuralı çalışmaz
         self.vurgulu_kelimeler: dict[int, set[str]] = {}
+        # sayfa -> metin katmanında boşluksuz ama sayfada ayrık görünen öbekler (CikarimSonucu.noktalama_bosluklari)
+        self.noktalama_bosluklari: dict[int, set[str]] = {}
         self._paragraf_metinleri: dict[tuple[int, int], str] = {}
         self._etiket_kelimeleri: dict[int, Counter[str]] = {}
 
@@ -453,11 +455,24 @@ class YazimAnalizoru:
             sonuc.append(bulgu("noktalama_oncesi_bosluk", m.group(),
                                f"'{m.group(3)}' işaretinden önce boşluk bırakılmaz.",
                                m.group(1) + m.group(3)))
+        def sayfada_ayrik(m: re.Match) -> bool:
+            """Eşleşmenin içinde olduğu boşluksuz öbek sayfada görsel olarak ayrık mı (yazi_bilgisi.py)?"""
+            ayrik = self.noktalama_bosluklari.get(p.sayfa)
+            if not ayrik:
+                return False
+            bas = max(metin.rfind(" ", 0, m.start()), metin.rfind("\n", 0, m.start())) + 1
+            son = [i for i in (metin.find(" ", m.end()), metin.find("\n", m.end())) if i >= 0]
+            return metin[bas:min(son) if son else len(metin)] in ayrik
+
         for m in _NOKTALAMA_SONRASI.finditer(metin):
+            if sayfada_ayrik(m):
+                continue
             sonuc.append(bulgu("noktalama_sonrasi_bosluk", m.group(),
                                f"'{m.group(2)}' işaretinden sonra boşluk bırakılmalı.",
                                f"{m.group(1)}{m.group(2)} {m.group(3)}"))
         for m in _NOKTA_SONRASI.finditer(metin):
+            if sayfada_ayrik(m):
+                continue
             sonuc.append(bulgu("noktalama_sonrasi_bosluk", m.group(),
                                "Cümle sonundaki noktadan sonra boşluk bırakılmalı.",
                                f"{m.group(1)}. {m.group(2)}"))
