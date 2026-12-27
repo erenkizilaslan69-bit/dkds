@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import os
 import tempfile
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -36,6 +37,11 @@ def _yz_durum() -> tuple[bool, str]:
     return llm.durum()
 
 
+@st.cache_data(ttl=10, show_spinner=False)
+def _yz_modeller() -> dict | None:
+    return llm.modeller()
+
+
 @st.cache_resource(show_spinner=False)
 def _yz_onbellek(yol: str) -> llm.Onbellek:
     return llm.Onbellek(Path(yol))
@@ -53,10 +59,23 @@ def yz_destegi() -> None:
                              help="Yerel Ollama modeliyle bulgulara ek görüş verir. Kitap analizini ve bulgu sayılarını değiştirmez; "
                                   "hiçbir bulguyu gizlemez. İnternet gerekmez.")
     hazir = False
+    st.session_state["yz_secim"] = {}
     if acik:
         hazir, mesaj = _yz_durum()
         (st.sidebar.caption if hazir else st.sidebar.warning)(mesaj)
+        if hazir:
+            st.session_state["yz_secim"] = _yz_modeller() or {}
     st.session_state["yz_hazir"] = hazir
+
+
+def _yz_model(gorev: str) -> str | None:
+    """Görev için panelin kullandığı model (yedeğe düşüldüyse yedek); yoksa None."""
+    return (st.session_state.get("yz_secim") or {}).get(gorev, (None, False))[0]
+
+
+def _yz_model_notu(gorev: str) -> str:
+    m, yedek = (st.session_state.get("yz_secim") or {}).get(gorev, (None, False))
+    return f"Model: {m}" + (" (yedek)" if yedek else "") if m else ""
 
 
 def _yz_hazir() -> bool:
@@ -80,7 +99,8 @@ def _yz_baglam(kitap: str, b: dict) -> str:
 
 
 def _yz_kelime_gorusu(kitap: str, b: dict, sadece_onbellek: bool = False) -> dict | None:
-    return llm.kelime_gorusu(b["sorunlu_metin"], _yz_baglam(kitap, b), _yz_onbellegi(), sadece_onbellek=sadece_onbellek)
+    return llm.kelime_gorusu(b["sorunlu_metin"], _yz_baglam(kitap, b), _yz_onbellegi(), model=_yz_model("kelime"),
+                             sadece_onbellek=sadece_onbellek)
 
 
 def _yz_gorus_kutusu(g: dict | None) -> None:
@@ -89,7 +109,7 @@ def _yz_gorus_kutusu(g: dict | None) -> None:
         return
     (st.warning if g["hata_mi"] else st.info)(
         f"**🤖 Yapay zekâ görüşü:** {llm.gorus_metni(g)}" + (f" — {g['aciklama']}" if g["aciklama"] else "")
-        + "\n\nBu görüş bir model tahminidir; yanılabilir ve bulguyu silmez.")
+        + f"\n\nBu görüş bir model tahminidir; yanılabilir ve bulguyu silmez. {_yz_model_notu('kelime')}")
 
 
 @st.cache_data(show_spinner=False)
@@ -328,10 +348,14 @@ def bulgular_sekmesi(kayit: dict, kitap_adi: str) -> None:
         uygun = [i for i, b in enumerate(suzulen) if _yz_inceleme_mi(b)]
         bekleyen = [i for i in uygun if _yz_kelime_gorusu(kitap_adi, suzulen[i], True) is None]
         if bekleyen and st.button(f"🤖 Yapay zekâ görüşlerini getir ({len(bekleyen)} inceleme katmanı bulgusu)", key="yz_toplu"):
-            cubuk = st.progress(0.0, text="Yapay zekâ görüşleri alınıyor…")
+            m = _yz_model("kelime")
+            cubuk = st.progress(0.0, text=f"Yapay zekâ ({m}) görüşleri alınıyor… (ilk soruda model yüklenir)")
+            baslangic = time.perf_counter()
             for n, i in enumerate(bekleyen, 1):
                 _yz_kelime_gorusu(kitap_adi, suzulen[i])
-                cubuk.progress(n / len(bekleyen), text=f"Yapay zekâ görüşleri alınıyor… {n}/{len(bekleyen)}")
+                gecen = time.perf_counter() - baslangic
+                kalan = gecen / n * (len(bekleyen) - n)
+                cubuk.progress(n / len(bekleyen), text=f"🤖 {m}: {n}/{len(bekleyen)} · kalan ≈ {kalan:.0f} sn")
             cubuk.empty()
         for i, s in enumerate(gosterilen):
             g = _yz_kelime_gorusu(kitap_adi, suzulen[i], True) if i in set(uygun) else None
@@ -530,9 +554,15 @@ def _md_yz_bolumu() -> None:
                          + ("" if yz else "Kenar çubuğundan «Yapay zekâ desteği»ni açın."))
     metin = st.session_state.get("md_metin", "")
     if sor and yz:
-        with st.spinner("Yapay zekâ metni okuyor…"):
-            hatalar, sure = llm.sure_olc(llm.hata_ara, metin, _yz_onbellegi())
-        st.session_state["md_yz"] = {"metin": metin, "hatalar": hatalar, "sure": sure}
+        model = _yz_model("tarama")
+        cubuk = st.progress(0.0, text=f"Yapay zekâ ({model}) metni okuyor… 14B gibi büyük modeller ilk soruda yüklenirken 30 sn'den uzun sürebilir.")
+
+        def ilerleme(mesaj: str, oran: float) -> None:
+            cubuk.progress(min(max(oran, 0.0), 1.0), text=f"🤖 {model}: {mesaj}")
+
+        hatalar, sure = llm.sure_olc(llm.hata_ara, metin, _yz_onbellegi(), model, ilerleme)
+        cubuk.empty()
+        st.session_state["md_yz"] = {"metin": metin, "hatalar": hatalar, "sure": sure, "model": model, "not": _yz_model_notu("tarama")}
     sonuc = st.session_state.get("md_yz")
     if not sonuc or not yz:
         return
@@ -542,11 +572,11 @@ def _md_yz_bolumu() -> None:
     if sonuc["hatalar"] is None:
         st.caption("🤖 Yapay zekâ görüş veremedi (yanıt alınamadı ya da biçimi bozuktu).")
     elif not sonuc["hatalar"]:
-        st.info(f"**🤖 Yapay zekâ görüşü:** hata bulunamadı ({sonuc['sure']:.1f} sn). Bu bir model tahminidir; yanılabilir.")
+        st.info(f"**🤖 Yapay zekâ görüşü:** hata bulunamadı ({sonuc['sure']:.1f} sn). Bu bir model tahminidir; yanılabilir. {sonuc.get('not', '')}")
     else:
         satirlar = "\n".join(f"- «{h['kelime']}» → «{h['dogrusu']}»" + (f" ({h['neden']})" if h["neden"] else "") for h in sonuc["hatalar"])
         st.warning(f"**🤖 Yapay zekâ görüşü** ({sonuc['sure']:.1f} sn): kural tabanlı sistemin görmediği olası hatalar:\n\n{satirlar}\n\n"
-                   "Bu bir model tahminidir; yanılabilir.")
+                   f"Bu bir model tahminidir; yanılabilir. {sonuc.get('not', '')}")
 
 
 def _yz_celiski_dugmesi(anahtar: str, bilgi: str) -> None:
@@ -555,16 +585,17 @@ def _yz_celiski_dugmesi(anahtar: str, bilgi: str) -> None:
     sakla = st.session_state.setdefault("yz_celiski", {})
     if st.button("🤖 Yapay zekâ ile değerlendir", key=f"yzc_{anahtar}", disabled=not yz,
                  help=None if yz else "Kenar çubuğundan «Yapay zekâ desteği»ni açın."):
-        with st.spinner("Yapay zekâ değerlendiriyor…"):
-            sakla[anahtar] = llm.celiski_gorusu(bilgi, _yz_onbellegi())
+        with st.spinner(f"Yapay zekâ ({_yz_model('celiski')}) değerlendiriyor… büyük modelde 10-30 sn sürebilir."):
+            sakla[anahtar] = llm.celiski_gorusu(bilgi, _yz_onbellegi(), model=_yz_model("celiski"))
         sakla[anahtar] = sakla[anahtar] or {"celiski": None}
+        sakla[anahtar]["not"] = _yz_model_notu("celiski")
     g = sakla.get(anahtar)
     if g and yz:
         if g["celiski"] is None:
             st.caption("🤖 Yapay zekâ görüş veremedi (yanıt alınamadı ya da biçimi bozuktu).")
         else:
             ad = {"evet": "çelişki olabilir", "hayir": "çelişki değil", "belirsiz": "karar verilemedi"}[g["celiski"]]
-            st.info(f"**🤖 Yapay zekâ görüşü:** {ad}" + (f" — {g['aciklama']}" if g.get("aciklama") else "") + "\n\nModel tahminidir; bulgu sayılmaz.")
+            st.info(f"**🤖 Yapay zekâ görüşü:** {ad}" + (f" — {g['aciklama']}" if g.get("aciklama") else "") + f"\n\nModel tahminidir; bulgu sayılmaz. {g.get('not', '')}")
 
 
 def _md_kartlar(kartlar: list, onek: str) -> None:

@@ -187,6 +187,10 @@ class PanelAkisiTest(unittest.TestCase):
             at.button(key="md_yz_sor").click().run()
             self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
             self.assertIn("«fethetmştir» → «fethetmiştir»", " ".join(w.value for w in at.warning))
+            self.assertIn("Model: qwen2.5:7b (yedek)", " ".join(w.value for w in at.warning))  # panel hangi modeli kullandığını söyler
+            yan = " ".join(c.value for c in at.sidebar.caption)
+            self.assertIn("gemma2:9b", yan)  # istenen model yüklü değil: yedeğe düşüldüğü yazar
+            self.assertIn("yedek", yan)
         with mock.patch.object(llm, "_istek", lambda y, v, z: {"models": [{"name": llm.MODEL}]} if y == "/api/tags" else {"message": {"content": "bozuk"}}):
             at.button(key="md_yz_sor").click().run()
             self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])  # bozuk JSON sessizce yok sayılır

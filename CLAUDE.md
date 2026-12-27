@@ -665,3 +665,9 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   `qwen2.5:7b` değişmedi):** uyum / gerçek hata / elenen yanlış alarm / hatasız paragrafta sahte hata / geçerli kelimeli 20 hata / Ay: qwen2.5:7b %71 · 5/10 ·
   37/49 · %0 · 4/20 · bulunamadı (3 sn); qwen2.5:14b %75 · 6/10 · 38/49 · %3 · 8/20 · bulundu (16 sn; kısmen CPU, soru başına 8-16 sn); gemma2:9b %81 ·
   8/10 · 40/49 · %20 (sınır üstü) · 7/20 · bulunamadı. Tek koşu, küçük örneklem: farklar gürültü payı taşır.
+- **Göreve göre varsayılan model (27.12.2026):** `llm.GOREV_MODELLERI`: kelime görüşü → gemma2:9b, paragraf tarama (`hata_ara`) ve tutarlılık
+  (`celiski_gorusu`) → qwen2.5:14b; yüklü değilse `YEDEK_MODEL` qwen2.5:7b (`model_sec`, `modeller`, `durum`; ikisi de yoksa görev None döner).
+  Ortam değişkenleri: `DKDS_LLM_MODEL` (hepsi), `DKDS_LLM_MODEL_KELIME/TARAMA/CELISKI` (göreve özel, öncelikli). Panel kenar çubuğunda ve her
+  görüşün altında kullanılan modeli (yedekse «yedek») yazar; Önbellek anahtarı modele özeldir. Uzun sorgularda ilerleme: `hata_ara(..., ilerleme=)`
+  geri çağrısı (paragraf taranıyor → aday n/N doğrulanıyor), toplu kelime görüşünde kalan süre tahmini, tutarlılıkta açıklamalı spinner.
+  Ölçüm betikleri `DKDS_LLM_MODEL` ile tek modele sabitlenir. Analiz, dogrulama dosyaları değişmedi.

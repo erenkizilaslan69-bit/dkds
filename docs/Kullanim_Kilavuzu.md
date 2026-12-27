@@ -127,11 +127,13 @@ Rapor; kapak, özet, her kriter için bulgular (sayfadan kırpılmış, kırmız
 ### 🤖 Yapay zekâ desteği (isteğe bağlı)
 Kenar çubuğundaki **«Yapay zekâ desteği»** anahtarı varsayılan olarak **kapalıdır**. Açıldığında panel, bilgisayarınızda çalışan [Ollama](https://ollama.com) üzerindeki yerel bir modele (`qwen2.5:7b`) soru sorar. İnternet gerekmez, veri bilgisayardan çıkmaz.
 
-**Kurulum (bir kez):** Ollama'yı kurun, sonra `ollama pull qwen2.5:7b` komutuyla modeli indirin (≈ 4,7 GB; 8 GB ekran kartında rahat çalışır). Ollama kurulu değilse ya da kapalıysa panel hata vermez; kenar çubuğunda «Yapay zekâ desteği kullanılamıyor» yazar ve sistem yapay zekâ olmadan normal çalışır.
+**Kurulum (bir kez):** Ollama'yı kurun, sonra modelleri indirin: `ollama pull gemma2:9b` (≈ 5,4 GB), `ollama pull qwen2.5:14b` (≈ 9 GB) ve yedek olarak `ollama pull qwen2.5:7b` (≈ 4,7 GB). Ollama kurulu değilse ya da kapalıysa panel hata vermez; kenar çubuğunda «Yapay zekâ desteği kullanılamıyor» yazar ve sistem yapay zekâ olmadan normal çalışır.
+
+**Hangi görev hangi modeli kullanır?** Ölçüme göre (bkz. `rapor/llm_olcum/sonuc.md`) görev başına en uygun model seçilir: **kelime görüşü → gemma2:9b**, **«Yapay zekâya sor» (paragraf tarama) ve belirsiz tutarlılık değerlendirmesi → qwen2.5:14b**. Bir model yüklü değilse otomatik olarak **qwen2.5:7b**'ye düşülür; hangi modelin kullanıldığı kenar çubuğunda ve her görüşün altında («Model: …») yazar. Değiştirmek için ortam değişkenleri: `DKDS_LLM_MODEL` (hepsi için), ya da göreve özel `DKDS_LLM_MODEL_KELIME`, `DKDS_LLM_MODEL_TARAMA`, `DKDS_LLM_MODEL_CELISKI` (örn. PowerShell'de `$env:DKDS_LLM_MODEL = "qwen2.5:7b"`, sonra paneli başlatın). 8 GB ekran kartında 14B model kısmen işlemciye taşar: soru başına ≈ 8-16 sn sürer, model değişince ilk soruda 10-30 sn yükleme olur; bekleme sırasında ilerleme çubuğu görünür.
 
 **Ne yapar?**
-- **Bulgular sekmesi:** «İnceleme gerekiyor» katmanındaki (düzeltme önerisi olmayan «bilinmeyen kelime») bulgular için **«Yapay zekâ görüşü»** gösterir: terim mi, özel ad mı, yabancı kelime mi, eski yazım mı, yoksa yazım hatası mı (hata ise doğrusu). **«Yapay zekâ görüşlerini getir»** düğmesi tabloda hepsini doldurur (kelime başına ≈ 3 sn); bulgu seçilince görüş de görünür.
-- **Canlı Meydan Okuma:** **«🤖 Yapay zekâya sor»** düğmesi, yazdığınız metinde kural tabanlı denetimin kaçırdığı kelime hatalarını sorar (≈ 3-15 sn).
+- **Bulgular sekmesi:** «İnceleme gerekiyor» katmanındaki (düzeltme önerisi olmayan «bilinmeyen kelime») bulgular için **«Yapay zekâ görüşü»** gösterir: terim mi, özel ad mı, yabancı kelime mi, eski yazım mı, yoksa yazım hatası mı (hata ise doğrusu). **«Yapay zekâ görüşlerini getir»** düğmesi tabloda hepsini doldurur (kelime başına ≈ 4 sn; çubukta kalan süre görünür); bulgu seçilince görüş de görünür.
+- **Canlı Meydan Okuma:** **«🤖 Yapay zekâya sor»** düğmesi, yazdığınız metinde kural tabanlı denetimin kaçırdığı kelime hatalarını sorar (≈ 7-30 sn).
 - **Belirsiz tutarlılık adayları** (Özet sekmesi ve Meydan Okuma): **«Yapay zekâ ile değerlendir»** düğmesi iki cümlenin çelişip çelişmediğine görüş verir.
 
 **Neye dikkat edin:**

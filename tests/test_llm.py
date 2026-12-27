@@ -38,7 +38,105 @@ class DurumTest(unittest.TestCase):
             self.assertIsNone(llm.kelime_gorusu("x", "y"))
 
 
+def etiketler(*adlar):
+    return {"models": [{"name": a} for a in adlar]}
+
+
+class ModelSecimiTest(unittest.TestCase):
+    def setUp(self):
+        for k in ("DKDS_LLM_MODEL", "DKDS_LLM_MODEL_KELIME", "DKDS_LLM_MODEL_TARAMA", "DKDS_LLM_MODEL_CELISKI"):
+            patcher = mock.patch.dict("os.environ", clear=False)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+            __import__("os").environ.pop(k, None)
+
+    def test_varsayilanlar_goreve_gore(self):
+        with mock.patch.object(llm, "_istek", return_value=etiketler("gemma2:9b", "qwen2.5:14b", "qwen2.5:7b")):
+            s = llm.modeller()
+        self.assertEqual(s["kelime"], ("gemma2:9b", False))
+        self.assertEqual(s["tarama"], ("qwen2.5:14b", False))
+        self.assertEqual(s["celiski"], ("qwen2.5:14b", False))
+
+    def test_yuklu_degilse_yedege_duser_ve_mesaj_soyler(self):
+        with mock.patch.object(llm, "_istek", return_value=etiketler("qwen2.5:7b", "qwen2.5:14b:latest")):
+            s = llm.modeller()
+            ok, mesaj = llm.durum()
+        self.assertEqual(s["kelime"], ("qwen2.5:7b", True))
+        self.assertEqual(s["tarama"], ("qwen2.5:14b", False))  # :latest etiketi de yüklü sayılır
+        self.assertTrue(ok)
+        self.assertIn("gemma2:9b", mesaj)
+        self.assertIn("yedek", mesaj)
+        self.assertIn("qwen2.5:14b", mesaj)
+
+    def test_hicbiri_yoksa_none_ve_kullanilamiyor(self):
+        with mock.patch.object(llm, "_istek", return_value=etiketler("baska:3b")):
+            self.assertEqual(llm.modeller()["tarama"], (None, False))
+            self.assertFalse(llm.durum()[0])
+            self.assertIsNone(llm.hata_ara("Bir metin burada."))
+            self.assertIsNone(llm.kelime_gorusu("a", "b"))
+            self.assertIsNone(llm.celiski_gorusu("c"))
+
+    def test_ortam_degiskeni_degistirir(self):
+        import os
+
+        os.environ["DKDS_LLM_MODEL"] = "qwen2.5:7b"
+        self.assertEqual(llm.istenen_model("kelime"), "qwen2.5:7b")
+        os.environ["DKDS_LLM_MODEL_TARAMA"] = "gemma2:9b"
+        self.assertEqual(llm.istenen_model("tarama"), "gemma2:9b")  # göreve özel olan, genel olandan önce gelir
+        self.assertEqual(llm.istenen_model("celiski"), "qwen2.5:7b")
+
+    def test_gorev_istegi_dogru_modele_gider(self):
+        gidenler = []
+
+        def sahte(yol, veri, zaman):
+            if yol == "/api/tags":
+                return etiketler("gemma2:9b", "qwen2.5:14b", "qwen2.5:7b")
+            gidenler.append(veri["model"])
+            if "celiski" in veri["format"]["properties"]:
+                return yanit({"celiski": "evet", "aciklama": ""})
+            if "sinif" in veri["format"]["properties"]:
+                return yanit({"sinif": "ozel_ad", "dogrusu": "", "aciklama": ""})
+            return yanit({"hatalar": []})
+
+        with mock.patch.object(llm, "_istek", sahte):
+            llm.kelime_gorusu("Van", "Van Gölü büyüktür.")
+            llm.hata_ara("Temiz bir metin.")
+            llm.celiski_gorusu("bilgi")
+        self.assertEqual(gidenler, ["gemma2:9b", "qwen2.5:14b", "qwen2.5:14b"])
+
+    def test_onbellek_anahtari_modele_ozel(self):
+        o = llm.Onbellek()
+        cagri = mock.Mock(return_value=yanit({"sinif": "ozel_ad", "dogrusu": "", "aciklama": ""}))
+        with mock.patch.object(llm, "_istek", cagri):
+            llm.kelime_gorusu("Van", "Van Gölü", o, model="gemma2:9b")
+            llm.kelime_gorusu("Van", "Van Gölü", o, model="qwen2.5:7b")
+            llm.kelime_gorusu("Van", "Van Gölü", o, model="gemma2:9b")
+        self.assertEqual(cagri.call_count, 2)
+
+    def test_ilerleme_geri_cagrisi(self):
+        olaylar = []
+
+        def sahte(yol, veri, zaman):
+            ozellikler = veri["format"]["properties"]
+            if "dogru" in ozellikler:
+                return yanit({"dogru": "B" if "saptanmıştır" in veri["messages"][-1]["content"].split("B: «")[1] else "A"})
+            return yanit({"hatalar": [{"kelime": "saplanmıştır", "dogrusu": "saptanmıştır", "neden": "x"}]})
+
+        with mock.patch.object(llm, "_istek", sahte):
+            llm.hata_ara("Krater sayısı saplanmıştır.", None, "qwen2.5:14b", lambda m, o: olaylar.append((m, o)))
+        oranlar = [o for _, o in olaylar]
+        self.assertEqual(oranlar[0], 0.05)
+        self.assertEqual(oranlar[-1], 1.0)
+        self.assertEqual(oranlar, sorted(oranlar))
+        self.assertTrue(any("Aday doğrulanıyor (1/1)" in m for m, _ in olaylar))
+
+
 class KelimeGorusuTest(unittest.TestCase):
+    def setUp(self):  # model seçimi ayrı sınıfta sınanır; burada /api/tags sorgusu atlanır (istenen model kullanılır)
+        p = mock.patch.object(llm, "_yuklu_adlar", return_value=None)
+        p.start()
+        self.addCleanup(p.stop)
+
     def test_istek_deterministik_ve_json(self):
         gonderilen = []
 
@@ -90,6 +188,11 @@ class KelimeGorusuTest(unittest.TestCase):
 
 
 class HataAramaTest(unittest.TestCase):
+    def setUp(self):  # model seçimi ayrı sınıfta sınanır; burada /api/tags sorgusu atlanır (istenen model kullanılır)
+        p = mock.patch.object(llm, "_yuklu_adlar", return_value=None)
+        p.start()
+        self.addCleanup(p.stop)
+
     @staticmethod
     def sahte(aday_cevabi, cevap):
         """1. aşama (hata listesi) ve 2. aşama (A/B karşılaştırması) için ayrı cevap veren taklit."""
@@ -145,6 +248,11 @@ class HataAramaTest(unittest.TestCase):
 
 
 class CeliskiTest(unittest.TestCase):
+    def setUp(self):  # model seçimi ayrı sınıfta sınanır; burada /api/tags sorgusu atlanır (istenen model kullanılır)
+        p = mock.patch.object(llm, "_yuklu_adlar", return_value=None)
+        p.start()
+        self.addCleanup(p.stop)
+
     def test_siniflar(self):
         for ham, beklenen in (("evet", "evet"), ("hayır", "hayir"), ("hayir", "hayir"), ("belirsiz", "belirsiz")):
             with mock.patch.object(llm, "_istek", return_value=yanit({"celiski": ham, "aciklama": "a"})):

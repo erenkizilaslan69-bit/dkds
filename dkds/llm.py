@@ -20,7 +20,12 @@ import urllib.request
 from pathlib import Path
 
 ADRES = "http://localhost:11434"
-MODEL = os.environ.get("DKDS_LLM_MODEL") or "qwen2.5:7b"  # varsayılan qwen2.5:7b; ortam değişkeni yalnızca model karşılaştırma ölçümü içindir
+YEDEK_MODEL = "qwen2.5:7b"  # istenen model yüklü değilse buna düşülür
+MODEL = YEDEK_MODEL  # eski ad (geriye uyum)
+# Göreve göre varsayılan model (rapor/llm_olcum/sonuc.md karşılaştırması): kelime görüşünde gemma2:9b en iyi uyum (%81), paragraf taramada
+# gemma çok sahte hata verir (%20) ve yalnızca qwen2.5:14b Ay örneğini buldu; tutarlılık da 14b ile.
+GOREV_MODELLERI = {"kelime": "gemma2:9b", "tarama": "qwen2.5:14b", "celiski": "qwen2.5:14b"}
+GOREV_ADLARI = {"kelime": "kelime görüşü", "tarama": "paragraf tarama", "celiski": "tutarlılık değerlendirmesi"}
 TOHUM = 2026
 ISTEK_ZAMAN_ASIMI = 120  # sn (ilk istekte model GPU'ya yüklenir)
 DURUM_ZAMAN_ASIMI = 2
@@ -105,15 +110,66 @@ def _istek(yol: str, veri: dict | None, zaman_asimi: float) -> dict | None:
         return None
 
 
-def durum(model: str = MODEL) -> tuple[bool, str]:
-    """(kullanılabilir mi, kullanıcıya gösterilecek kısa mesaj). Ollama kapalıysa hata fırlatmaz."""
+def istenen_model(gorev: str) -> str:
+    """Görevin istenen modeli: DKDS_LLM_MODEL_<GÖREV> > DKDS_LLM_MODEL (hepsi için) > göreve göre varsayılan."""
+    return (os.environ.get(f"DKDS_LLM_MODEL_{gorev.upper()}") or os.environ.get("DKDS_LLM_MODEL") or GOREV_MODELLERI[gorev]).strip()
+
+
+def _yuklu_adlar() -> list[str] | None:
+    """Ollama'daki model adları; Ollama kapalıysa/yanıt anlaşılamıyorsa None."""
     y = _istek("/api/tags", None, DURUM_ZAMAN_ASIMI)
-    if not isinstance(y, dict):
+    if not isinstance(y, dict) or not isinstance(y.get("models"), list):
+        return None
+    return [m.get("name", "") for m in y["models"] if isinstance(m, dict)]
+
+
+def _yuklu_mu(model: str, adlar: list[str]) -> bool:
+    return any(a == model or a == f"{model}:latest" for a in adlar)
+
+
+def model_sec(gorev: str, adlar: list[str] | None = None) -> tuple[str | None, bool]:
+    """(kullanılacak model, yedeğe düşüldü mü). İstenen model yüklü değilse `YEDEK_MODEL`; o da yoksa (None, False).
+    `adlar` None ise (liste okunamadı) istenen model olduğu gibi döner."""
+    istenen = istenen_model(gorev)
+    if adlar is None or _yuklu_mu(istenen, adlar):
+        return istenen, False
+    if _yuklu_mu(YEDEK_MODEL, adlar):
+        return YEDEK_MODEL, True
+    return None, False
+
+
+def modeller() -> dict[str, tuple[str | None, bool]] | None:
+    """Görev → (model, yedek mi); Ollama kapalıysa None."""
+    adlar = _yuklu_adlar()
+    return None if adlar is None else {g: model_sec(g, adlar) for g in GOREV_MODELLERI}
+
+
+def model_ozeti(secim: dict) -> str:
+    """«kelime görüşü: gemma2:9b · paragraf tarama: qwen2.5:14b (yedek: …)» biçiminde kısa özet."""
+    parcalar = []
+    for g, (m, yedek) in secim.items():
+        if m is None:
+            parcalar.append(f"{GOREV_ADLARI[g]}: kullanılamıyor (`{istenen_model(g)}` ve `{YEDEK_MODEL}` yüklü değil)")
+        elif yedek:
+            parcalar.append(f"{GOREV_ADLARI[g]}: {m} (yedek; `{istenen_model(g)}` yüklü değil)")
+        else:
+            parcalar.append(f"{GOREV_ADLARI[g]}: {m}")
+    return " · ".join(parcalar)
+
+
+def durum() -> tuple[bool, str]:
+    """(kullanılabilir mi, kullanıcıya gösterilecek kısa mesaj). Ollama kapalıysa hata fırlatmaz."""
+    secim = modeller()
+    if secim is None:
         return False, "Yapay zekâ desteği kullanılamıyor (Ollama çalışmıyor); sistem normal çalışıyor."
-    adlar = [m.get("name", "") for m in y.get("models", []) if isinstance(m, dict)]
-    if not any(a == model or a == f"{model}:latest" for a in adlar):
-        return False, f"Yapay zekâ desteği kullanılamıyor (`{model}` modeli yüklü değil); sistem normal çalışıyor."
-    return True, f"Yapay zekâ desteği hazır ({model}, yerel; temperature 0, sabit seed)."
+    if all(m is None for m, _ in secim.values()):
+        return False, (f"Yapay zekâ desteği kullanılamıyor (`{YEDEK_MODEL}` ve görev modelleri yüklü değil); sistem normal çalışıyor.")
+    return True, "Yapay zekâ desteği hazır (yerel; sıcaklık 0, sabit tohum). " + model_ozeti(secim)
+
+
+def _model(gorev: str, model: str | None) -> str | None:
+    """Açıkça verilen model ya da görevin seçilen modeli (yüklü değilse yedek; hiçbiri yoksa None)."""
+    return model or model_sec(gorev, _yuklu_adlar())[0]
 
 
 def _json_ayikla(metin: str) -> dict | None:
@@ -150,7 +206,7 @@ def _ascii(x: str) -> str:
     return x.strip().lower().translate(str.maketrans("çğıöşü", "cgiosu")).replace(" ", "_")
 
 
-def _sor(istem: str, model: str = MODEL, sema: dict | None = None) -> dict | None:
+def _sor(istem: str, model: str, sema: dict | None = None) -> dict | None:
     veri = {"model": model, "stream": False, "format": sema or "json", "keep_alive": "10m",
             "options": {"temperature": 0, "seed": TOHUM, "num_predict": 400, "top_k": 1},
             "messages": [{"role": "system", "content": SISTEM}, {"role": "user", "content": istem}]}
@@ -212,9 +268,12 @@ def _metin(x) -> str:
     return x.strip() if isinstance(x, str) else ""
 
 
-def kelime_gorusu(kelime: str, baglam: str, onbellek: Onbellek | None = None, model: str = MODEL,
+def kelime_gorusu(kelime: str, baglam: str, onbellek: Onbellek | None = None, model: str | None = None,
                   sadece_onbellek: bool = False) -> dict | None:
     """«Bilinmeyen kelime» için görüş: {"sinif", "ad", "hata_mi", "dogrusu", "aciklama"}; kullanılamıyorsa/bozuksa None."""
+    model = _model("kelime", model)
+    if model is None:
+        return None
     def dogrula(h: dict) -> dict | None:
         sinif = _ascii(_metin(h.get("sinif")))
         sinif = {"yabanci_kelime": "yabanci", "gecerli": "gecerli_terim", "terim": "gecerli_terim", "hata": "yazim_hatasi"}.get(sinif, sinif)
@@ -259,10 +318,19 @@ def _aday_makul_mu(k: str, d: str) -> bool:
     return True
 
 
-def hata_ara(metin: str, onbellek: Onbellek | None = None, model: str = MODEL) -> list[dict] | None:
+def hata_ara(metin: str, onbellek: Onbellek | None = None, model: str | None = None, ilerleme=None) -> list[dict] | None:
     """Kural tabanlı sistemin kaçırdığı kelime hatalarını sorar: [{"kelime", "dogrusu", "neden"}]; None = kullanılamıyor/bozuk.
     Üç aşama (yanlış alarmı azaltmak için): (1) kurallı istemle aday listesi; (2) kural süzgeci (kelime metinde geçmeli, «doğrusu»
-    farklı, en çok 2 harf uzak, aynı ilk harf, yalnızca harf, ≥ 4 harf); (3) her adaya ikinci bir doğrulama sorusu («evet» şart)."""
+    farklı, en çok 2 harf uzak, aynı ilk harf, yalnızca harf, ≥ 4 harf); (3) her adaya ikinci bir doğrulama sorusu («evet» şart).
+    `ilerleme(metin, oran)`: uzun süren (14B) sorgularda arayüzün ilerleme çubuğunu güncellemesi için isteğe bağlı geri çağrı."""
+    model = _model("tarama", model)
+    if model is None:
+        return None
+
+    def bildir(m: str, o: float) -> None:
+        if ilerleme:
+            ilerleme(m, o)
+
     def cumle_bul(kelime: str) -> str:
         for c in _CUMLE_RE.split(" ".join(metin.split())):
             if re.search(rf"(?<!\w){re.escape(kelime)}(?!\w)", c):
@@ -274,7 +342,7 @@ def hata_ara(metin: str, onbellek: Onbellek | None = None, model: str = MODEL) -
         if not isinstance(liste, list):
             return None
         kelimeler = {k.lower() for k in _KELIME_RE.findall(metin)}
-        temiz, goruldu = [], set()
+        temiz, goruldu, adaylar = [], set(), []
         for x in liste:
             if not isinstance(x, dict):
                 continue
@@ -282,6 +350,10 @@ def hata_ara(metin: str, onbellek: Onbellek | None = None, model: str = MODEL) -
             if not k or not d or k.lower() == d.lower() or k.lower() not in kelimeler or k.lower() in goruldu or not _aday_makul_mu(k, d):
                 continue
             goruldu.add(k.lower())
+            adaylar.append(x)
+        for n, x in enumerate(adaylar, 1):
+            k, d = _metin(x.get("kelime")), _metin(x.get("dogrusu"))
+            bildir(f"Aday doğrulanıyor ({n}/{len(adaylar)}): «{k}»", 0.4 + 0.6 * (n - 1) / len(adaylar))
             cumle = cumle_bul(k)
             yeni = re.sub(rf"(?<!\w){re.escape(k)}(?!\w)", d, cumle, count=1)
             oylar = []
@@ -296,12 +368,17 @@ def hata_ara(metin: str, onbellek: Onbellek | None = None, model: str = MODEL) -
                 temiz.append({"kelime": k, "dogrusu": d, "neden": _metin(x.get("neden"))})
         return {"hatalar": temiz}
 
+    bildir("Paragraf taranıyor…", 0.05)
     s = _onbellekli("hata_ara", HATA_ARAMA_ISTEMI.format(metin=" ".join(metin.split())), onbellek, model, dogrula)
+    bildir("Bitti", 1.0)
     return None if s is None else s["hatalar"]
 
 
-def celiski_gorusu(bilgi: str, onbellek: Onbellek | None = None, model: str = MODEL, sadece_onbellek: bool = False) -> dict | None:
+def celiski_gorusu(bilgi: str, onbellek: Onbellek | None = None, model: str | None = None, sadece_onbellek: bool = False) -> dict | None:
     """Belirsiz tutarlılık adayı için görüş: {"celiski": evet|hayir|belirsiz, "aciklama"}; None = kullanılamıyor/bozuk."""
+    model = _model("celiski", model)
+    if model is None:
+        return None
     def dogrula(h: dict) -> dict | None:
         c = {"evet": "evet", "hayir": "hayir", "belirsiz": "belirsiz"}.get(_ascii(_metin(h.get("celiski"))))
         return None if c is None else {"celiski": c, "aciklama": _metin(h.get("aciklama"))}
