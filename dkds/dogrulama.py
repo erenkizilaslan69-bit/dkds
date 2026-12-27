@@ -93,29 +93,99 @@ def isaretleri_oku(yol: Path) -> dict[str, dict]:
         return {}
 
 
+def ornek_kimlikleri_oku(yol: Path) -> list[str]:
+    """Dosyada saklanan örneklem kimlikleri (yoksa ya da bozuksa boş)."""
+    try:
+        idler = json.loads(Path(yol).read_text(encoding="utf-8")).get("ornek", [])
+        return [i for i in idler if isinstance(i, str)]
+    except (OSError, ValueError, AttributeError, TypeError):
+        return []
+
+
+def _yaz(yol: Path, isaretler: dict[str, dict], ornek: list[str]) -> None:
+    """Geçici dosyaya yazıp yer değiştirir (yarım dosya kalmaz). İşaretler ve örneklem kimlikleri birlikte yazılır:
+    biri değişirken öbürü kaybolmasın."""
+    yol = Path(yol)
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    gecici = yol.with_suffix(".json.tmp")
+    gecici.write_text(json.dumps({"tohum": TOHUM, "ornek": ornek, "isaretler": isaretler}, ensure_ascii=False, indent=1),
+                      encoding="utf-8")
+    gecici.replace(yol)
+
+
 def isaretle(yol: Path, oge: dict, karar: str) -> dict[str, dict]:
-    """Örneklem öğesini işaretler ve dosyaya yazar (geçici dosyaya yazıp yer değiştirir: yarım dosya kalmaz)."""
+    """Örneklem öğesini işaretler ve dosyaya yazar. Aynı öğe yeniden işaretlenirse karar güncellenir (üzerine yazılır)."""
     if karar not in KARARLAR:
         raise ValueError(f"Bilinmeyen karar: {karar}")
-    yol = Path(yol)
     isaretler = isaretleri_oku(yol)
     isaretler[oge["id"]] = {"karar": karar, "kitap": oge["kitap"], "kriter": oge["bulgu"]["kriter"],
                             "tur": oge["bulgu"]["tur"], "zaman": datetime.now().isoformat(timespec="seconds")}
-    yol.parent.mkdir(parents=True, exist_ok=True)
-    gecici = yol.with_suffix(".json.tmp")
-    gecici.write_text(json.dumps({"tohum": TOHUM, "isaretler": isaretler}, ensure_ascii=False, indent=1), encoding="utf-8")
-    gecici.replace(yol)
+    _yaz(yol, isaretler, ornek_kimlikleri_oku(yol))
     return isaretler
 
 
 def isareti_sil(yol: Path, kimlik: str) -> dict[str, dict]:
-    yol = Path(yol)
     isaretler = isaretleri_oku(yol)
     if isaretler.pop(kimlik, None) is not None:
-        gecici = yol.with_suffix(".json.tmp")
-        gecici.write_text(json.dumps({"tohum": TOHUM, "isaretler": isaretler}, ensure_ascii=False, indent=1), encoding="utf-8")
-        gecici.replace(yol)
+        _yaz(yol, isaretler, ornek_kimlikleri_oku(yol))
     return isaretler
+
+
+# ------------------------------------------------------------------ kararlı örneklem
+
+
+def gorunen_bulgular(kayitlar: dict[str, dict]) -> dict[str, dict]:
+    """{bulgu kimliği: {"id", "kitap", "bulgu"}}: varsayılan süzgeçte görünen bulgular (kitap sırasıyla)."""
+    sonuc: dict[str, dict] = {}
+    for kitap in sorted(kayitlar):
+        for b in kayitlar[kitap]["bulgular"]:
+            kimlik = bulgu_kimligi(kitap, b)
+            if panel.varsayilan_gorunur_mu(b) and kimlik not in sonuc:
+                sonuc[kimlik] = {"id": kimlik, "kitap": kitap, "bulgu": b}
+    return sonuc
+
+
+def kararli_ornek(kayitlar: dict[str, dict], isaretler: dict[str, dict], onceki: list[str],
+                  toplam: int = ORNEKLEM_BUYUKLUGU, tohum: int = TOHUM) -> list[dict]:
+    """Analiz değişince (kural güncellemesi) örneklem baştan çekilmez: önceki örneklemin hâlâ görünen bulguları ve hâlâ
+    görünen işaretli bulgular KALIR (işaret emeği boşa gitmez, işaretlenecek bulgular yer değiştirmez); eksik kalan yer
+    tabakalı rastgele (sabit tohumlu) tamamlanır. Önceki örneklem yoksa işaretli bulgular + tamamlama."""
+    dizin = gorunen_bulgular(kayitlar)
+    if not onceki:  # ilk kez: örneklem sabit tohumlu tabakalı çekimdir (aynı kitaplarla herkes aynısını görür)
+        onceki = [o["id"] for o in ornekle(kayitlar, toplam, tohum)]
+    kalan = [i for i in onceki if i in dizin]
+    kalan += [i for i in isaretler if i in dizin and i not in set(kalan)]
+    eksik = toplam - len(kalan)
+    if eksik > 0:
+        havuz = {k: v for k, v in dizin.items() if k not in set(kalan)}
+        tabakalar: dict[tuple, list[dict]] = defaultdict(list)
+        for oge in havuz.values():
+            tabakalar[(oge["kitap"], oge["bulgu"]["kriter"])].append(oge)
+        if tabakalar:
+            kontenjan = _kontenjanlar({t: len(v) for t, v in tabakalar.items()}, min(eksik, len(havuz)))
+            yeni: list[dict] = []
+            for t in sorted(tabakalar):
+                yeni += random.Random(f"{tohum}|tamamla|{len(kalan)}|{t[0]}|{t[1]}").sample(tabakalar[t], kontenjan[t])
+            random.Random(f"{tohum}|tamamla-sira|{len(kalan)}").shuffle(yeni)
+            kalan += [o["id"] for o in yeni]
+    return [dizin[i] for i in kalan]
+
+
+def ornek_getir(yol: Path, kayitlar: dict[str, dict], toplam: int = ORNEKLEM_BUYUKLUGU) -> list[dict]:
+    """Panelin örneklemi: dosyadaki kimliklerden kararlı örneklemi kurar, değiştiyse kimlikleri dosyaya yazar."""
+    isaretler = isaretleri_oku(yol)
+    onceki = ornek_kimlikleri_oku(yol)
+    ornek = kararli_ornek(kayitlar, isaretler, onceki, toplam)
+    idler = [o["id"] for o in ornek]
+    if idler != onceki and ornek:
+        _yaz(yol, isaretler, idler)
+    return ornek
+
+
+def gorunmeyen_isaret_sayisi(ornek: list[dict], isaretler: dict[str, dict]) -> int:
+    """Güncel örneklemde olmayan işaretler (bulgu kural değişikliğiyle artık görünmüyor); hesaba katılmaz ama silinmez."""
+    kimlikler = {o["id"] for o in ornek}
+    return sum(1 for k in isaretler if k not in kimlikler)
 
 
 def ilk_isaretsiz(ornek: list[dict], isaretler: dict[str, dict]) -> int:
@@ -152,6 +222,8 @@ def sonuc_hesapla(ornek: list[dict], isaretler: dict[str, dict]) -> dict:
     """Güncel örneklemdeki işaretlerden: genel, kritere ve kitaba göre doğruluk (+ Wilson aralığı) ve yanlış alarmların
     (kriter, tür) dağılımı. Doğruluk = Gerçek / (Gerçek + Yanlış); «Emin değilim» paydaya girmez, ayrıca sayılır."""
     genel: dict[str, int] = defaultdict(int)
+    katmanlar: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    oneri_var: dict[str, int] = defaultdict(int)
     kriter: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     kitap: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     turler: dict[tuple[str, str], dict[str, int]] = defaultdict(lambda: defaultdict(int))
@@ -161,6 +233,10 @@ def sonuc_hesapla(ornek: list[dict], isaretler: dict[str, dict]) -> dict:
             continue
         karar, b = kayit["karar"], oge["bulgu"]
         genel[karar] += 1
+        if panel.katman(b):
+            katmanlar[panel.katman(b)][karar] += 1
+        if b.get("oneri") and b["kriter"] == "yazim":  # düzeltme önerisi yalnızca yazımda anlamlı (okunabilirlik önerisi tavsiyedir)
+            oneri_var[karar] += 1
         kriter[b["kriter"]][karar] += 1
         kitap[oge["kitap"]][karar] += 1
         turler[(b["kriter"], b["tur"])][karar] += 1
@@ -169,6 +245,8 @@ def sonuc_hesapla(ornek: list[dict], isaretler: dict[str, dict]) -> dict:
           "emin_degil": s[EMIN_DEGIL]} for (k, t), s in turler.items() if s[YANLIS]),
         key=lambda x: (-x["yanlis"], x["kriter"], x["tur"]))
     return {"ornek": len(ornek), "incelenen": sum(genel.values()), "genel": _satir(genel),
+            "katman": {k: _satir(katmanlar[k]) for k in (panel.KATMAN_ONERILI, panel.KATMAN_INCELEME)},
+            "oneri_var": _satir(oneri_var),
             "kriter": {k: _satir(v) for k, v in sorted(kriter.items())},
             "kitap": {k: _satir(v) for k, v in sorted(kitap.items())}, "yanlis_turler": yanlis_turler}
 
@@ -188,6 +266,14 @@ def genel_bakis_karti(ornek: list[dict], isaretler: dict[str, dict]) -> tuple[st
     if not genel["kesin"]:
         return None
     return yuzde(genel["oran"]), f"{sonuc['incelenen']} bulgu incelendi; %95 aralık {aralik_metni(genel)}"
+
+
+def oneri_karti(ornek: list[dict], isaretler: dict[str, dict]) -> tuple[str, str] | None:
+    """Genel Bakış'ta «öneri sunulan bulgularda doğruluk» kartı (değer, alt yazı); öneri sunulan bulguda kesin karar yoksa None."""
+    satir = sonuc_hesapla(ornek, isaretler)["oneri_var"]
+    if not satir["kesin"]:
+        return None
+    return yuzde(satir["oran"]), f"öneri sunulan {satir['kesin']} bulgudan {satir['gercek']} gerçek; %95 aralık {aralik_metni(satir)}"
 
 
 # ------------------------------------------------------------------ bağlam cümlesi

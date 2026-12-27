@@ -34,7 +34,13 @@ CIKARIM_TURLERI = ("cikarim_sorunu", "karakter_kaybi")
 # Panelin varsayılan en düşük güveni. Kitapta 1-2 kez geçen bilinmeyen kelime (gerçek yazım hatası olabilir) 0,5 güvenle
 # kalır ve görünür; 3+ kez geçenler (alan terimi olasılığı) yazım analizörü tarafından 0,3'e düşürülür ve gizlenir.
 VARSAYILAN_EN_DUSUK_GUVEN = 0.5
-SUTUNLAR = ("Kitap", "Sayfa", "Paragraf", "Kriter", "Tür", "Sorunlu metin", "Açıklama", "Öneri", "Güven", "İlgili sayfa")
+SUTUNLAR = ("Kitap", "Sayfa", "Paragraf", "Kriter", "Tür", "Katman", "Sorunlu metin", "Açıklama", "Öneri", "Güven", "İlgili sayfa")
+
+# «Bilinmeyen kelime» bulgularının iki katmanı (hiçbiri gizlenmez; ikisi de varsayılan süzgeçte görünür):
+# öneri var → düzeltme önerisi sunulabiliyor (yazım hatası olasılığı yüksek); yok → terim, özel ad ya da yabancı sözcük olabilir.
+KATMAN_ONERILI = "Yüksek güven – düzeltme önerisi var"
+KATMAN_INCELEME = "İnceleme gerekiyor – terim veya özel ad olabilir"
+KATMAN_KISA = {KATMAN_ONERILI: "Önerili", KATMAN_INCELEME: "İnceleme"}
 
 
 def kriter_adi(kriter: str) -> str:
@@ -43,6 +49,29 @@ def kriter_adi(kriter: str) -> str:
 
 def tur_adi(tur: str) -> str:
     return TUR_ADLARI.get(tur, tur or "—")
+
+
+def katman(b: dict) -> str | None:
+    """«Bilinmeyen kelime» bulgusunun katmanı (öneri var / inceleme gerekiyor); başka türde None."""
+    if b["tur"] != "bilinmeyen_kelime":
+        return None
+    return KATMAN_ONERILI if b.get("oneri") else KATMAN_INCELEME
+
+
+def katmana_gore_sirala(bulgular: list[dict]) -> list[dict]:
+    """Yüksek güvenli katman önce gelir (öneri var ya da bilinmeyen kelime olmayan bulgular, sonra inceleme katmanı);
+    katman içinde özgün sıra korunur (kararlı sıralama). Hiçbir bulgu atılmaz."""
+    return sorted(bulgular, key=lambda b: katman(b) == KATMAN_INCELEME)
+
+
+def katman_sayilari(bulgular: list[dict]) -> dict[str, int]:
+    """{katman: bulgu sayısı} (yalnızca «bilinmeyen kelime» bulguları)."""
+    sayac = {KATMAN_ONERILI: 0, KATMAN_INCELEME: 0}
+    for b in bulgular:
+        k = katman(b)
+        if k:
+            sayac[k] += 1
+    return sayac
 
 
 # ------------------------------------------------------------------ kayıtlar
@@ -158,7 +187,7 @@ def tablo_satirlari(bulgular: list[dict], kitap: str = "") -> list[dict]:
     return [
         {
             "Kitap": kitap, "Sayfa": b["sayfa"], "Paragraf": b["paragraf"], "Kriter": kriter_adi(b["kriter"]),
-            "Tür": tur_adi(b["tur"]), "Sorunlu metin": b["sorunlu_metin"], "Açıklama": b["aciklama"],
+            "Tür": tur_adi(b["tur"]), "Katman": KATMAN_KISA.get(katman(b), ""), "Sorunlu metin": b["sorunlu_metin"], "Açıklama": b["aciklama"],
             "Öneri": b.get("oneri") or "", "Güven": round(b["guven"], 2), "İlgili sayfa": b.get("ilgili_sayfa") or "",
         }
         for b in bulgular

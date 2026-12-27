@@ -137,8 +137,9 @@ class DisaAktarmaTest(unittest.TestCase):
         sayfa = load_workbook(io.BytesIO(panel.excel_bayt(self.satirlar))).active
         self.assertEqual([h.value for h in sayfa[1]], list(panel.SUTUNLAR))
         self.assertEqual(sayfa.max_row, 3)
-        self.assertEqual(sayfa.cell(2, 9).value, 0.5)  # Güven
-        self.assertEqual(sayfa.cell(2, 7).value, "Açıklama ğüşiöç.")
+        sutun = {ad: i + 1 for i, ad in enumerate(panel.SUTUNLAR)}
+        self.assertEqual(sayfa.cell(2, sutun["Güven"]).value, 0.5)
+        self.assertEqual(sayfa.cell(2, sutun["Açıklama"]).value, "Açıklama ğüşiöç.")
 
 
 class KayitTest(unittest.TestCase):

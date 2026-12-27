@@ -114,7 +114,8 @@ def rapor_bulgulari(kayit: dict) -> dict[str, list[dict]]:
     for b in gorunen:
         sonuc.setdefault(b["kriter"], []).append(b)
     for liste in sonuc.values():
-        liste.sort(key=lambda b: (b["sayfa"], b["paragraf"]))
+        # önce yüksek güvenli katman (öneri var), sonra inceleme katmanı; her katmanda sayfa sırası
+        liste.sort(key=lambda b: (panel.katman(b) == panel.KATMAN_INCELEME, b["sayfa"], b["paragraf"]))
     return sonuc
 
 
@@ -141,6 +142,12 @@ def _ozet(kayit: dict, gruplar: dict[str, list[dict]]) -> str:
     parca = ["<h2>Özet</h2>",
              "<table><tr><th>Kriter</th><th>Yüksek güvenli bulgu</th><th>Tüm bulgular</th></tr>" + satirlar + "</table>",
              "<p class='not'>Yüksek güvenli: güven ≥ 0,5 ve metin çıkarma sorunu olmayan bulgular; tutarlılık aday çelişkileri güvenden bağımsız alınır (raporda bunlar yer alır).</p>"]
+    katmanlar = panel.katman_sayilari([b for ls in gruplar.values() for b in ls])
+    if any(katmanlar.values()):
+        parca.append(f"<p>«Bilinmeyen kelime» bulguları iki katmandadır; önce yüksek güvenli katman listelenir. "
+                     f"<b>{_e(panel.KATMAN_ONERILI)}:</b> {katmanlar[panel.KATMAN_ONERILI]} bulgu. "
+                     f"<b>{_e(panel.KATMAN_INCELEME)}:</b> {katmanlar[panel.KATMAN_INCELEME]} bulgu. "
+                     "İkisi de rapora girer; ikinci katman yabancı sözcük, alan terimi ya da özel ad olabilir.</p>")
     oku = kayit.get("okunabilirlik_ozeti")
     parca.append("<h3>Okunabilirlik</h3>")
     if oku and oku.get("atesman"):
@@ -183,6 +190,7 @@ def _kirpinti(belge, isaret: panel.Isaret, arsiv, ad: str) -> str | None:
 def _bulgu_html(b: dict, belge, arsiv, sira: int) -> str:
     parca = [f"<div class='b'><p class='k'>Sayfa {b['sayfa']}, paragraf {b['paragraf']} – "
              f"{_e(panel.tur_adi(b['tur']))} – güven {_sayi(b['guven'], 2)}"
+             + (f" – {_e(panel.katman(b))}" if panel.katman(b) else "")
              + (f" – ilgili sayfa {b['ilgili_sayfa']}" if b.get("ilgili_sayfa") else "") + "</p>",
              f"<p><b>Sorunlu metin:</b> <span class='m'>{_e(b['sorunlu_metin'])}</span></p>",
              f"<p><b>Açıklama:</b> {_e(b['aciklama'])}</p>"]

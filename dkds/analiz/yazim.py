@@ -324,9 +324,29 @@ class YazimAnalizoru:
                 ilerleme(i / len(denetlenenler))
             bulgular.extend(self.paragraf_incele(p))
         self._alan_terimlerini_isaretle(bulgular)
+        self._oneri_ekle(bulgular)
         # Aynı sayfada çok sayıda küçük harfle başlayan cümle: oyun/diyalog metni, sözlükçe ya da tablo; sayfa özeldir
         sayfa_sayisi = Counter(b.sayfa for b in bulgular if b.tur == "kucuk_harfle_cumle")
         return [b for b in bulgular if not (b.tur == "kucuk_harfle_cumle" and sayfa_sayisi[b.sayfa] >= KUCUK_HARF_SAYFA_ESIGI)]
+
+    def _oneri_ekle(self, bulgular: list[Bulgu]) -> None:
+        """«Bilinmeyen kelime» bulgularına tek işlemlik düzeltme önerisi (analiz/oneri.py) yazar. Öneri bulgunun görünürlüğünü
+        ya da güvenini değiştirmez; panel ve rapor onu iki katmana ayırmakta kullanır (öneri var: yüksek güven; yok: inceleme)."""
+        if self.morfoloji is None:
+            return
+        for b in bulgular:
+            if b.tur != "bilinmeyen_kelime" or b.oneri:
+                continue
+            kelimeler = _kelimeler(b.sorunlu_metin)
+            if len(kelimeler) != 1 or "-" in b.sorunlu_metin:
+                continue
+            govde = kelimeler[0]
+            oneri = oneri_bul(govde, self.morfoloji.gecerli_mi, self._kitap_kelimeleri)
+            if oneri is None:
+                continue
+            if b.sorunlu_metin[0].isupper():
+                oneri = ("İ" if oneri[0] == "i" else oneri[0].upper()) + oneri[1:]
+            b.oneri = oneri + b.sorunlu_metin[len(govde):]  # kesme işaretli ek korunur
 
     def _alan_terimlerini_isaretle(self, bulgular: list[Bulgu]) -> None:
         """Kitapta çok geçen bilinmeyen kelimeleri (alan terimi olasılığı) düşük güvenle işaretler.

@@ -149,6 +149,11 @@ def ozet_goster(kayit: dict) -> None:
                "göster» ile açılır. Tutarlılık aday çelişkileri güvenlerinden bağımsız gösterilir (güven farkın büyüklüğüdür; "
                "yuvarlama sınırındaki gerçek çelişki 0,45 alır).")
 
+    kat = panel.katman_sayilari(yuksek_liste)
+    if any(kat.values()):
+        st.markdown(f"**«Bilinmeyen kelime» iki katmanda:** {kat[panel.KATMAN_ONERILI]} bulgu **{panel.KATMAN_ONERILI.lower()}** "
+                    f"(yazım hatası olasılığı yüksek), {kat[panel.KATMAN_INCELEME]} bulgu **{panel.KATMAN_INCELEME.lower()}**. "
+                    "İkisi de görünür; hiçbiri gizlenmez.")
     turler = sorted({b["tur"] for b in bulgular}, key=lambda t: -sum(1 for b in bulgular if b["tur"] == t))
     if turler:
         import pandas as pd
@@ -225,9 +230,14 @@ def bulgular_sekmesi(kayit: dict, kitap_adi: str) -> None:
         suzulen = panel.bulgulari_suz(bulgular, secili_kriter, None, 0.0, True)
     else:
         suzulen = panel.bulgulari_suz(bulgular, secili_kriter, secili_tur, en_dusuk, cikarim)
+    suzulen = panel.katmana_gore_sirala(suzulen)  # önce yüksek güvenli katman; hiçbir bulgu atılmaz
     satirlar = panel.tablo_satirlari(suzulen, kitap_adi)
 
     st.write(f"**{len(suzulen)}** bulgu gösteriliyor (toplam {len(bulgular)}).")
+    kat = panel.katman_sayilari(suzulen)
+    if any(kat.values()):
+        st.caption(f"«Bilinmeyen kelime» katmanları: **{panel.KATMAN_ONERILI}** {kat[panel.KATMAN_ONERILI]}, "
+                   f"**{panel.KATMAN_INCELEME}** {kat[panel.KATMAN_INCELEME]}. Tabloda yüksek güvenli katman önce gelir; ikisi de görünür.")
     if not hepsi and len(suzulen) < len(bulgular):
         st.caption(f"{len(bulgular) - len(suzulen)} bulgu süzgeç nedeniyle gizli (çoğu düşük güvenli «bilinmeyen kelime»); "
                    "hepsini görmek için «Tüm bulguları göster»i işaretleyin.")
@@ -468,9 +478,10 @@ def _md_skor_tablosu(hata) -> None:
 
 @st.cache_data(show_spinner=False)
 def _dogrulama_ornegi(imza: tuple) -> list[dict]:
-    """Sabit tohumlu tabakalı örneklem (analiz dosyaları değişince `imza` değişir, örneklem yeniden kurulur)."""
+    """Kararlı örneklem (analiz dosyaları değişince `imza` değişir): önceki örneklemin ve işaretlerin hâlâ görünen bulguları
+    kalır, eksik yer sabit tohumla tamamlanır; kimlikler dogrulama.json'da saklanır (işaretler yer değiştirmez)."""
     hazir = panel.hazir_kayitlar(CIKTI)
-    return dogrulama.ornekle({ad: panel.kayit_yukle(yol) for ad, yol in hazir.items()})
+    return dogrulama.ornek_getir(dogrulama.dosya_yolu(CIKTI), {ad: panel.kayit_yukle(yol) for ad, yol in hazir.items()})
 
 
 def _dogrulama_imza() -> tuple:
@@ -520,6 +531,11 @@ def _dogrulama_sonuc_goster(ornek: list[dict], isaretler: dict) -> None:
         tablo(sonuc["kriter"], "Kriter", panel.kriter_adi)
     with sag:
         tablo(sonuc["kitap"], "Kitap")
+    katmanlar = dict(sonuc["katman"])
+    katmanlar["Düzeltme önerisi sunulan tüm yazım bulguları"] = sonuc["oneri_var"]
+    tablo(katmanlar, "Katman (bilinmeyen kelime)")
+    st.caption("Katman: «bilinmeyen kelime» bulguları, düzeltme önerisi bulunabiliyorsa yüksek güven katmanında, bulunamıyorsa "
+               "inceleme katmanındadır. Son satır, düzeltme önerisi olan her yazım bulgusudur (bilinmeyen kelime, sık yanlış, tekrar...).")
 
     st.markdown("**Yanlış alarmlar, türe göre** (hangi kuralın düzeltilmesi gerektiğini gösterir)")
     if sonuc["yanlis_turler"]:
@@ -546,6 +562,10 @@ def dogrulama_sekmesi() -> None:
                f"{dogrulama.TOHUM}: herkes aynı örneklemi görür). Her bulguyu basılı sayfaya bakarak işaretleyin; işaretler "
                "kaydedilir, panel kapanıp açılınca kaldığınız yerden devam edersiniz.")
     st.progress(yapilan / len(ornek), text=f"{yapilan} / {len(ornek)} bulgu işaretlendi")
+    gorunmeyen = dogrulama.gorunmeyen_isaret_sayisi(ornek, isaretler)
+    if gorunmeyen:
+        st.caption(f"{gorunmeyen} işaret artık görünmeyen bulgulara ait (kural değişikliğiyle elendi); dosyada durur, "
+                   "doğruluk hesabına girmez.")
 
     if "dg_sira" not in st.session_state:
         st.session_state["dg_sira"] = dogrulama.ilk_isaretsiz(ornek, isaretler)
@@ -648,9 +668,14 @@ def genel_bakis_sekmesi() -> None:
         _buyuk_sayi("Toplam bulgu", _sayi(ist["bulgu"]), f"varsayılan süzgeçte; ham {_sayi(ist['ham_bulgu'])}"),
         _buyuk_sayi("Test setinde yanlış alarm", alarm, "Yapay hata yerleştirilen metinlerde ölçülmüştür." if deg else "değerlendirme sonucu yok"),
     ]
-    karti = dogrulama.genel_bakis_karti(_dogrulama_ornegi(_dogrulama_imza()), dogrulama.isaretleri_oku(dogrulama.dosya_yolu(CIKTI)))
+    d_ornek = _dogrulama_ornegi(_dogrulama_imza())
+    d_isaret = dogrulama.isaretleri_oku(dogrulama.dosya_yolu(CIKTI))
+    karti = dogrulama.genel_bakis_karti(d_ornek, d_isaret)
     if karti:  # doğrulama yapılmadıysa kart görünmez
         kutular.append(_buyuk_sayi("Gerçek kitaplarda doğruluk", karti[0], karti[1]))
+    oneri_karti = dogrulama.oneri_karti(d_ornek, d_isaret)
+    if oneri_karti:
+        kutular.append(_buyuk_sayi("Öneri sunulan bulgularda doğruluk", oneri_karti[0], oneri_karti[1]))
     st.markdown('<div class="dk-sayilar">' + "".join(kutular) + "</div>", unsafe_allow_html=True)
 
     sol, sag = st.columns(2, gap="large")

@@ -587,3 +587,31 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
 - **Sınır / yapılmayanlar:** fen5 "Tükiye" ve fen7 "Sindirilmeyenen" bu değişikliklerden önce de bulunmuyordu (özel isim / cümle başı büyük
   harfli çözümsüz kelime kitap analizinde denetlenmez; yalnızca canlı sayfada). «X :» etiketlerinde noktalama öncesi boşluk (15/16
   yanlış) ve diyalogda küçük harfle cümle (5/5 yanlış) henüz düzeltilmedi.
+
+## Etiket/diyalog düzeltmesi, «bilinmeyen kelime» katmanları ve kararlı doğrulama örneklemi (27.12.2026)
+
+- **«X :» etiketleri ve diyalog** (`yazim.py`): iki noktadan önce en çok 4 kelimelik parça ve iki noktadan sonra büyük harf ("Cümle :",
+  "ham madde : Bir…", "Yönerge :") etiket sayılır; "10 ." madde numarası, "9 3=? çarpma" simge, `!`/`?` sonrası konuşma bildirimi ("dedim",
+  "diye", "sordum") ve aynı sayfada ≥ 3 «küçük harfle cümle» bulgusu (oyun/diyalog/sözlükçe sayfası) bulgu değil. İşaretli 100'de
+  doğruluk %21,4 → %34,4 (gerçek 21/21 korundu), 8 kitapta görünen bulgu 324 → 247, test seti oranları aynı (yanlış alarm 0).
+- **Yapılmayanlar (ölçüldü, uygulanmadı):** (1) önerisi olmayan «bilinmeyen kelime»yi gizlemek: doğruluk %34 → %50 ama işaretli gerçek
+  hataların 5/21'i (öğretmlerimiz, tabloyı…) gizlenirdi; yerine katmanlı gösterim yapıldı. (2) Cümle başı büyük harfli çözümsüz kelimeyi
+  öneri şartıyla kitap analizine açmak: 8 kitapta 7 yeni bulgunun yalnızca 1'i gerçek (Tükiye); Vona→Ona (yer adı), Sizce→Size
+  (zeyrek sınırı), Infografik (I/İ kodlaması), Dîvânu, Okur-yazarlığı yanlış alarm.
+- **Katmanlar** (`panel.katman`): «bilinmeyen kelime» bulguları öneri bulunabiliyorsa «Yüksek güven – düzeltme önerisi var», değilse
+  «İnceleme gerekiyor – terim veya özel ad olabilir». Öneri artık kitap analizinde de hesaplanır (`YazimAnalizoru._oneri_ekle`,
+  `oneri.oneri_bul`, bulgunun `oneri` alanı); güven ve görünürlük değişmez (ikisi de 0,5, varsayılan süzgeçte görünür, bulgu sayıları aynı).
+  Bulgular sekmesinde tablo katmana göre sıralanır (önerililer önce) ve «Katman» sütunu vardır; Özet'te katman sayıları; PDF raporda
+  kriter içinde önce önerili katman, özet paragrafı ve bulgu satırında katman adı.
+- **Doğrulama sonuçları katmana göre** (`dogrulama.sonuc_hesapla`: `katman`, `oneri_var`; Wilson aralığıyla): Doğrulama sekmesinde
+  «Katman» tablosu, Genel Bakış'ta «Gerçek kitaplarda doğruluk» yanında «Öneri sunulan bulgularda doğruluk» kartı (düzeltme önerisi olan
+  yazım bulguları). Ölçüm (27.12.2026, 100 işaretli bulgu, 8 kitap): genel 27G/68Y %28,4 [%20-38]; önerili katman 4G/6Y %40 [%17-69];
+  inceleme katmanı 6G/43Y %12 [%6-24]; öneri sunulan yazım bulguları 7G/13Y %35 [%18-57]. Aralıklar geniş; katman ayrımı yönü
+  gösteriyor ama önerili katman da düşük kesinlikte.
+- **Kararlı doğrulama örneklemi** (`dogrulama.ornek_getir`, `kararli_ornek`): eskiden örneklem analiz dosyaları her değiştiğinde
+  baştan çekiliyordu; işaretli bulguların bir kısmı yeni örneklemde yer almıyor, panelden yeniden işaretlenemiyordu («yaşar.To» /
+  «makromoleküller» düzeltmeleri bu yüzden yazılamadı: makromoleküller kural değişikliğiyle zaten görünmez olmuştu). Şimdi örneklem
+  kimlikleri `dogrulama.json`'da (`ornek`) saklanır; analiz değişince önceki örneklemin ve işaretlilerin hâlâ görünen bulguları kalır,
+  eksik yer sabit tohumla tamamlanır; artık görünmeyen bulguların işaretleri dosyada durur, hesaba girmez, panel sayısını söyler.
+  İşaret yazımı (`isaretle`) aynı bulgunun kararını günceller (üzerine yazar) ve `ornek` anahtarını korur. Kaydetme akışı
+  `AppTest` ile uçtan uca denendi (yeniden işaretleme dosyaya yazılıyor).
