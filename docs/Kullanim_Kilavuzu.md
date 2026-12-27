@@ -179,3 +179,9 @@ Sistemi doğru yorumlamak için şunları bilin:
 **Verilerim bir yere gönderiliyor mu?** Hayır. Analiz bilgisayarınızda yapılır; kitap internete yüklenmez. İnternet yalnızca kurulumda gerekir.
 
 **Rapor Türkçe karakterleri bozuk çıkıyor.** Rapor Windows'un Segoe UI yazı tipini kullanır; Windows dışında bu yazı tipi bulunamayabilir.
+
+## Alıntı / eski metin katmanı
+
+Edebiyat gibi alıntı dolu kitaplarda (yazıt, eski imla, şiir, roman parçası) yazım bulguları «Alıntı metin – özgün yazım olabilir» katmanında, tablonun en sonunda görünür.
+Bulgu silinmez; kitap bu yazımı bilerek basmış olabilir, basılı sayfaya bakın. Bulgular sekmesindeki «Alıntı / eski metin katmanını ayır» kutusuyla kapatılabilir.
+Yapay zekâ desteği açıksa «Yapay zekâ ile alıntıları ayıkla» düğmesi kuralın kaçırdığı paragrafları ayrıca işaretler.

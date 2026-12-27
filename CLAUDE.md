@@ -671,3 +671,16 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   görüşün altında kullanılan modeli (yedekse «yedek») yazar; Önbellek anahtarı modele özeldir. Uzun sorgularda ilerleme: `hata_ara(..., ilerleme=)`
   geri çağrısı (paragraf taranıyor → aday n/N doğrulanıyor), toplu kelime görüşünde kalan süre tahmini, tutarlılıkta açıklamalı spinner.
   Ölçüm betikleri `DKDS_LLM_MODEL` ile tek modele sabitlenir. Analiz, dogrulama dosyaları değişmedi.
+
+## Alıntı / eski metin katmanı (v2, `dkds/alinti.py`; 27.12.2026)
+
+- **Amaç:** edebiyat kitabındaki yanlış alarmların çoğu bilerek özgün yazımla basılmış alıntılardan (yazıt, eski imla, ağız, şiir) geliyordu. Bu paragraflardaki
+  YAZIM bulguları «Alıntı metin – özgün yazım olabilir» katmanına alınır: silinmez, tabloda en sonda. Dondurulmuş analiz değişmedi: katman, kayıt okunurken
+  panelde (`app.alinti_katmani`) `<kitap>_meydan.json` paragraflarından hesaplanır; kayıt dosyaları, bulgu sayıları, `varsayilan_gorunur_mu` ve test seti oranları aynı.
+  Panelde «Alıntı / eski metin katmanını ayır (v2)» onay kutusu (varsayılan açık); kapatınca gösterilen bulgu sayısı aynı kalır.
+- **Kurallar:** kaynak etiketi/kutu başlığıyla biten edebî blok, paragraf sonu parantezli kaynak, yazıt transkripsiyonu, -meğe/-mağa, dize akışı, yoğun bilinmeyen kelime
+  (yalnızca sayfada başka kanıt varsa), «metne gönderen» soruda tırnaklı alıntı. **Kapı:** yalnızca «Yazar, Eser» biçiminde ≥ 20 kaynak etiketi olan kitapta çalışır
+  (edebiyat12: 54; diğer 10 kitap ≤ 2); kapı olmadan fen/sosyal/biyoloji kitaplarının kendi metni alıntı sayılıyordu. `sik_yanlis` muaftır. Yazı tipi ipucu kullanılamadı.
+- **Yapay zekâ adımı** (isteğe bağlı, `llm.paragraf_alinti_mi`, kelime görüşü modeli gemma2:9b): düğme ile; sonuç önbellekten okunur.
+- **Ölçüm** (`rapor/alinti_olcum/sonuc.md`): işaretli 53 yanlış alarmın 32'si (%60) alıntı tanındı, 5 gerçek hatanın 1'i (onüç) yanlışlıkla; yapay zekâ eklenince yanlış alarm
+  tanıma artmadı (32); diğer 10 kitapta kural 0, yapay zekâ 1 bulgu (fen3 s.22, yanlış tanıma). Yapay zekâ adımı ≈ 5,6 sn/paragraf.

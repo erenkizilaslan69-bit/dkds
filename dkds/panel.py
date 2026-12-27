@@ -40,7 +40,9 @@ SUTUNLAR = ("Kitap", "Sayfa", "Paragraf", "Kriter", "Tür", "Katman", "Sorunlu m
 # öneri var → düzeltme önerisi sunulabiliyor (yazım hatası olasılığı yüksek); yok → terim, özel ad ya da yabancı sözcük olabilir.
 KATMAN_ONERILI = "Yüksek güven – düzeltme önerisi var"
 KATMAN_INCELEME = "İnceleme gerekiyor – terim veya özel ad olabilir"
-KATMAN_KISA = {KATMAN_ONERILI: "Önerili", KATMAN_INCELEME: "İnceleme"}
+# v2: edebî alıntı / eski metin paragraflarındaki yazım bulguları (dkds/alinti.py) üçüncü katmandır: silinmez, en sonda görünür.
+KATMAN_ALINTI = "Alıntı metin – özgün yazım olabilir"
+KATMAN_KISA = {KATMAN_ONERILI: "Önerili", KATMAN_INCELEME: "İnceleme", KATMAN_ALINTI: "Alıntı"}
 
 
 def kriter_adi(kriter: str) -> str:
@@ -52,16 +54,20 @@ def tur_adi(tur: str) -> str:
 
 
 def katman(b: dict) -> str | None:
-    """«Bilinmeyen kelime» bulgusunun katmanı (öneri var / inceleme gerekiyor); başka türde None."""
+    """«Bilinmeyen kelime» bulgusunun katmanı (öneri var / inceleme gerekiyor); başka türde None. `alinti` işaretli (dkds/alinti.py
+    ile alıntı paragrafında bulunan) yazım bulguları her türde «alıntı» katmanındadır."""
+    if b.get("alinti"):
+        return KATMAN_ALINTI
     if b["tur"] != "bilinmeyen_kelime":
         return None
     return KATMAN_ONERILI if b.get("oneri") else KATMAN_INCELEME
 
 
 def katmana_gore_sirala(bulgular: list[dict]) -> list[dict]:
-    """Yüksek güvenli katman önce gelir (öneri var ya da bilinmeyen kelime olmayan bulgular, sonra inceleme katmanı);
+    """Yüksek güvenli katman önce gelir (öneri var ya da bilinmeyen kelime olmayan bulgular, sonra inceleme katmanı, en sonda alıntı metin);
     katman içinde özgün sıra korunur (kararlı sıralama). Hiçbir bulgu atılmaz."""
-    return sorted(bulgular, key=lambda b: katman(b) == KATMAN_INCELEME)
+    sira = {KATMAN_INCELEME: 1, KATMAN_ALINTI: 2}
+    return sorted(bulgular, key=lambda b: sira.get(katman(b), 0))
 
 
 def katman_sayilari(bulgular: list[dict]) -> dict[str, int]:
@@ -69,9 +75,14 @@ def katman_sayilari(bulgular: list[dict]) -> dict[str, int]:
     sayac = {KATMAN_ONERILI: 0, KATMAN_INCELEME: 0}
     for b in bulgular:
         k = katman(b)
-        if k:
+        if k in sayac:
             sayac[k] += 1
     return sayac
+
+
+def alinti_sayisi(bulgular: list[dict]) -> int:
+    """Alıntı katmanındaki (v2) bulgu sayısı."""
+    return sum(1 for b in bulgular if katman(b) == KATMAN_ALINTI)
 
 
 # ------------------------------------------------------------------ kayıtlar

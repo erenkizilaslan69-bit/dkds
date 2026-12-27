@@ -85,6 +85,20 @@ B: «{b}»
 Yalnızca biri doğru ve diğeri hatalı (yazım hatası ya da anlamsız kelime) ise onu seç. İkisi de doğruysa (ek, eş anlam, üslup farkı) ya da emin değilsen «ikisi» de.
 JSON biçimi: {{"dogru": "A|B|ikisi"}}"""
 
+ALINTI_ISTEMI = """Aşağıdaki paragraf bir ders kitabından alınmıştır. Paragrafın türünü belirle:
+
+anlatim: Ders kitabının KENDİ anlatımı (ünite açıklaması, yönerge, soru, bilgi ya da biyografi kutusu, kavram açıklaması, sözlükçe, çağdaş yazı dilinde yazılmış metin).
+alinti: Kitabın bilerek ÖZGÜN haliyle verdiği başka bir kaynağa ait metin: eski imlalı ya da eski Türkçeyle yazılmış metin, yazıt, yerel ağızla yazılmış metin ya da mektup, şiir/dize, roman-öykü-deneme gibi edebî eserden bir parça.
+
+Kitabın soru ya da yönergesi bir cümleyi tırnak içinde anıyorsa paragraf yine «anlatim»dir. Emin değilsen «anlatim» de.
+
+Bu paragrafta yazım denetiminin «bilinmeyen kelime» dediği sözcükler: {kelimeler}
+
+Paragraf:
+«{metin}»
+
+JSON biçimi: {{"tur": "anlatim|alinti", "aciklama": "en çok bir cümle"}}"""
+
 CELISKI_ISTEMI = """Bir ders kitabında iki yerdeki ifade otomatik denetçi tarafından «olası çelişki» diye işaretlendi ama emin olunamadı.
 Gerçek dünyaya göre doğruluğa değil, yalnızca kitabın KENDİ İÇİNDEKİ tutarlılığa bak.
 
@@ -197,6 +211,8 @@ SEMALAR = {  # Ollama yapılandırılmış çıktı: model yalnızca bu alanlar�
         "type": "object", "required": ["kelime", "dogrusu", "neden"],
         "properties": {"kelime": {"type": "string"}, "dogrusu": {"type": "string"}, "neden": {"type": "string"}}}}}},
     "aday": {"type": "object", "required": ["dogru"], "properties": {"dogru": {"type": "string", "enum": ["A", "B", "ikisi"]}}},
+    "alinti": {"type": "object", "required": ["tur", "aciklama"], "properties": {
+        "tur": {"type": "string", "enum": ["anlatim", "alinti"]}, "aciklama": {"type": "string"}}},
     "celiski": {"type": "object", "required": ["celiski", "aciklama"], "properties": {
         "celiski": {"type": "string", "enum": ["evet", "hayir", "belirsiz"]}, "aciklama": {"type": "string"}}},
 }
@@ -316,6 +332,22 @@ def _aday_makul_mu(k: str, d: str) -> bool:
     if k[0].lower() != d[0].lower() or _mesafe(k.lower(), d.lower()) > 2:
         return False
     return True
+
+
+def paragraf_alinti_mi(metin: str, kelimeler: list[str], onbellek: Onbellek | None = None, model: str | None = None,
+                       sadece_onbellek: bool = False) -> dict | None:
+    """Paragraf kitabın kendi anlatımı mı, eski metin/ağız/edebî alıntı mı (v2 alıntı katmanı, yapay zekâ adımı).
+    {"alinti": bool, "aciklama"}; kullanılamıyorsa/bozuksa None. Kelime görüşünün modelini kullanır."""
+    model = _model("kelime", model)
+    if model is None:
+        return None
+
+    def dogrula(h: dict) -> dict | None:
+        t = _ascii(_metin(h.get("tur")))
+        return {"alinti": t == "alinti", "aciklama": _metin(h.get("aciklama"))} if t in ("alinti", "anlatim") else None
+
+    istem = ALINTI_ISTEMI.format(kelimeler=", ".join(f"«{k}»" for k in kelimeler[:8]) or "—", metin=" ".join(metin.split())[:900])
+    return _onbellekli("alinti", istem, onbellek, model, dogrula, sadece_onbellek)
 
 
 def hata_ara(metin: str, onbellek: Onbellek | None = None, model: str | None = None, ilerleme=None) -> list[dict] | None:

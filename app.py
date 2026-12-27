@@ -4,6 +4,7 @@ Başlatma: DKDS_Baslat.bat (çift tıkla) ya da `streamlit run app.py`.
 """
 from __future__ import annotations
 
+import json
 import os
 import tempfile
 import time
@@ -12,7 +13,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from dkds import dogrulama, gorunum, llm
+from dkds import alinti, dogrulama, gorunum, llm
 from dkds import meydan_okuma as md
 from dkds import panel
 from dkds.is_akisi import OkunamayanPdfHatasi, kitabi_analiz_et, sinifi_dosya_adindan_bul
@@ -101,6 +102,40 @@ def _yz_baglam(kitap: str, b: dict) -> str:
 def _yz_kelime_gorusu(kitap: str, b: dict, sadece_onbellek: bool = False) -> dict | None:
     return llm.kelime_gorusu(b["sorunlu_metin"], _yz_baglam(kitap, b), _yz_onbellegi(), model=_yz_model("kelime"),
                              sadece_onbellek=sadece_onbellek)
+
+
+@st.cache_data(show_spinner=False)
+def _alinti_veri(kitap: str, degisim: float, _bulgular: list) -> tuple[dict, list]:
+    """(kural katmanının alıntı paragrafları, bulgu içeren paragraf listesi). Paragraflar `<kitap>_meydan.json`dan."""
+    yol = CIKTI / f"{kitap}_meydan.json"
+    par = json.loads(yol.read_text(encoding="utf-8"))["paragraflar"]
+    return alinti.alinti_paragraflari(par, _bulgular), par
+
+
+def alinti_katmani(kayit: dict, kitap_adi: str) -> tuple[list[dict], dict]:
+    """Bulgular + v2 alıntı katmanı: (alıntı işaretli bulgular, bilgi). Kitabın `<kitap>_meydan.json` önbelleği yoksa kayıt olduğu gibi döner.
+    Yapay zekâ açıksa ve önceden sorulmuş cevap varsa («yapay zekâ ile alıntıları ayıkla»), o paragraflar da eklenir. Bulgu atılmaz."""
+    yol = CIKTI / f"{kitap_adi}_meydan.json"
+    if not yol.exists():
+        return kayit["bulgular"], {}
+    kural, par = _alinti_veri(kitap_adi, yol.stat().st_mtime, kayit["bulgular"])
+    adaylar = {}  # yapay zekâya sorulabilecek paragraflar: kuralın alıntı saymadığı, görünür bilinmeyen kelime içerenler
+    metinler = {(p["sayfa"], p["paragraf"]): p["metin"] for p in par}
+    for b in kayit["bulgular"]:
+        a = (b["sayfa"], b["paragraf"])
+        if b["kriter"] == "yazim" and b["tur"] == "bilinmeyen_kelime" and panel.varsayilan_gorunur_mu(b) and a not in kural and a in metinler:
+            adaylar.setdefault(a, []).append(b["sorunlu_metin"])
+    ek, bekleyen = {}, []
+    if _yz_hazir():
+        for a, kel in adaylar.items():
+            g = llm.paragraf_alinti_mi(metinler[a], kel, _yz_onbellegi(), _yz_model("kelime"), sadece_onbellek=True)
+            if g is None:
+                bekleyen.append(a)
+            elif g["alinti"]:
+                ek[a] = ["yapay_zeka"]
+    birlesik = {**kural, **ek}
+    return alinti.kayda_uygula(kayit["bulgular"], birlesik, par), {"kural": len(kural), "yz": len(ek), "bekleyen": bekleyen,
+                                                                   "adaylar": adaylar, "metinler": metinler}
 
 
 def _yz_gorus_kutusu(g: dict | None) -> None:
@@ -302,6 +337,12 @@ def ozet_goster(kayit: dict) -> None:
 
 def bulgular_sekmesi(kayit: dict, kitap_adi: str) -> None:
     bulgular = kayit["bulgular"]
+    alinti_acik = st.checkbox("Alıntı / eski metin katmanını ayır (v2)", value=True, key=f"f_alinti_{kitap_adi}",
+                              help="Edebî alıntı, eski imla, şiir ve yazıt paragraflarındaki yazım bulguları kitabın hatası olmayabilir: "
+                                   "silinmez, «Alıntı metin – özgün yazım olabilir» katmanında en sonda listelenir.")
+    alinti_bilgi: dict = {}
+    if alinti_acik:
+        bulgular, alinti_bilgi = alinti_katmani(kayit, kitap_adi)
     kriterler = sorted({b["kriter"] for b in bulgular})
     turler = sorted({b["tur"] for b in bulgular})
     # Süzgeç araçlarının anahtarı kitaba özeldir: kitap değişince yeni araçlar o kitabın türleriyle kurulur
@@ -326,6 +367,10 @@ def bulgular_sekmesi(kayit: dict, kitap_adi: str) -> None:
 
     st.write(f"**{len(suzulen)}** bulgu gösteriliyor (toplam {len(bulgular)}).")
     kat = panel.katman_sayilari(suzulen)
+    n_alinti = panel.alinti_sayisi(suzulen)
+    if n_alinti:
+        st.caption(f"**{panel.KATMAN_ALINTI}**: {n_alinti} bulgu tablonun en sonunda (silinmedi). Kural: kaynak etiketli edebî metin bloğu, eski imla "
+                   f"(-meğe/-mağa), şiir/dize, yazıt transkripsiyonu" + (f"; yapay zekâ ek olarak {alinti_bilgi['yz']} paragrafı işaretledi." if alinti_bilgi.get("yz") else "."))
     if any(kat.values()):
         st.caption(f"«Bilinmeyen kelime» katmanları: **{panel.KATMAN_ONERILI}** {kat[panel.KATMAN_ONERILI]}, "
                    f"**{panel.KATMAN_INCELEME}** {kat[panel.KATMAN_INCELEME]}. Tabloda yüksek güvenli katman önce gelir; ikisi de görünür.")
@@ -343,6 +388,19 @@ def bulgular_sekmesi(kayit: dict, kitap_adi: str) -> None:
         return
 
     yz = _yz_hazir() and kitap_adi in panel.hazir_kayitlar(CIKTI)
+    if yz and alinti_acik and alinti_bilgi.get("bekleyen"):
+        bek = alinti_bilgi["bekleyen"]
+        if st.button(f"🤖 Yapay zekâ ile alıntıları ayıkla ({len(bek)} paragraf)", key="yz_alinti",
+                     help="Bilinmeyen kelime içeren ve kuralın alıntı saymadığı paragraflar için yapay zekâya «kitabın kendi anlatımı mı, eski metin/ağız/edebî alıntı mı?» diye sorar."):
+            m = _yz_model("kelime")
+            cubuk = st.progress(0.0, text=f"Yapay zekâ ({m}) paragrafları okuyor… (ilk soruda model yüklenir)")
+            baslangic = time.perf_counter()
+            for n, a in enumerate(bek, 1):
+                llm.paragraf_alinti_mi(alinti_bilgi["metinler"][a], alinti_bilgi["adaylar"][a], _yz_onbellegi(), m)
+                kalan = (time.perf_counter() - baslangic) / n * (len(bek) - n)
+                cubuk.progress(n / len(bek), text=f"🤖 {m}: {n}/{len(bek)} · kalan ≈ {kalan:.0f} sn")
+            cubuk.empty()
+            st.rerun()
     gosterilen = [{k: v for k, v in s.items() if k != "Kitap"} for s in satirlar]
     if yz:
         uygun = [i for i, b in enumerate(suzulen) if _yz_inceleme_mi(b)]
@@ -371,6 +429,9 @@ def bulgular_sekmesi(kayit: dict, kitap_adi: str) -> None:
         st.info("Ayrıntıyı görmek için tablodan bir satır seçin: sayfa görüntüsünde bulgu kırmızı kutuyla işaretlenir.")
         return
     bulgu_detayi(kayit, suzulen[satir[0]], f"tablo_{satir[0]}_{kitap_adi}")
+    if suzulen[satir[0]].get("alinti"):
+        st.info(f"**{panel.KATMAN_ALINTI}.** Bu paragraf alıntı ya da eski metin olarak tanındı ({alinti.neden_metni(suzulen[satir[0]]['alinti'])}). "
+                "Kitap bu yazımı bilerek özgün haliyle basmış olabilir; yine de basılı sayfaya bakın. Bulgu silinmedi.")
     if yz and _yz_inceleme_mi(suzulen[satir[0]]):
         with st.spinner("Yapay zekâ görüşü alınıyor…"):
             _yz_gorus_kutusu(_yz_kelime_gorusu(kitap_adi, suzulen[satir[0]]))

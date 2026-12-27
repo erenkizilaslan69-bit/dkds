@@ -148,6 +148,26 @@ class PanelAkisiTest(unittest.TestCase):
         self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
         self.assertIn("varsayılan süzgeçte görünen bütün bulgular", " ".join(c.value for c in at.caption))
 
+    def test_alinti_katmani_bulgular_sekmesinde(self):
+        kok = Path(APP).parent / "cikti"
+        if not (kok / "edebiyat12_bulgular.json").exists() or not (kok / "edebiyat12_meydan.json").exists():
+            self.skipTest("edebiyat12 kayıtları yok")
+        for ad in ("edebiyat12_bulgular.json", "edebiyat12_meydan.json"):
+            hedef = self.kok / "cikti" / ad
+            hedef.write_bytes((kok / ad).read_bytes())
+            self.addCleanup(lambda h=hedef: h.unlink(missing_ok=True))
+        at = self.ac()
+        at.selectbox(key="hazir_kitap").select("edebiyat12").run()
+        self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+        self.assertTrue(at.checkbox(key="f_alinti_edebiyat12").value)  # varsayılan: açık
+        self.assertIn("Alıntı metin – özgün yazım olabilir", " ".join(c.value for c in at.caption))
+        n_acik = int(next(m for m in (x.value for x in at.markdown) if "bulgu gösteriliyor" in m).split("**")[1])
+        at.checkbox(key="f_alinti_edebiyat12").set_value(False).run()
+        self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+        self.assertNotIn("Alıntı metin – özgün yazım olabilir", " ".join(c.value for c in at.caption))
+        n_kapali = int(next(m for m in (x.value for x in at.markdown) if "bulgu gösteriliyor" in m).split("**")[1])
+        self.assertEqual(n_acik, n_kapali)  # katman bulguları silmez: gösterilen sayı aynı
+
     def test_yapay_zeka_destegi_varsayilan_kapali_ve_ollama_yoksa_bozulmaz(self):
         import streamlit as st
         from dkds import llm
