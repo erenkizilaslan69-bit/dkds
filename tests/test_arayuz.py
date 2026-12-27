@@ -108,6 +108,24 @@ class PanelAkisiTest(unittest.TestCase):
         self.assertIn("1 bulgu incelendi", self.metinler(self.ac()))  # yeniden açılışta kayıt okunur, Genel Bakış'ta kart var
         self.assertIn("Gerçek kitaplarda doğruluk", self.metinler(self.ac()))
 
+    def test_kitap_modu_butun_bulgulari_ayri_dosyaya_isaretler(self):
+        genel = self.kok / "cikti" / "dogrulama.json"
+        kitap_dosyasi = self.kok / "cikti" / "dogrulama_3kitap.json"
+        for d in (genel, kitap_dosyasi):
+            d.unlink(missing_ok=True)
+            self.addCleanup(lambda d=d: d.unlink(missing_ok=True))
+        at = self.ac()
+        at.radio(key="dg_mod").set_value("Kitap seç, bütün bulguları işaretle").run()
+        self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+        at.selectbox(key="dgk_kitap").select("fen5").run()
+        self.assertIn("fen5: varsayılan süzgeçte görünen bütün bulgular", " ".join(c.value for c in at.caption))
+        at.button(key="dg_yanlis").click().run()
+        self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+        self.assertTrue(kitap_dosyasi.exists())
+        self.assertFalse(genel.exists())  # 100'lük örneklemin işaretlerine karışmaz
+        veri = json.loads(kitap_dosyasi.read_text(encoding="utf-8"))
+        self.assertEqual([v["karar"] for v in veri["isaretler"].values()], ["yanlis"])
+
     def test_acilista_ozet_ve_uc_sekme(self):
         at = self.ac()
         self.assertEqual([t.label for t in at.tabs],

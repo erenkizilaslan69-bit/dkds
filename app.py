@@ -549,33 +549,65 @@ def _dogrulama_sonuc_goster(ornek: list[dict], isaretler: dict) -> None:
 
 def dogrulama_sekmesi() -> None:
     st.subheader("Gerçek kitaplarda doğruluk ölçümü")
+    mod = st.radio("Mod", ["Örneklem (tabakalı ≈100 bulgu)", "Kitap seç, bütün bulguları işaretle"], horizontal=True,
+                   key="dg_mod", label_visibility="collapsed")
+    if mod.startswith("Kitap"):
+        _dogrulama_kitap_modu()
+        return
     ornek = _dogrulama_ornegi(_dogrulama_imza())
     if not ornek:
         st.info("Hazır analiz yok. Önce `python -m dkds on_hesapla` komutunu çalıştırın.")
         return
     yol = dogrulama.dosya_yolu(CIKTI)
+    kitap_yazisi = dogrulama.kitap_sayisi_yazisi(len({o["kitap"] for o in ornek}))
+    _isaretleme_arayuzu(ornek, yol, "dg_sira",
+                        f"{kitap_yazisi} varsayılan süzgeçte görünen bulgularından tabakalı rastgele örneklem ({len(ornek)} bulgu, "
+                        f"sabit tohum {dogrulama.TOHUM}: herkes aynı örneklemi görür). Her bulguyu basılı sayfaya bakarak "
+                        "işaretleyin; işaretler kaydedilir, panel kapanıp açılınca kaldığınız yerden devam edersiniz.")
+
+
+def _dogrulama_kitap_modu() -> None:
+    """Seçilen kitabın varsayılan süzgeçte görünen BÜTÜN bulgularını sayfa sırasıyla işaretletir; işaretler ayrı dosyada
+    (`dogrulama_3kitap.json`) tutulur ve 100'lük örneklemin işaretlerine karışmaz."""
+    hazir = panel.hazir_kayitlar(CIKTI)
+    if not hazir:
+        st.info("Hazır analiz yok. Önce `python -m dkds on_hesapla` komutunu çalıştırın.")
+        return
+    kitap = st.selectbox("Kitap", list(hazir), key="dgk_kitap")
+    kayit = _kayit(str(hazir[kitap]), hazir[kitap].stat().st_mtime)
+    ornek = dogrulama.kitap_bulgulari(kitap, kayit)
+    if not ornek:
+        st.info("Bu kitapta varsayılan süzgeçte görünen bulgu yok.")
+        return
+    _isaretleme_arayuzu(ornek, dogrulama.dosya_yolu(CIKTI, dogrulama.KITAP_DOSYASI), f"dgk_sira_{kitap}",
+                        f"{kitap}: varsayılan süzgeçte görünen bütün bulgular ({len(ornek)}), sayfa sırasıyla. İşaretler "
+                        f"`{dogrulama.KITAP_DOSYASI}` dosyasında tutulur (100'lük örneklemin işaretlerinden ayrıdır).",
+                        sonuc_goster=False)
+    st.divider()
+    st.subheader("Sonuç (bu kitap)")
+    _dogrulama_sonuc_goster(ornek, dogrulama.isaretleri_oku(dogrulama.dosya_yolu(CIKTI, dogrulama.KITAP_DOSYASI)))
+
+
+def _isaretleme_arayuzu(ornek: list[dict], yol, sira_anahtari: str, aciklama: str, sonuc_goster: bool = True) -> None:
     isaretler = dogrulama.isaretleri_oku(yol)
     kimlikler = {o["id"] for o in ornek}
     yapilan = sum(1 for k in isaretler if k in kimlikler)
-    kitap_yazisi = dogrulama.kitap_sayisi_yazisi(len({o["kitap"] for o in ornek}))
-    st.caption(f"{kitap_yazisi} varsayılan süzgeçte görünen bulgularından tabakalı rastgele örneklem ({len(ornek)} bulgu, sabit tohum "
-               f"{dogrulama.TOHUM}: herkes aynı örneklemi görür). Her bulguyu basılı sayfaya bakarak işaretleyin; işaretler "
-               "kaydedilir, panel kapanıp açılınca kaldığınız yerden devam edersiniz.")
+    st.caption(aciklama)
     st.progress(yapilan / len(ornek), text=f"{yapilan} / {len(ornek)} bulgu işaretlendi")
     gorunmeyen = dogrulama.gorunmeyen_isaret_sayisi(ornek, isaretler)
     if gorunmeyen:
         st.caption(f"{gorunmeyen} işaret artık görünmeyen bulgulara ait (kural değişikliğiyle elendi); dosyada durur, "
                    "doğruluk hesabına girmez.")
 
-    if "dg_sira" not in st.session_state:
-        st.session_state["dg_sira"] = dogrulama.ilk_isaretsiz(ornek, isaretler)
-    sira = min(max(st.session_state["dg_sira"], 0), len(ornek) - 1)
+    if sira_anahtari not in st.session_state:
+        st.session_state[sira_anahtari] = dogrulama.ilk_isaretsiz(ornek, isaretler)
+    sira = min(max(st.session_state[sira_anahtari], 0), len(ornek) - 1)
     oge = ornek[sira]
     b = oge["bulgu"]
     karar = isaretler.get(oge["id"], {}).get("karar")
 
     def git(yeni: int) -> None:
-        st.session_state["dg_sira"] = min(max(yeni, 0), len(ornek) - 1)
+        st.session_state[sira_anahtari] = min(max(yeni, 0), len(ornek) - 1)
 
     def kaydet(secim: str) -> None:
         dogrulama.isaretle(yol, oge, secim)
@@ -627,9 +659,10 @@ def dogrulama_sekmesi() -> None:
                     st.image(resim, caption=isaret.baslik, width="stretch")
 
 
-    st.divider()
-    st.subheader("Sonuç")
-    _dogrulama_sonuc_goster(ornek, isaretler)
+    if sonuc_goster:
+        st.divider()
+        st.subheader("Sonuç")
+        _dogrulama_sonuc_goster(ornek, isaretler)
 
 
 # ------------------------------------------------------------------ genel bakış (açılış)

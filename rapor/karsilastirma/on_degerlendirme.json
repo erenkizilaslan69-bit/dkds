@@ -1,0 +1,4978 @@
+{
+ "kimya11": [
+  {
+   "sayfa": 14,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "apolar",
+   "karar": "olası yanlış alarm",
+   "grup": "zeyrek",
+   "gerekce": "Geçerli sözcük ya da kimya terimi; çözümleyici tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 17,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "spatül",
+   "karar": "olası yanlış alarm",
+   "grup": "zeyrek",
+   "gerekce": "Geçerli sözcük ya da kimya terimi; çözümleyici tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 19,
+   "paragraf": 25,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kloratın",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 19,
+   "paragraf": 34,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "istinaların",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 21,
+   "paragraf": 13,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "CH3COONa .",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Formül, denklem, tablo ya da alt indis biçimi; noktalama hatası değil",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 21,
+   "paragraf": 13,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "CH3COONa .",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Formül, denklem, tablo ya da alt indis biçimi; noktalama hatası değil",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 22,
+   "paragraf": 2,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "fotonları",
+   "karar": "olası yanlış alarm",
+   "grup": "zeyrek",
+   "gerekce": "Geçerli sözcük ya da kimya terimi; çözümleyici tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 26,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "taurin",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 26,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "mikrobiyotasını",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 28,
+   "paragraf": 39,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kkal",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 42,
+   "paragraf": 4,
+   "tur": "tekrar",
+   "sorunlu_metin": "o o",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Formüldeki üst simge artığı (ΔH° o f)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 46,
+   "paragraf": 20,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "tedariğinin",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış (sayfa görüntüsüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 56,
+   "paragraf": 20,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "hidrazin",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 58,
+   "paragraf": 1,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "allotropları",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 58,
+   "paragraf": 1,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "klorat",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 67,
+   "paragraf": 13,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". cinsinden",
+   "karar": "olası yanlış alarm",
+   "grup": "kisaltma",
+   "gerekce": "«pH/pOH» küçük harfle yazılır ya da birim kısaltması («dk.») ya da tablo etiketi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 84,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "benzoat",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 93,
+   "paragraf": 14,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "stokiyometrik",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 94,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "stokiyometrik",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 95,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "fitoplanktonlar",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 95,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "fitoplanktonların",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 97,
+   "paragraf": 17,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "siklohekzan",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 103,
+   "paragraf": 4,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "tson",
+   "karar": "olası yanlış alarm",
+   "grup": "cikarim",
+   "gerekce": "Alt indisli simge (t_son, t_ilk) metin katmanında harf gibi geldi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 103,
+   "paragraf": 4,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "tilk",
+   "karar": "olası yanlış alarm",
+   "grup": "cikarim",
+   "gerekce": "Alt indisli simge (t_son, t_ilk) metin katmanında harf gibi geldi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 103,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "tson",
+   "karar": "olası yanlış alarm",
+   "grup": "cikarim",
+   "gerekce": "Alt indisli simge (t_son, t_ilk) metin katmanında harf gibi geldi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 103,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "tilk",
+   "karar": "olası yanlış alarm",
+   "grup": "cikarim",
+   "gerekce": "Alt indisli simge (t_son, t_ilk) metin katmanında harf gibi geldi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 103,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "sorularıcevaplayınız",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 103,
+   "paragraf": 22,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "bağları ,",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Virgül/soru işaretinden önce boşluk basılı sayfada da var (görüntüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 103,
+   "paragraf": 23,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "bağları ,",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Virgül/soru işaretinden önce boşluk basılı sayfada da var (görüntüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 109,
+   "paragraf": 1,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "etana",
+   "karar": "olası yanlış alarm",
+   "grup": "zeyrek",
+   "gerekce": "Geçerli sözcük ya da kimya terimi; çözümleyici tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 111,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "sahipti",
+   "karar": "olası yanlış alarm",
+   "grup": "zeyrek",
+   "gerekce": "Geçerli sözcük ya da kimya terimi; çözümleyici tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 113,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "şartarda",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış (sayfa görüntüsüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 113,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "nın",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Formülden sonra ek kesme işareti olmadan ayrı yazılmış (s.113'te görüntüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 113,
+   "paragraf": 26,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "elementel",
+   "karar": "olası yanlış alarm",
+   "grup": "zeyrek",
+   "gerekce": "Geçerli sözcük ya da kimya terimi; çözümleyici tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 115,
+   "paragraf": 7,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "Derişim .",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Formül, denklem, tablo ya da alt indis biçimi; noktalama hatası değil",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 123,
+   "paragraf": 8,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "açıklanalabilir",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 124,
+   "paragraf": 1,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "CuSO4 .",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Formül, denklem, tablo ya da alt indis biçimi; noktalama hatası değil",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 124,
+   "paragraf": 6,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "CuSO4 .",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Formül, denklem, tablo ya da alt indis biçimi; noktalama hatası değil",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 124,
+   "paragraf": 10,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "CuSO4 .",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Formül, denklem, tablo ya da alt indis biçimi; noktalama hatası değil",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 151,
+   "paragraf": 8,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". tepkime",
+   "karar": "olası yanlış alarm",
+   "grup": "kisaltma",
+   "gerekce": "«pH/pOH» küçük harfle yazılır ya da birim kısaltması («dk.») ya da tablo etiketi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 153,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "fosforil",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 156,
+   "paragraf": 8,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "sahipse",
+   "karar": "olası yanlış alarm",
+   "grup": "zeyrek",
+   "gerekce": "Geçerli sözcük ya da kimya terimi; çözümleyici tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 156,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "sahipse",
+   "karar": "olası yanlış alarm",
+   "grup": "zeyrek",
+   "gerekce": "Geçerli sözcük ya da kimya terimi; çözümleyici tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 157,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "derşiminin",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış (sayfa görüntüsüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 180,
+   "paragraf": 1,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "cavaplayınız",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 180,
+   "paragraf": 16,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". pH",
+   "karar": "olası yanlış alarm",
+   "grup": "kisaltma",
+   "gerekce": "«pH/pOH» küçük harfle yazılır ya da birim kısaltması («dk.») ya da tablo etiketi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 180,
+   "paragraf": 18,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "otoiyanizasyonuna",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 182,
+   "paragraf": 4,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "power",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "İngilizce açıklama (pavır of hadrıcin okunuşu)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 184,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "derişiminlerindeki",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 188,
+   "paragraf": 9,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". pH",
+   "karar": "olası yanlış alarm",
+   "grup": "kisaltma",
+   "gerekce": "«pH/pOH» küçük harfle yazılır ya da birim kısaltması («dk.») ya da tablo etiketi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 189,
+   "paragraf": 1,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "asitin",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 189,
+   "paragraf": 7,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". pH",
+   "karar": "olası yanlış alarm",
+   "grup": "kisaltma",
+   "gerekce": "«pH/pOH» küçük harfle yazılır ya da birim kısaltması («dk.») ya da tablo etiketi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 190,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "asitbaz",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "«asit-baz» yazımıyla tutarsız bitişik yazım",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 191,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "nın",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Formülden sonra ek kesme işareti olmadan ayrı yazılmış (s.113'te görüntüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 201,
+   "paragraf": 9,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "derişimi .",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Formül, denklem, tablo ya da alt indis biçimi; noktalama hatası değil",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 201,
+   "paragraf": 15,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "derişimi .",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Formül, denklem, tablo ya da alt indis biçimi; noktalama hatası değil",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 203,
+   "paragraf": 1,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "şük",
+   "karar": "olası yanlış alarm",
+   "grup": "cikarim",
+   "gerekce": "Satır sonu hece parçası («düşük»)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 204,
+   "paragraf": 7,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "illişkin",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış (sayfa görüntüsüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 205,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kloröz",
+   "karar": "olası yanlış alarm",
+   "grup": "zeyrek",
+   "gerekce": "Geçerli sözcük ya da kimya terimi; çözümleyici tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 205,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "hipokloröz",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 207,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "elektrotudur",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "TDK: elektrot→elektrodu; ders kitaplarında «elektrotu» da yaygın",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 207,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "elektrotu",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "TDK: elektrot→elektrodu; ders kitaplarında «elektrotu» da yaygın",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 210,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "cavaplayınız",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 214,
+   "paragraf": 4,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". pOH",
+   "karar": "olası yanlış alarm",
+   "grup": "kisaltma",
+   "gerekce": "«pH/pOH» küçük harfle yazılır ya da birim kısaltması («dk.») ya da tablo etiketi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 219,
+   "paragraf": 3,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". pH",
+   "karar": "olası yanlış alarm",
+   "grup": "kisaltma",
+   "gerekce": "«pH/pOH» küçük harfle yazılır ya da birim kısaltması («dk.») ya da tablo etiketi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 229,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kongo",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 230,
+   "paragraf": 2,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". pH",
+   "karar": "olası yanlış alarm",
+   "grup": "kisaltma",
+   "gerekce": "«pH/pOH» küçük harfle yazılır ya da birim kısaltması («dk.») ya da tablo etiketi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 237,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "oranjın",
+   "karar": "olası yanlış alarm",
+   "grup": "zeyrek",
+   "gerekce": "Geçerli sözcük ya da kimya terimi; çözümleyici tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 238,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "aasit-kuvvetli",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 242,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "pepsinojen",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 243,
+   "paragraf": 5,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". pH",
+   "karar": "olası yanlış alarm",
+   "grup": "kisaltma",
+   "gerekce": "«pH/pOH» küçük harfle yazılır ya da birim kısaltması («dk.») ya da tablo etiketi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 243,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "lauril",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 249,
+   "paragraf": 1,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "CaSO4 .",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Formül, denklem, tablo ya da alt indis biçimi; noktalama hatası değil",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 249,
+   "paragraf": 1,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "dihidrat",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 253,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "iyodat",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 254,
+   "paragraf": 1,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "iyodat",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 261,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "nörtalleşme",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış (sayfa görüntüsüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 262,
+   "paragraf": 44,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "asitbaz",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "«asit-baz» yazımıyla tutarsız bitişik yazım",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 265,
+   "paragraf": 10,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "ki :",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Formül, denklem, tablo ya da alt indis biçimi; noktalama hatası değil",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 274,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "polikondenzasyon",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 275,
+   "paragraf": 10,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". pH",
+   "karar": "olası yanlış alarm",
+   "grup": "kisaltma",
+   "gerekce": "«pH/pOH» küçük harfle yazılır ya da birim kısaltması («dk.») ya da tablo etiketi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 278,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "çözleltisi",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış (sayfa görüntüsüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 291,
+   "paragraf": 2,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "siyanobakteriler",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 291,
+   "paragraf": 2,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "mikroalgler",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 291,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "sükroz",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 291,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "sükroz",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 297,
+   "paragraf": 8,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kişik",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 298,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "biyo-uyumluluğu",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 307,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "asidite",
+   "karar": "olası yanlış alarm",
+   "grup": "zeyrek",
+   "gerekce": "Geçerli sözcük ya da kimya terimi; çözümleyici tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 307,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "mikrobiyal",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 311,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "sorguyabilirim",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 322,
+   "paragraf": 25,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "bilirleyebilmek",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Yazım hatası: kelime basılı metinde yanlış yazılmış",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 323,
+   "paragraf": 16,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "mikrokapsüller",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 323,
+   "paragraf": 28,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "mikrokapsüller",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 325,
+   "paragraf": 3,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "iner ?",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Virgül/soru işaretinden önce boşluk basılı sayfada da var (görüntüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 325,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "nanorobotların",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 328,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "titrant",
+   "karar": "olası yanlış alarm",
+   "grup": "terim",
+   "gerekce": "Kimya/biyoloji terimi ya da bileşik adı; zeyrek sözlüğünde yok",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 10,
+   "paragraf": 4,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "\"Deney Raporu\"; deney sürecinde yapılan gözlemler, kullanılan malzemeler, izlenen yöntemler ve elde edilen sonuçların sistemli bir şekilde kaydedildiği belgedir. \"Yansıtma Notu\", öğrencilerin öğrenme sürecinde edindikleri deneyim ve düşünceleri değerlendirmeleri, eksiklerini fark etmeleri ve kendilerini geliştirmeleri amacıyla hazırlanan düşünce ve geri …",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Orta uzunlukta cümle; 11-12. sınıf için sınır durumunda",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 10,
+   "paragraf": 9,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "\"Uygulama Noktası\", öğrencilerin öğrendikleri bilgileri pekiştirmeleri ve becerilerini geliştirmeleri amacıyla hazırlanan uygulamalı bölümdür. \"Performans Görevi\", öğrencilerin tema kapsamında edindikleri bilgi ve becerileri kullanarak gerçek yaşamla ilişkilendirmelerini ve öğrendiklerini uygulamalı olarak ortaya koymalarını amaçlayan bölümdür. \"Kimya ve Yaşam\"da, kimyanın günlük yaşamımızdaki …",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Orta uzunlukta cümle; 11-12. sınıf için sınır durumunda",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 24,
+   "paragraf": 8,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "c) Seçtiğiniz maddelerin enerji kaynağı olma potansiyelinin nedenini, maddelerin enerji kaynağı olarak kullanılması hâlinde ne gibi sonuçları olacağını gerekçelendirerek yazınız. ç) Seçtiğiniz maddelerin enerji kaynağı olma potansiyeline ilişkin değişkenler arasındaki ilişkiyi belirlemek için çalışma grubunuzla bir deney tasarlayınız. Tasarladığınız deneyin …",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Orta uzunlukta cümle; 11-12. sınıf için sınır durumunda",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 39,
+   "paragraf": 9,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "f) Ön bilgilerinizden yararlanarak oluşturduğunuz önermeleriniz ile tablodaki verilerden yararlanarak oluşturduğunuz önermelerinizi karşılaştırınız. Karşılaştırmalarınız sonucunda ulaştığınız benzerlikleri ve farklılıkları aşağıdaki tabloya yazınız. Tepkime) bazıları negatif bazıları ise pozitiftir. Bu durumu inceleyerek standart oluşum entalpileriyle ilgili neden-sonuç ilişkilerini gösteren tespitlerinizi yazınız.",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Orta uzunlukta cümle; 11-12. sınıf için sınır durumunda",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 45,
+   "paragraf": 18,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "b) NH3 gazından nitrik asit üreten bir tesis tasarlayan kimya mühendisi, tesiste ısıtma işlemleri için gereken enerjinin bir kısmını üretim sürecindeki kimyasal tepkimelerden karşılamak istiyor. Tablodaki oluşum ısılarını kullanarak A, B ve C tepkimesi için standart tepkime entalpisini hesaplayınız, hangi …",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Orta uzunlukta cümle; 11-12. sınıf için sınır durumunda",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 74,
+   "paragraf": 6,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Tepkimelerin hızı tepkenlerin cinsine göre tahmin edilebilse de bir tepkimenin hızlı ya da yavaş gerçekleşeceğini kesin olarak deneysel sonuçlar belirler. tepkime denklemine göre fermantasyon süreciyle etanole dönüştürülür. Bu dönüşüm sonucu oluşan etanol, dezenfektanlarda ve endüstride birçok kullanım alanına sahiptir. asit-baz …",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Orta uzunlukta cümle; 11-12. sınıf için sınır durumunda",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 99,
+   "paragraf": 11,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "■ Bağ enerjileri temelinde tepkimelerin entalpi değişimine ilişkin örüntü oluşturabilmek için matematiksel modeller kullanabilirim. ■ Oluşturduğum örüntü ile tepkimelerin endotermik ya da ekzotermik olduğunu belirleyebilirim. ■ Kimyasal tepkimelerin standart tepkime entalpilerini standart oluşum entalpi verilerini kullanarak hesaplayabilirim. ■ Kimyasal tepkimelerin …",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Kazanım/yönerge cümlesi (■ …yapabilirim, karekod yönergesi); öğrenciye okuma metni değil",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 161,
+   "paragraf": 14,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "d) Katalizörün Etkisi: Le Chatelier ilkesi, dengedeki bir sistemin dengesinin bozulmasına neden olan bir etki gerçekleştiğinde; sistemin bu etkiyi azaltmak veya tamamen ortadan kaldırmak için tepki vereceğini ifade eder. Fransız kimyager Henri Le Chatelier tarafından geliştirilen bu ilke, şu şekilde …",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Çok uzun cümle (32 kelime); bölünmesi okunabilirliği artırır",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 226,
+   "paragraf": 2,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Kuvvetli asitler ve kuvvetli bazlar arasında gerçekleşen nötralleşme tepkimelerini gözlemlemek için belirlediğiniz ölçütleri test etmek ve nötralleşme olayını açıklamak amacıyla deney yaptınız. Deney sürecinde kendinizi değerlendirmek ve yaşadığınız duyguları fark etmek için aşağıda verilen ifadeler hakkındaki duygularınızı ve düşüncelerinizi yazınız.",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Orta uzunlukta cümle; 11-12. sınıf için sınır durumunda",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 284,
+   "paragraf": 6,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "■ Günlük faaliyetler sonucu atmosfere salınan sera gazı miktarının karbon dioksit eş değeri cinsinden ölçüsü karbon ayak izi, bu faaliyetlerin tatlı sulara etkisi su ayak izi ve atmosfere salınan tüm gazların çevreye etkisi emisyon ayak izi kavramlarıyla ifade edilir. ■ …",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Kazanım/yönerge cümlesi (■ …yapabilirim, karekod yönergesi); öğrenciye okuma metni değil",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 298,
+   "paragraf": 3,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Nanokameralar, mikroskobik boyutlarıyla günümüz teknolojisinde büyük önem taşımaktadır. Boyutları nanometre ölçeğinde olan bu kameralar, geleneksel kameraların erişemediği alanlara ulaşarak yeni uygulama alanları açmıştır. Nanokameraların en büyük faydası; boyutları sayesinde, ulaşılamayan noktalarda görüntüleme imkânı sunmalarıdır. Sağlık alanında vücut içine yerleştirilerek kanser …",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Orta uzunlukta cümle; 11-12. sınıf için sınır durumunda",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 302,
+   "paragraf": 4,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Nanoteknolojik ürünlerin potansiyel faydaları ve olası zararlarına ilişkin etkileşimli içeriğe ulaşmak için karekodu kullanınız. Nanoteknolojik ürünlerin gelişimi devam ettikçe sağlık, etik, güvenlik ve sürdürülebilirlik açılarından potansiyel fayda ve olası zararlarına dikkat edilmesi hem insan sağlığını hem de çevresel sürdürülebilirliği koruma …",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Kazanım/yönerge cümlesi (■ …yapabilirim, karekod yönergesi); öğrenciye okuma metni değil",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 311,
+   "paragraf": 11,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "■ Nanoteknolojik ürünlerin potansiyel faydalarını ve olası zararlarını sorguyabilirim. ■ Sağlık, etik, güvenlik ve sürdürülebilirlik açılarından nanoteknolojik ürünlerin etkileri hakkında akıl yürütebilirim. ■ Nanoteknolojik ürünlerin potansiyel faydaları ve olası zararlarıyla ilgili akıl yürütmeyle ulaştığım çıkarımları yansıtabilirim. ■ Mikroplastik ve nanoplastiklerin …",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Kazanım/yönerge cümlesi (■ …yapabilirim, karekod yönergesi); öğrenciye okuma metni değil",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 316,
+   "paragraf": 1,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Fermantasyon yöntemiyle evsel atıklardan yeşil hidrojen enerjisi elde edilirken ortamda bulunan bazı elementlerin derişimi mikroorganizmaların etkinliğini doğrudan etkiler. Mikroorganizmaların metabolik faaliyetlerini sürdürebilmesi için belirli miktarda azot, magnezyum gibi elementlere ihtiyaç duyulur. Bu elementler uygun miktarlarda bulunduğunda hidrojen gazı üretimini artırırken …",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Orta uzunlukta cümle; 11-12. sınıf için sınır durumunda",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 317,
+   "paragraf": 1,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Son yıllarda nanoteknolojiyle üretilen gıda ambalajları, ürünlerin tazeliğini korumak için yaygın şekilde kullanılmaya başlanmıştır. Bu ambalajlar oksijen ve nem geçişini azaltmakta, antibakteriyel nanoparçacıklar sayesinde mikroorganizmaların çoğalmasını engellemektedir. Ayrıca bazı ambalajlar, içerdikleri nanosensörler yardımıyla ürünün bozulup bozulmadığını sinyallerle göstermektedir. Ancak ambalajlarda …",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Orta uzunlukta cümle; 11-12. sınıf için sınır durumunda",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 197,
+   "paragraf": 10,
+   "tur": "sayisal_celiski",
+   "sorunlu_metin": "Asit: CH3COOH İyonlaşma Yüzdesi: %0,4 Asit: HF İyonlaşma Yüzdesi: %2,6",
+   "karar": "olası yanlış alarm",
+   "grup": "farkli_madde",
+   "gerekce": "Farklı asit/baz için farklı iyonlaşma yüzdesi (aynı varlık sanılmış)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 199,
+   "paragraf": 1,
+   "tur": "sayisal_celiski",
+   "sorunlu_metin": "Baz: C2H5NH2 İyonlaşma Yüzdesi: %2,5 Baz: NH3 İyonlaşma Yüzdesi: %0,4",
+   "karar": "olası yanlış alarm",
+   "grup": "farkli_madde",
+   "gerekce": "Farklı asit/baz için farklı iyonlaşma yüzdesi (aynı varlık sanılmış)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 199,
+   "paragraf": 1,
+   "tur": "sayisal_celiski",
+   "sorunlu_metin": "Baz: C2H5NH2 İyonlaşma Yüzdesi: %2,5 Baz: NH3 İyonlaşma Yüzdesi: %0,4",
+   "karar": "olası yanlış alarm",
+   "grup": "farkli_madde",
+   "gerekce": "Farklı asit/baz için farklı iyonlaşma yüzdesi (aynı varlık sanılmış)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 199,
+   "paragraf": 1,
+   "tur": "sayisal_celiski",
+   "sorunlu_metin": "Baz: C2H5NH2 İyonlaşma Yüzdesi: %2,5 Baz: NH3 İyonlaşma Yüzdesi: %0,4",
+   "karar": "olası yanlış alarm",
+   "grup": "farkli_madde",
+   "gerekce": "Farklı asit/baz için farklı iyonlaşma yüzdesi (aynı varlık sanılmış)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 281,
+   "paragraf": 7,
+   "tur": "sayisal_celiski",
+   "sorunlu_metin": "Bir kimya laboratuvarında CaSO4 tuzunun molar çözünürlüğünü hesaplamak isteyen bir öğrenci 10 g CaSO4 tuzunu 1 L çözelti olacak şekilde çeşme suyuna atarak çözünmesini sağlamıştır.",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Aynı tuz için farklı koşulda (çeşme suyu / saf su) değerler olabilir; sayfaya bakılmalı",
+   "durum": "geliştirici kontrolü bekliyor"
+  }
+ ],
+ "edebiyat12": [
+  {
+   "sayfa": 15,
+   "paragraf": 8,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "araş",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 16,
+   "paragraf": 29,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "kadim :",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Sözlükçe maddesi («kelime : anlam»)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 16,
+   "paragraf": 29,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". mahlûk",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 16,
+   "paragraf": 30,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". ürüya",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 17,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "mensubu",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 20,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yaştanberi",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Alıntıda bitişik yazım olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 22,
+   "paragraf": 2,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yaştanberi",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Alıntıda bitişik yazım olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 24,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "til",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 25,
+   "paragraf": 1,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "lerin",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 25,
+   "paragraf": 4,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "işlek :",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Sözlükçe maddesi («kelime : anlam»)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 26,
+   "paragraf": 9,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": "? adlı",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 27,
+   "paragraf": 1,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": "? adlı",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 28,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "sözdağarımız",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 28,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "metodlarına",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 30,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "küçi",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 30,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "azuk",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 33,
+   "paragraf": 14,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "relax",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "İngilizce ya da ünlem; yabancı sözcük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 33,
+   "paragraf": 14,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "favor’lar",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "İngilizce ya da ünlem; yabancı sözcük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 33,
+   "paragraf": 14,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "brif’ler",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "İngilizce ya da ünlem; yabancı sözcük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 35,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yükleyimi",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 36,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yumulu",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 36,
+   "paragraf": 16,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yumulu",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 40,
+   "paragraf": 8,
+   "tur": "tekrar",
+   "sorunlu_metin": "bütün bütün",
+   "karar": "olası yanlış alarm",
+   "grup": "ikileme",
+   "gerekce": "Edebî tekrar ya da ikileme («bir bir», «için için», «da da» geçerli)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 40,
+   "paragraf": 9,
+   "tur": "tekrar",
+   "sorunlu_metin": "Küçülmüşler küçülmüşler",
+   "karar": "olası yanlış alarm",
+   "grup": "ikileme",
+   "gerekce": "Edebî tekrar ya da ikileme («bir bir», «için için», «da da» geçerli)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 41,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "aitlik",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 43,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "iğri",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Eski yazım (eğri) alıntıda",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 43,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "avazeleriyle",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 43,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "duyamıyacağı",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 43,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "gazocağının",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 43,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "hiss-i",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 44,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "alakırçıl",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 44,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "delikan",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 45,
+   "paragraf": 4,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yorulunmuştur",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Alıntıda özgün kullanım olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 45,
+   "paragraf": 8,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "günaydınlaşma",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 45,
+   "paragraf": 21,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "aymak :",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Sözlükçe maddesi («kelime : anlam»)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 45,
+   "paragraf": 22,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". im",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 45,
+   "paragraf": 22,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". yusufçuk",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 47,
+   "paragraf": 1,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "bakiym",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 48,
+   "paragraf": 5,
+   "tur": "sik_yanlis",
+   "sorunlu_metin": "herşey",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "«her şey» ayrı yazılır; basılı sayfada bitişik («herşey») yazıyor (s.48 görüntüyle doğrulandı); alıntıysa özgün yazım korunmuş olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 48,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kayırılmamış",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 50,
+   "paragraf": 2,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yörük",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 50,
+   "paragraf": 2,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yörük",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 50,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kırepon",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 50,
+   "paragraf": 16,
+   "tur": "sik_yanlis",
+   "sorunlu_metin": "Herşey",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "«her şey» ayrı yazılır; basılı sayfada bitişik («herşey») yazıyor (s.48 görüntüyle doğrulandı); alıntıysa özgün yazım korunmuş olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 50,
+   "paragraf": 16,
+   "tur": "sik_yanlis",
+   "sorunlu_metin": "Herşey",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "«her şey» ayrı yazılır; basılı sayfada bitişik («herşey») yazıyor (s.48 görüntüyle doğrulandı); alıntıysa özgün yazım korunmuş olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 51,
+   "paragraf": 1,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". denk",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 51,
+   "paragraf": 2,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". sübyan",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 52,
+   "paragraf": 7,
+   "tur": "sik_yanlis",
+   "sorunlu_metin": "herşey",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "«her şey» ayrı yazılır; basılı sayfada bitişik («herşey») yazıyor (s.48 görüntüyle doğrulandı); alıntıysa özgün yazım korunmuş olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 52,
+   "paragraf": 11,
+   "tur": "sik_yanlis",
+   "sorunlu_metin": "herşey",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "«her şey» ayrı yazılır; basılı sayfada bitişik («herşey») yazıyor (s.48 görüntüyle doğrulandı); alıntıysa özgün yazım korunmuş olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 55,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "türdaşlarına",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 55,
+   "paragraf": 8,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "garibi",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 55,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "acaiplik",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 55,
+   "paragraf": 16,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "samanyolunun",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 59,
+   "paragraf": 1,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "ördürmeğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 61,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "minimalize",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 61,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kıpkısa",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 68,
+   "paragraf": 8,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "nedenle ,",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Boşluk doldurma çizgisi (noktalı satır) metin katmanında boşluk gibi geldi (sayfa görüntüsüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 70,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "boşlukda",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 70,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "katılıkda",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 70,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "bocalayışdı",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 70,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kısalmağa",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 70,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kendiliklerini",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 70,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "boşlukda",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 70,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "katılıkda",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 70,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "bocalayışdı",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 72,
+   "paragraf": 8,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "nüyor",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 72,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "mış",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 72,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "lere",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 72,
+   "paragraf": 20,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "nızdan",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 72,
+   "paragraf": 25,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "istambotların",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 73,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "shoes",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "İngilizce ya da ünlem; yabancı sözcük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 73,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "never",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "İngilizce ya da ünlem; yabancı sözcük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 73,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "used",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "İngilizce ya da ünlem; yabancı sözcük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 73,
+   "paragraf": 15,
+   "tur": "tekrar",
+   "sorunlu_metin": "bir bir",
+   "karar": "olası yanlış alarm",
+   "grup": "ikileme",
+   "gerekce": "Edebî tekrar ya da ikileme («bir bir», «için için», «da da» geçerli)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 77,
+   "paragraf": 1,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". mahmur",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 77,
+   "paragraf": 1,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". mahzun",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 77,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "parnasizm",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 80,
+   "paragraf": 20,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". bel",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 83,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "oftan",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 84,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "nefs",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 87,
+   "paragraf": 1,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "basmak :",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Sözlükçe maddesi («kelime : anlam»)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 89,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "bekir",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 89,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "mestanoğlu",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 89,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "aliço’nun",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 89,
+   "paragraf": 6,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": "! vakit",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 89,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "tutmağa",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 89,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "hoy",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "İngilizce ya da ünlem; yabancı sözcük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 89,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "şahan",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 90,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "hoy",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "İngilizce ya da ünlem; yabancı sözcük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 91,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "meydane",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 94,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "halkevleri",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 95,
+   "paragraf": 4,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "söyleyebillirsiniz",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Basılı soru metninde «söyleyebillirsiniz» (çift l) yazıyor (büyütülmüş görüntüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 99,
+   "paragraf": 14,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "lâzımgelen",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 100,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "âaahhh",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 101,
+   "paragraf": 18,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "harabım",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 104,
+   "paragraf": 19,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "üşümekti",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 106,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "beytinde",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 106,
+   "paragraf": 6,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": "? başlıklı",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 109,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "poetikasını",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 110,
+   "paragraf": 52,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "arıtmak :",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Sözlükçe maddesi («kelime : anlam»)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 110,
+   "paragraf": 52,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". hiyeroğlif",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 110,
+   "paragraf": 53,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". kitâbe",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 113,
+   "paragraf": 14,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "bakabilemezdik",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 116,
+   "paragraf": 18,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". has",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 121,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "isteyorsan",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 123,
+   "paragraf": 4,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "çoşkulu",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "TDK: «coşkulu»; basılı sayfada «çoşkulu» yazıyor (görüntüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 124,
+   "paragraf": 2,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "ırgada",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 125,
+   "paragraf": 24,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "Taşlıova ,",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Kaynakça satırında virgül öncesi boşluk görünüyor; sayfaya bakılmalı",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 127,
+   "paragraf": 8,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "derdleri",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 127,
+   "paragraf": 8,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "şahanlı",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 128,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "südü",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 128,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "südü",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 129,
+   "paragraf": 5,
+   "tur": "tekrar",
+   "sorunlu_metin": "da da",
+   "karar": "olası yanlış alarm",
+   "grup": "ikileme",
+   "gerekce": "Edebî tekrar ya da ikileme («bir bir», «için için», «da da» geçerli)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 129,
+   "paragraf": 20,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "sanatçılarlailgili",
+   "karar": "olası yanlış alarm",
+   "grup": "cikarim",
+   "gerekce": "Satır sonunda «sanatçılarla-» tiresi sonraki satırla birleşmiş; basılı sayfada «sanatçılarla- ilgili» (görüntüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 130,
+   "paragraf": 3,
+   "tur": "nokta_eksik",
+   "sorunlu_metin": "yongasıdır Fakat",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Şık satırı (A) … B) …) ya da şiir dizesi; noktalama beklenmez",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 136,
+   "paragraf": 3,
+   "tur": "nokta_eksik",
+   "sorunlu_metin": "bundandır Kara",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Şık satırı (A) … B) …) ya da şiir dizesi; noktalama beklenmez",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 136,
+   "paragraf": 4,
+   "tur": "nokta_eksik",
+   "sorunlu_metin": "bundandır Mavi",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Şık satırı (A) … B) …) ya da şiir dizesi; noktalama beklenmez",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 137,
+   "paragraf": 7,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "ömürü",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 137,
+   "paragraf": 20,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "onyedi",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Alıntıda bitişik sayı yazımı",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 139,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "aşkıyle",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 143,
+   "paragraf": 7,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "üşümeğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 144,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "keçler",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 144,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "sebuları",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 144,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "mevcuddu",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 146,
+   "paragraf": 16,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "üşümeğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 148,
+   "paragraf": 19,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "vurmağa",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 150,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yamçısına",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 150,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "ölürcesine",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 150,
+   "paragraf": 7,
+   "tur": "tekrar",
+   "sorunlu_metin": "daha daha",
+   "karar": "olası yanlış alarm",
+   "grup": "ikileme",
+   "gerekce": "Edebî tekrar ya da ikileme («bir bir», «için için», «da da» geçerli)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 150,
+   "paragraf": 7,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "candarma",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 154,
+   "paragraf": 3,
+   "tur": "tekrar",
+   "sorunlu_metin": "Bekledi bekledi",
+   "karar": "olası yanlış alarm",
+   "grup": "ikileme",
+   "gerekce": "Edebî tekrar ya da ikileme («bir bir», «için için», «da da» geçerli)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 154,
+   "paragraf": 4,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "tutuym",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 154,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "beee",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 154,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "herbir",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 155,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "bağırışıyorlar",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 155,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kasedi",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 155,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "lik",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 156,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "tutuym",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 159,
+   "paragraf": 4,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "mişi",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 159,
+   "paragraf": 4,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "çalışmağa",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 160,
+   "paragraf": 1,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "südünü",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 160,
+   "paragraf": 1,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "vermeğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 160,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "sürdürmeğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 161,
+   "paragraf": 10,
+   "tur": "noktalama_sonrasi_bosluk",
+   "sorunlu_metin": "çalışır.Uz",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Sayfada «çalışır.Uz…» bitişik görünüyor; sözcük sınırı net okunamadı",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 162,
+   "paragraf": 14,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kurmacanın",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 162,
+   "paragraf": 17,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "getirmeğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 162,
+   "paragraf": 17,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yapmağa",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 163,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "içeliği",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 164,
+   "paragraf": 16,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "pencerinin",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 164,
+   "paragraf": 18,
+   "tur": "sik_yanlis",
+   "sorunlu_metin": "herşey",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "«her şey» ayrı yazılır; basılı sayfada bitişik («herşey») yazıyor (s.48 görüntüyle doğrulandı); alıntıysa özgün yazım korunmuş olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 165,
+   "paragraf": 2,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "olsundu",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 165,
+   "paragraf": 2,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "onüç",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Alıntıda bitişik sayı yazımı",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 165,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "ışığıyle",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 165,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yaşıyamaz",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 167,
+   "paragraf": 1,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "lanmaktadır",
+   "karar": "olası yanlış alarm",
+   "grup": "cikarim",
+   "gerekce": "Sözcük parçası",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 168,
+   "paragraf": 11,
+   "tur": "tekrar",
+   "sorunlu_metin": "bir bir",
+   "karar": "olası yanlış alarm",
+   "grup": "ikileme",
+   "gerekce": "Edebî tekrar ya da ikileme («bir bir», «için için», «da da» geçerli)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 178,
+   "paragraf": 9,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "durumundaki ,",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Boşluk doldurma çizgisi (noktalı satır) metin katmanında boşluk gibi geldi (sayfa görüntüsüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 182,
+   "paragraf": 7,
+   "tur": "nokta_eksik",
+   "sorunlu_metin": "göstermektir D",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Şık satırı (A) … B) …) ya da şiir dizesi; noktalama beklenmez",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 182,
+   "paragraf": 7,
+   "tur": "nokta_eksik",
+   "sorunlu_metin": "olacaktır E",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Şık satırı (A) … B) …) ya da şiir dizesi; noktalama beklenmez",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 183,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "pırıldı",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 183,
+   "paragraf": 18,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kurmacada",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 195,
+   "paragraf": 8,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "sorry",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "İngilizce ya da ünlem; yabancı sözcük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 195,
+   "paragraf": 25,
+   "tur": "tekrar",
+   "sorunlu_metin": "Ciddi ciddi",
+   "karar": "olası yanlış alarm",
+   "grup": "ikileme",
+   "gerekce": "Edebî tekrar ya da ikileme («bir bir», «için için», «da da» geçerli)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 195,
+   "paragraf": 29,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "observer",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "İngilizce ya da ünlem; yabancı sözcük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 196,
+   "paragraf": 8,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "same",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "İngilizce ya da ünlem; yabancı sözcük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 196,
+   "paragraf": 8,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "thing",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "İngilizce ya da ünlem; yabancı sözcük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 196,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "example",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "İngilizce ya da ünlem; yabancı sözcük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 196,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "ömeriyoruz",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 197,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "same",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "İngilizce ya da ünlem; yabancı sözcük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 197,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "thing",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "İngilizce ya da ünlem; yabancı sözcük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 199,
+   "paragraf": 7,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "vekarla",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 199,
+   "paragraf": 8,
+   "tur": "tekrar",
+   "sorunlu_metin": "Altın altın",
+   "karar": "olası yanlış alarm",
+   "grup": "ikileme",
+   "gerekce": "Edebî tekrar ya da ikileme («bir bir», «için için», «da da» geçerli)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 202,
+   "paragraf": 19,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "hurralar",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 204,
+   "paragraf": 8,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "başı .",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Boşluk doldurma çizgisi (noktalı satır) metin katmanında boşluk gibi geldi (sayfa görüntüsüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 210,
+   "paragraf": 27,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "zabt",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 210,
+   "paragraf": 27,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "rabtı",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 214,
+   "paragraf": 14,
+   "tur": "nokta_eksik",
+   "sorunlu_metin": "artırmalıdır B",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Şık satırı (A) … B) …) ya da şiir dizesi; noktalama beklenmez",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 214,
+   "paragraf": 17,
+   "tur": "nokta_eksik",
+   "sorunlu_metin": "davranmalıdır D",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Şık satırı (A) … B) …) ya da şiir dizesi; noktalama beklenmez",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 214,
+   "paragraf": 17,
+   "tur": "nokta_eksik",
+   "sorunlu_metin": "çalışmalıdır E",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Şık satırı (A) … B) …) ya da şiir dizesi; noktalama beklenmez",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 215,
+   "paragraf": 8,
+   "tur": "nokta_eksik",
+   "sorunlu_metin": "olmasıdır B",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Şık satırı (A) … B) …) ya da şiir dizesi; noktalama beklenmez",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 215,
+   "paragraf": 8,
+   "tur": "nokta_eksik",
+   "sorunlu_metin": "olanaklarıdır C",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Şık satırı (A) … B) …) ya da şiir dizesi; noktalama beklenmez",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 215,
+   "paragraf": 8,
+   "tur": "nokta_eksik",
+   "sorunlu_metin": "olmalarıdır D",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Şık satırı (A) … B) …) ya da şiir dizesi; noktalama beklenmez",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 215,
+   "paragraf": 8,
+   "tur": "nokta_eksik",
+   "sorunlu_metin": "uyumudur E",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Şık satırı (A) … B) …) ya da şiir dizesi; noktalama beklenmez",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 215,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "sistematiğini",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 218,
+   "paragraf": 9,
+   "tur": "tekrar",
+   "sorunlu_metin": "bir bir",
+   "karar": "olası yanlış alarm",
+   "grup": "ikileme",
+   "gerekce": "Edebî tekrar ya da ikileme («bir bir», «için için», «da da» geçerli)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 218,
+   "paragraf": 10,
+   "tur": "tekrar",
+   "sorunlu_metin": "için için",
+   "karar": "olası yanlış alarm",
+   "grup": "ikileme",
+   "gerekce": "Edebî tekrar ya da ikileme («bir bir», «için için», «da da» geçerli)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 219,
+   "paragraf": 5,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". salık",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 221,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "söyleyi",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 221,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "alkışlıyacağız",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 221,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "biribirlerinden",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Yazarın özgün yazımı olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 221,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "söylemeğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 221,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "anlatmağa",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 221,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "haylı",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Yazarın özgün yazımı olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 221,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "büğünkü",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Basılı metinde «büğünkü» yazıyor (görüntüyle doğrulandı); yazarın (N. Ataç) özgün yazımı olabilir, düzeltilmemiş alıntı",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 221,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "uymağa",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 221,
+   "paragraf": 11,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": "? uluorta",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Yazarın soru işaretinden sonra küçük harfle devam eden üslubu (alıntı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 221,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yermeğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 221,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kötülemeğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 221,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "arıyacaksınız",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 221,
+   "paragraf": 12,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": "! çevremde",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 221,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "lâübaililiğin",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 221,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "beğendirmeğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 221,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "ettirmeğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 221,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "düşünmeğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 222,
+   "paragraf": 1,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "direcek",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 223,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "söylemeğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 224,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "nefs",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 224,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "vaitkâr",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 226,
+   "paragraf": 4,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "çizmek :",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Sözlükçe maddesi («kelime : anlam»)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 228,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yaşıyacak",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 229,
+   "paragraf": 5,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". hokka",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 229,
+   "paragraf": 6,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": ". vesile",
+   "karar": "olası yanlış alarm",
+   "grup": "diyalog",
+   "gerekce": "Sözlükçe maddesi ya da eser adı sonrası («Dil Nedir? adlı») ya da şiir dizesi",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 229,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "nesile",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 231,
+   "paragraf": 3,
+   "tur": "kucuk_harfle_cumle",
+   "sorunlu_metin": "? uluorta",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Yazarın soru işaretinden sonra küçük harfle devam eden üslubu (alıntı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 231,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yermeğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 231,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kötülemeğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 231,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "arıyacaksınız",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 234,
+   "paragraf": 7,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "Yazarın ,",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Boşluk doldurma çizgisi (noktalı satır) metin katmanında boşluk gibi geldi (sayfa görüntüsüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 235,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "ölem",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 237,
+   "paragraf": 19,
+   "tur": "nokta_eksik",
+   "sorunlu_metin": "araçtır D",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Şık satırı (A) … B) …) ya da şiir dizesi; noktalama beklenmez",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 237,
+   "paragraf": 19,
+   "tur": "nokta_eksik",
+   "sorunlu_metin": "türdür E",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Şık satırı (A) … B) …) ya da şiir dizesi; noktalama beklenmez",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 237,
+   "paragraf": 19,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "şematiğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 243,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "hezarfenler",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 243,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "etmeğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 243,
+   "paragraf": 14,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "düşgünlüğüne",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 243,
+   "paragraf": 14,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "şâhid",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 243,
+   "paragraf": 14,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "şâhidliği",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 243,
+   "paragraf": 14,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "incelenmeğe",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 243,
+   "paragraf": 14,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "vücude",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 243,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "maziyete",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 243,
+   "paragraf": 16,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "âid",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 244,
+   "paragraf": 3,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "olmıyan",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 244,
+   "paragraf": 14,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "şâhid",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 244,
+   "paragraf": 14,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "âid",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 245,
+   "paragraf": 7,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "nesile",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 7,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "ödke",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 7,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "olurtum",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 7,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "birki",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 7,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "birye",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 7,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yırya",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 7,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "edgüti",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 7,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "eşid",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 7,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "katığdı",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 7,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "tıngla",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "züm",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "olurtum",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "olurup",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "çığany",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kubratdım",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kıltım",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "üküş",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kıltım",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "sabımda",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 10,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "iğid",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "rip",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "tutsukıngın",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "bunta",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yang",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "ılıp",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "ölsikingin",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "bunta",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "neng",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "sabım",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "taşka",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "bödke",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "körüğme",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 11,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yangıltaçı",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "eng",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "tikdim",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kağanta",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "bedizçi",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kelürtüm",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kağanıng",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "bedizçiğ",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "ıttı",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "adınçığ",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yaraturtum",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "adınçığ",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "urturtum",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "rturtum",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "oğlıng",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "eriğ",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yerte",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "irser",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "eriğ",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yerte",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "körüp",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "taşığ",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "tokıt",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 13,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "dım",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 14,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "bitiğ",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 14,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "bitiğme",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 14,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "itidim",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "teng",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kılıntukda",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "oğlı",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "oğlınta",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "eçüm",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "apam",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "olurmış",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "bulung",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "tört",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "bulung",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "dakı",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yüküntürmiş",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "tizliğiğ",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 15,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "sökürmiş",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 16,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "yışka",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 16,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kirü",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 16,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "konturmış",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 16,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "olurur",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 16,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "buyrukı",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 16,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "tüz",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 16,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "iliğ",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 16,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "tutmış",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 16,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "iliğ",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 246,
+   "paragraf": 16,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "törüğ",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 247,
+   "paragraf": 2,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "lûtufkâr",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 249,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "mevkie",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 252,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "mahkemei",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 252,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "mâbedleri",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 253,
+   "paragraf": 6,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "maziyete",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 253,
+   "paragraf": 9,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "olmıyan",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Alıntı metin: eski imla (-meğe, âid), halk ağzı ya da şiir dili",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 253,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "kılıntukda",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 253,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "oğlı",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 253,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "oğlınta",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 253,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "eçüm",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 253,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "apam",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 253,
+   "paragraf": 12,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "olurmış",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Eski Türkçe (Orhun yazıtı) transkripsiyonu",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 256,
+   "paragraf": 5,
+   "tur": "noktalama_oncesi_bosluk",
+   "sorunlu_metin": "konuşmalara ,",
+   "karar": "olası yanlış alarm",
+   "grup": "bicim",
+   "gerekce": "Boşluk doldurma çizgisi (noktalı satır) metin katmanında boşluk gibi geldi (sayfa görüntüsüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 258,
+   "paragraf": 4,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "sinikallikle",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 258,
+   "paragraf": 5,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "fevkâlede",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 259,
+   "paragraf": 34,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "okumaktı",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Geçerli/özgün söyleyiş ya da şiir dili/alıntı; zeyrek tanımıyor",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 15,
+   "paragraf": 2,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Edebiyat ile düşünce akımları / felsefe arasındaki ilişkiyi, edebiyat ile psikoloji ve psikiyatri arasındaki ilişkiyi, dilin tarihî süreç içerisindeki değişimini etkileyen sebepleri, ilk örneklerden günümüze Türkçenin önemli sözlüklerini öğreneceksiniz. ◘Dil bilgisi bölümünde metinler üzerinden kelimede anlam, imla ve noktalama konuları …",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Kitabın kendi anlatımında uzun cümle; bilişsel yük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 17,
+   "paragraf": 15,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Edebiyat sanatının sanatkârın elinden çıkmış somut sonucu durumundaki edebî eseri var eden ana unsurların başında muhteva/içerik/mana gelir. Yani şair veya yazar eserinde, türü ne olursa olsun (şiir, hikâye, roman, tiyatro), doğrudan doğruya kendini, yakın çevresini, mensubu bulunduğu toplumu veya bütün …",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Kitabın kendi anlatımında uzun cümle; bilişsel yük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 29,
+   "paragraf": 13,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Türk Dil Kurumunun son yıllarda çalışmalarını bilişim uygulamaları ile kullanıma sunması, sanal ortamda Türkçenin başvuru kaynaklarının artmasını sağlamıştır. Türk Dil Kurumunun 2002 yılında başlattığı bu uygulama ile Güncel Türkçe Sözlük’ten sonra Kişi Adları Sözlüğü, Bilim ve Sanat Terimleri Ana Sözlüğü, …",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Kitabın kendi anlatımında uzun cümle; bilişsel yük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 75,
+   "paragraf": 2,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Cumhuriyet Dönemi saf şiir anlayışının, 1923-1960 arası toplumcu eğilimleri yansıtan şiir anlayışının, Millî Edebiyat anlayışını yansıtan şiirlerin, Garip akımının, İkinci Yeni şiir anlayışının, dinî değerlerle geleneğe duyarlığı ve metafizik anlayışı öne çıkaran modern şiirin, 1960 sonrası toplumcu eğilimleri yansıtan şiirin, …",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Kitabın kendi anlatımında uzun cümle; bilişsel yük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 79,
+   "paragraf": 4,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Yukarıdaki metinlerde Anadolu insanının duygularını, konukseverliğini, samimiyetini, sevgisini konuklarına ikram ettiği acı kahveyle, renklerle, dokuduğu kilimlerle göstermesini ait olduğu kültürün bir gereği veya metinlerde de ifade edildiği gibi “sessizliğinin içindeki sesi” gibi düşünebilirsiniz. Buna göre ◘Bazı şairlerin de Mavi, Maviydi …",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Kitabın kendi anlatımında uzun cümle; bilişsel yük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 89,
+   "paragraf": 6,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "hey mübarek mübarek er meydanı bu meydandır cümle âlem birikmiş işte davullu zurnalı herbiri bir özge diyarda baş pehlivandır yiğitler gelir güreş tutmağa göğsü armalı boyları yıldız döker omuzları çifte burmalı hoy senin pehlivan dediğin şahan olup da uçandır rüzgâr …",
+   "karar": "olası yanlış alarm",
+   "grup": "alinti",
+   "gerekce": "Noktalamasız şiir; tek «cümle» sanılmış",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 90,
+   "paragraf": 5,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Cumhuriyet Dönemi’nde Mavi dergisinde yazdığı şiir ve yazılarla Mavi hareketinin içinde yer alan Attilâ İlhan, bu hareketin içerisinde toplumsal gerçekçi fikirleriyle ön plana çıkmıştır. /cazgır/ pehlivanları yazmak da nereden aklıma geldi? bir kere tabii güreşin yoksul anadolu halkının ilgi duyduğu …",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Kitabın kendi anlatımında uzun cümle; bilişsel yük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 141,
+   "paragraf": 7,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Ünitede incelenen romanlardan biri üzerine tanıtma-değerlendirme yazısı yazmayı öğreneceksiniz. Okuyup beğendiğiniz bir roman hakkındaki düşüncelerinizi hazırlıksız konuşma biçiminde sunmayı öğreneceksiniz. Sanatçının edebî kişiliğini, varlığını ortaya koyan özgün ifadeleri veya döneme özgü imla ve noktalama kurallarını olduğu gibi yansıtmak amacıyla ünite …",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Kitabın kendi anlatımında uzun cümle; bilişsel yük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 142,
+   "paragraf": 16,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Her zaman serin gönlünü duyduğum köşkün harem kapısından girince, ötesi berisi aşınmış hasır döşeli alçarak tavanlı alt kat sofası, açılmış kollara benzeyen çifte, basık merdivenlerle kolayca çıkılıveren üst katı, insana, ilk görünüşte, biraz boşluk ve yalnızlık hissi verirdi. Bu, geniş …",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Edebî alıntıdaki uzun cümle; kitap hatası değil, metnin özgün üslubu olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 144,
+   "paragraf": 3,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Yağan yağmurlar köşkte gülünç bir facia halini alıyordu. Biraz sürünce üst katın hemen bütün tavanları birçok yerlerinden akıyor, bütün delikler damlamaya başladığı zaman köşk gûya birçok gözlerle ağlıyor gibi oluyordu. Üst katın büyük sofasında ve odalarında damlayan yağmur sularını toplamak …",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Edebî alıntıdaki uzun cümle; kitap hatası değil, metnin özgün üslubu olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 151,
+   "paragraf": 4,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Yaşar Kemal Cumhuriyet Dönemi’nin toplumcu gerçekçi yazarlarından biridir. Yazar, olay örgüsü içindeki kahramanların çiziminde Meryemce kişisinde de görüldüğü gibi oldukça başarılıdır. Yaşadıklarını, tanık olduklarını, gözlemlerini; toprakla bütünleşmiş insanların korkularını, özlemlerini, mevsimlere ve doğa koşullarına bağımlılığını halk edebiyatının birikimlerinden yararlanarak anlatır.",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Edebî alıntıdaki uzun cümle; kitap hatası değil, metnin özgün üslubu olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 185,
+   "paragraf": 10,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Yazdığınız radyo tiyatrosunu bilişim teknolojilerini kullanarak seslendirmeyi ve bu seslendirmeyi sunmayı öğreneceksiniz. ▶Bu bölümde bir radyo tiyatrosu dinleyebilmek amacıyla hazırlık yapınız. Sanatçının edebî kişiliğini, varlığını ortaya koyan özgün ifadeleri veya döneme özgü imla ve noktalama kurallarını olduğu gibi yansıtmak amacıyla …",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Kitabın kendi anlatımında uzun cümle; bilişsel yük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 186,
+   "paragraf": 5,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Cumhuriyet Dönemi’nin önemli tiyatro yazarlarından biri olan Orhan Asena, tarihî konuları ele alan tiyatrolar için “Tiyatro tarihten yararlanır, tarihi kullanır, ama tarihe teslim olmaz, kendini bağlamaz.” ifadelerini kullanır. Tiyatro yazarlarının sadece seyircisine karşı sorumlu olduğu anlayışını benimseyen Orhan Asena gerçeklerin …",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Edebî alıntıdaki uzun cümle; kitap hatası değil, metnin özgün üslubu olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 222,
+   "paragraf": 1,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "direcek şeylerden konuşayım, deyişime bir çekidüzen vereyim” dersiniz, içinizde gerçekten bir cevher varsa siz de birtakım hakikatler bulur, samimiliğe erersiniz. uluorta (ulu orta) : Herkesin içinde aleni bir biçimde, çekinmeksizin. yarenlik (yârenlik) : Ahbapça, dostça konuşma, söyleşme, sohbet. yermek: Birinin …",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Edebî alıntıdaki uzun cümle; kitap hatası değil, metnin özgün üslubu olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 229,
+   "paragraf": 2,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Ankara veya İstanbul’da – kurulacak bir edebiyat müzesi, bu memleketin sanat ve edebiyat alanında büyük işler görmüş olanlarını yeni yetişenlerimize tanıtacak, onlara bu yazarların gerçekte ölmediğini, ulusça anılmaya değer, vazgeçilmez bir varlık olduğunu anlatacaktır. Metinde Geçen Bazı Kelime ve Kelime …",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Edebî alıntıdaki uzun cümle; kitap hatası değil, metnin özgün üslubu olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 239,
+   "paragraf": 2,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "Cumhuriyet Dönemi Türk edebiyatında, İslamiyet’in kabulünden önceki Türk edebiyatında ve İslamiyet etkisinde gelişen Türk edebiyatında söylev türünün özelliklerini, söylev türünün dünya edebiyatındaki ilk ve önemli örneklerini öğreneceksiniz. ◘Dil bilgisi bölümünde metinler üzerinde paragrafta anlam, imla ve noktalama ile ilgili çalışmalar …",
+   "karar": "belirsiz",
+   "grup": null,
+   "gerekce": "Edebî alıntıdaki uzun cümle; kitap hatası değil, metnin özgün üslubu olabilir",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 262,
+   "paragraf": 3,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "O olay: Hikâye, roman, masal gibi edebiyat ürünlerinde konuyu geliştiren, boyutlandırıp konunun akışını sağlayan olguların tümü. olay örgüsü: Konuyu oluşturan olaylar dizisinin birbiri ile bağlantısına verilen isim. oyun: Sahnede oynanmak üzere yazılmış yapıt. Ö öğretici metin: Öğretme, bilgilendirme amacıyla yazılan …",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Kitabın kendi anlatımında uzun cümle; bilişsel yük",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 263,
+   "paragraf": 3,
+   "tur": "sinif_ustu",
+   "sorunlu_metin": "U uyak (kafiye): Şiirde iki veya daha çok dize arasındaki farklı anlam ve görevdeki seslerin, kelimelerin benzerliği. Ü üç birlik kuralı: Klasik oyunların özelliği olan yer, zaman ve olay birliğini getiren kuram. üslup: Her yazarın, her hatibin fikrini, duygularını anlatmak …",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "Kitabın kendi anlatımında uzun cümle; bilişsel yük",
+   "durum": "geliştirici kontrolü bekliyor"
+  }
+ ],
+ "ingilizce9": [
+  {
+   "sayfa": 9,
+   "paragraf": 21,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "short",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "Fonetik simge listesi / dil tanıma sınırı (Türkçe sanılmış)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 9,
+   "paragraf": 21,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "vowels",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "Fonetik simge listesi / dil tanıma sınırı (Türkçe sanılmış)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 9,
+   "paragraf": 21,
+   "tur": "bilinmeyen_kelime",
+   "sorunlu_metin": "aeı",
+   "karar": "olası yanlış alarm",
+   "grup": "yabanci",
+   "gerekce": "Fonetik simge listesi / dil tanıma sınırı (Türkçe sanılmış)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 13,
+   "paragraf": 40,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "owoa",
+   "karar": "olası gerçek hata",
+   "grup": null,
+   "gerekce": "«o, oe, owoa, ou»: «ow, oa» olmalı; basılı sayfada da yanlış (görüntüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 14,
+   "paragraf": 52,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "filmshowing",
+   "karar": "olası yanlış alarm",
+   "grup": "cikarim",
+   "gerekce": "Satır sonunda tireyle bölünen «yes-no», «film-showing», «well-presentation» birleşmiş (görüntüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 18,
+   "paragraf": 4,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "smartphones",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 19,
+   "paragraf": 9,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "smartphones",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 29,
+   "paragraf": 21,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "vlogger",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 30,
+   "paragraf": 5,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "vlogger",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 35,
+   "paragraf": 5,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "cyberthreats",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 35,
+   "paragraf": 5,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "technoparks",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 35,
+   "paragraf": 20,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "technoparks",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 46,
+   "paragraf": 10,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "chool",
+   "karar": "olası yanlış alarm",
+   "grup": "cikarim",
+   "gerekce": "Büyük boy «S» başlangıç harfi ayrı glif olduğu için «School» → «chool» (görüntüyle doğrulandı; alıştırma ayrıca hata bulma)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 47,
+   "paragraf": 4,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "manga",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 56,
+   "paragraf": 13,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "jewellery",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 63,
+   "paragraf": 2,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "statesperson",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 63,
+   "paragraf": 4,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "statespersons",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 99,
+   "paragraf": 18,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "mooncakes",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 101,
+   "paragraf": 11,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "flatbread",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 102,
+   "paragraf": 26,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "yesno",
+   "karar": "olası yanlış alarm",
+   "grup": "cikarim",
+   "gerekce": "Satır sonunda tireyle bölünen «yes-no», «film-showing», «well-presentation» birleşmiş (görüntüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 112,
+   "paragraf": 13,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "kilometres",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 115,
+   "paragraf": 17,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "eremita",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 115,
+   "paragraf": 18,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "eremita",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 115,
+   "paragraf": 18,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "unfeathered",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 118,
+   "paragraf": 7,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "biodiverse",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 127,
+   "paragraf": 24,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "immersive",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 134,
+   "paragraf": 4,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "marvellous",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 148,
+   "paragraf": 17,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "wellpresentation",
+   "karar": "olası yanlış alarm",
+   "grup": "cikarim",
+   "gerekce": "Satır sonunda tireyle bölünen «yes-no», «film-showing», «well-presentation» birleşmiş (görüntüyle doğrulandı)",
+   "durum": "geliştirici kontrolü bekliyor"
+  },
+  {
+   "sayfa": 159,
+   "paragraf": 6,
+   "tur": "ingilizce_yazim",
+   "sorunlu_metin": "kung",
+   "karar": "olası yanlış alarm",
+   "grup": "ingilizce",
+   "gerekce": "Geçerli İngilizce sözcük, bileşik ya da Latince ad (sözlükte yok)",
+   "durum": "geliştirici kontrolü bekliyor"
+  }
+ ]
+}

@@ -367,8 +367,73 @@ def _uyarilari_yaz(uyarilar: list[str]) -> None:
         print(f"  ... ve {len(uyarilar) - 10} uyarı daha (JSON dosyasında)")
 
 
+def sayfa_listesi(metin: list[str]) -> list[int]:
+    """["5", "10-12", "40,41"] -> [5, 10, 11, 12, 40, 41] (sıralı, yinelenmeyen)."""
+    sayfalar: set[int] = set()
+    for parca in ",".join(metin).replace(" ", ",").split(","):
+        if not parca:
+            continue
+        if "-" in parca:
+            bas, son = parca.split("-", 1)
+            sayfalar.update(range(int(bas), int(son) + 1))
+        else:
+            sayfalar.add(int(parca))
+    return sorted(sayfalar)
+
+
+def sayfa_bulgulari(argumanlar: list[str]) -> int:
+    """Verilen sayfalardaki BÜTÜN bulguları (gizliler dahil) görünür/gizli işaretiyle listeler (kayıtlı analizden)."""
+    from . import panel
+
+    ayrac = argparse.ArgumentParser(
+        prog="dkds sayfa_bulgulari", description="DKDS – kayıtlı analizde verilen sayfalardaki bütün bulguları listeler "
+        "(gizliler dahil; her satırda görünür/gizli işareti).")
+    ayrac.add_argument("kitap", help="Kitap adı (cikti/<kitap>_bulgular.json), ör. kimya11")
+    ayrac.add_argument("sayfalar", nargs="+", help="Sayfa listesi: 5 10-12 40,41")
+    ayrac.add_argument("--cikti", type=Path, default=Path("cikti"), help="Sonuç klasörü (varsayılan: cikti)")
+    ayrac.add_argument("--json", action="store_true", help="Çıktıyı JSON olarak yaz")
+    arg = ayrac.parse_args(argumanlar)
+    yol = arg.cikti / f"{arg.kitap}_bulgular.json"
+    if not yol.exists():
+        print(f"Kayıtlı analiz yok: {yol} (önce: python -m dkds on_hesapla veri/{arg.kitap}.pdf)", file=sys.stderr)
+        return 1
+    try:
+        sayfalar = sayfa_listesi(arg.sayfalar)
+    except ValueError:
+        print("Sayfa listesi geçersiz; örnek: 5 10-12 40,41", file=sys.stderr)
+        return 1
+    kayit = panel.kayit_yukle(yol)
+    secilen = [b for b in kayit["bulgular"] if b["sayfa"] in set(sayfalar)]
+    secilen.sort(key=lambda b: (b["sayfa"], b["paragraf"]))
+    satirlar = [{"sayfa": b["sayfa"], "paragraf": b["paragraf"], "gorunur": panel.varsayilan_gorunur_mu(b),
+                 "kriter": b["kriter"], "tur": b["tur"], "katman": panel.KATMAN_KISA.get(panel.katman(b), ""),
+                 "guven": round(b["guven"], 2), "sorunlu_metin": b["sorunlu_metin"], "aciklama": b["aciklama"],
+                 "oneri": b.get("oneri") or ""} for b in secilen]
+    if arg.json:
+        print(json.dumps(satirlar, ensure_ascii=False, indent=1))
+        return 0
+    gorunur = sum(1 for s in satirlar if s["gorunur"])
+    print(f"{arg.kitap}: {len(sayfalar)} sayfa istendi; {len(satirlar)} bulgu ({gorunur} görünür, {len(satirlar) - gorunur} gizli)")
+    bulunan = {s["sayfa"] for s in satirlar}
+    for sayfa in sayfalar:
+        if sayfa not in bulunan:
+            print(f"\n[sayfa {sayfa}] bulgu yok")
+    onceki = None
+    for s in satirlar:
+        if s["sayfa"] != onceki:
+            print(f"\n[sayfa {s['sayfa']}]")
+            onceki = s["sayfa"]
+        katman = f" [{s['katman']}]" if s["katman"] else ""
+        oneri = f" -> öneri: {s['oneri']}" if s["oneri"] else ""
+        print(f"  {'GÖRÜNÜR' if s['gorunur'] else 'gizli  '} p{s['paragraf']} {s['kriter']}/{s['tur']}{katman} güven {s['guven']}: "
+              f"«{s['sorunlu_metin']}»{oneri}\n          {s['aciklama']}")
+    return 0
+
+
 def main() -> int:
     argumanlar = sys.argv[1:]
+    if argumanlar and argumanlar[0] == "sayfa_bulgulari":
+        return sayfa_bulgulari(argumanlar[1:])
     if argumanlar and argumanlar[0] == "analiz":
         return analiz(argumanlar[1:])
     if argumanlar and argumanlar[0] == "rapor":

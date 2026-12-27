@@ -17,6 +17,7 @@ from pathlib import Path
 from . import panel
 
 DOGRULAMA_DOSYASI = "dogrulama.json"
+KITAP_DOSYASI = "dogrulama_3kitap.json"  # «Kitap seç, bütün bulguları işaretle» modunun işaretleri
 TOHUM = 2026
 ORNEKLEM_BUYUKLUGU = 100
 GERCEK, YANLIS, EMIN_DEGIL = "gercek", "yanlis", "emin_degil"
@@ -80,8 +81,15 @@ def ornekle(kayitlar: dict[str, dict], toplam: int = ORNEKLEM_BUYUKLUGU, tohum: 
 # ------------------------------------------------------------------ kayıt
 
 
-def dosya_yolu(klasor: Path) -> Path:
-    return Path(klasor) / DOGRULAMA_DOSYASI
+def dosya_yolu(klasor: Path, ad: str = DOGRULAMA_DOSYASI) -> Path:
+    return Path(klasor) / ad
+
+
+def kitap_bulgulari(kitap: str, kayit: dict) -> list[dict]:
+    """Bir kitabın varsayılan süzgeçte görünen BÜTÜN bulguları (örneklemsiz), sayfa sırasıyla: [{"id", "kitap", "bulgu"}].
+    İşaretleri `KITAP_DOSYASI`nda tutulur (100'lük örneklemin işaretlerinden ayrı)."""
+    ogeler = gorunen_bulgular({kitap: kayit})
+    return sorted(ogeler.values(), key=lambda o: (o["bulgu"]["sayfa"], o["bulgu"]["paragraf"], o["id"]))
 
 
 def isaretleri_oku(yol: Path) -> dict[str, dict]:

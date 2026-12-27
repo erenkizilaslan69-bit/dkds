@@ -143,6 +143,18 @@ class KararliOrneklemTest(unittest.TestCase):
             self.assertEqual(dg.isaretleri_oku(yol)[ornek[3]["id"]]["karar"], "gercek")
 
 
+class KitapBulgulariTest(unittest.TestCase):
+    def test_gorunen_butun_bulgular_sayfa_sirasiyla(self):
+        kayit = {"bulgular": [bulgu(9), bulgu(2), bulgu(5, guven=0.3), bulgu(1, tur="cikarim_sorunu"), bulgu(4)]}
+        ogeler = dg.kitap_bulgulari("k", kayit)
+        self.assertEqual([o["bulgu"]["sayfa"] for o in ogeler], [2, 4, 9])  # gizliler (düşük güven, çıkarım) yok, örnekleme yok
+        self.assertEqual({o["kitap"] for o in ogeler}, {"k"})
+
+    def test_ayri_dosya_adi(self):
+        self.assertEqual(dg.dosya_yolu(Path("c"), dg.KITAP_DOSYASI).name, "dogrulama_3kitap.json")
+        self.assertEqual(dg.dosya_yolu(Path("c")).name, "dogrulama.json")
+
+
 class KatmanKesinligiTest(unittest.TestCase):
     def test_katman_ve_oneri_kesinligi(self):
         ornek = [{"id": str(i), "kitap": "k", "bulgu": bulgu(i, oneri="o" if i < 6 else None)} for i in range(14)]

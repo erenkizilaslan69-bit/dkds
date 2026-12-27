@@ -615,3 +615,21 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   eksik yer sabit tohumla tamamlanır; artık görünmeyen bulguların işaretleri dosyada durur, hesaba girmez, panel sayısını söyler.
   İşaret yazımı (`isaretle`) aynı bulgunun kararını günceller (üzerine yazar) ve `ornek` anahtarını korur. Kaydetme akışı
   `AppTest` ile uçtan uca denendi (yeniden işaretleme dosyaya yazılıyor).
+
+## Üç kitaplı karşılaştırma verisi (27.12.2026; kimya11 = K1, edebiyat12 = K2, ingilizce9 = K3; bizim yazılım = Y4)
+
+- **Dondurulmuş sürüm:** analiz kuralları 5ecef7f'te; bu çalışmada `dkds/analiz/`, `is_akisi.py`, `cikarim.py` değişmedi. Eklenenler: `python -m dkds
+  sayfa_bulgulari <kitap> <sayfa listesi> [--json]` (belirtilen sayfalardaki TÜM bulgular, gizliler dahil, GÖRÜNÜR/gizli işaretli; "5 10-12 40,41"),
+  Doğrulama sekmesinde «Kitap seç, bütün bulguları işaretle» modu (`dogrulama.kitap_bulgulari`; işaretler `cikti\dogrulama_3kitap.json`, 100'lük
+  örneklemin `dogrulama.json`'undan ayrı), `rapor/karsilastirma/arac/` (süre ölçümü `olcum_sure.py`, ön değerlendirme `on_degerlendirme.py`, üretim `uret.py`).
+- **Çıktılar** (`rapor/karsilastirma/`): `karsilastirma_verisi.md` (her şey), `bulgular_3kitap.xlsx` (kitap başına sayfa, tüm bulgular + ön değerlendirme),
+  `ozet_3kitap.xlsx`, `on_degerlendirme.json`, `ornek_sayfalar/` (kırmızı kutulu PNG), `ekran/` (panel görüntüleri). PDF'ler git'e girmez.
+- **Ölçüm (3 çalıştırma, ortalama):** K1 51,3 sn (333 s.), K2 60,9 sn (268 s.), K3 13,7 sn (162 s.; Türkçe analiz atlandığı için hızlı); tepe RAM
+  270 / 271 / 334 MB; bulgu sayıları çalıştırmalar arasında aynı. K1'in ilk toplu ölçümü birim testleriyle çakıştığı için temiz yeniden ölçüldü.
+- **Sayılar:** ham 979 / 561 / 29; varsayılan görünen 117 / 351 / 29; benzersiz (aynı metin+tür+sayfa) 105 / 335 / 27; (aynı sözcük kitapta bir kez) 94 / 306 / 25.
+  K3'ün %96,5'i (kelime) İngilizce, yalnızca İngilizce yazım çalışır (3 bilinmeyen kelime + 26 İngilizce yazım).
+- **Ön değerlendirme (geliştirici kontrolü bekliyor):** görünen 497 bulgunun hepsi okundu; 27'si basılı sayfa görüntüsüyle, kalanı bağlam cümlesi ve kuralla
+  değerlendirildi. Olası gerçek / yanlış alarm / belirsiz: K1 26/78/13, K2 18/315/18, K3 1/28/0. Yanlış alarm nedenleri: K1 terim/formül/kısaltma, K2 alıntı metin
+  (eski imla, Orhun yazıtı s.246-253) ve sözlükçe/boşluk doldurma biçimi, K3 geçerli İngilizce sözcük ve tireyle bölünmüş sözcüğün birleşmesi («yes-no» → yesno).
+  Düzeltme yapılmadı (kural değişikliği yasak; karar kullanıcıda).
+- **Gözlem:** panelde `cikti\` içindeki bu üç kitabın taze kayıtları ve kullanıcının eskiden yüklediği kayıtlar birlikte listelenir (14 kitap).
