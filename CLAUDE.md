@@ -653,7 +653,7 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   aday listesi; kural süzgeci (kelime metinde geçmeli, «doğrusu» farklı, ≤ 2 harf uzak, aynı ilk harf, yalnızca harf, ≥ 4 harf); iki cümlenin (özgün ↔
   düzeltilmiş) A/B karşılaştırması, iki sırayla da düzeltilmiş cümle seçilmeli (sıra yanlılığı). Tek cümleli «evet/hayır» doğrulaması işe yaramadı.
   Ölçümde istemdeki örnek cümle test cümlesiyle çakıştığı için örnek değiştirildi (örnek sızıntısı sonuçları şişiriyordu).
-- **Ölçüm** (`rapor/llm_olcum/olcum.py`, `ozet.py`, çıktı `sonuc.md/json`; `dogrulama.json` yalnızca okunur; 27.12.2026, işaretli 60 «bilinmeyen kelime»
+- **Ölçüm** (`rapor/llm_olcum/olcum.py`, `ozet.py`, çıktı `sonuc.md`, `sonuc_<model>.json`; `dogrulama.json` yalnızca okunur; 27.12.2026, işaretli 60 «bilinmeyen kelime»
   bulgusu o anki işaretlerle): (a) yapay zekânın «hata mı» kararı ↔ kullanıcı işareti: doğru %71 (42/59); gerçek hatanın 5/10'unu «hata» dedi, 5'ini
   terim/eski yazım saydı («öğretmlerimiz», «tabloyı»…); yanlış alarmların 37/49'unu eledi. «Hata değil» diyenleri gizleseydik kesinlik %17 → %29
   (5/17) olurdu ama gerçek hataların %50'si kaybolurdu: GİZLEME ÖNERİLMEZ, yalnızca görüş gösterilir. (b) Hatasız 30 paragrafta sahte hata: 0/30
@@ -661,3 +661,7 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   hatayla). (d) Süre: model yükleme ≈ 3 sn; Ay paragrafı ≈ 3 sn; paragraf başına ortalama 4,6 sn (ortanca 3,1; en uzun 15), kelime başına 3,4 sn.
   **Ay örneği («saplanmıştır» → «saptanmıştır») bulunamadı** (örnek sızıntısı giderilince; tek cümlede de bulunamıyor): 7B model bu tür anlam
   hatalarında güvenilir değil. Yanlış alarm ↔ duyarlılık dengesinde yanlış alarm tercih edildi.
+- **Model karşılaştırması (27.12.2026, aynı istem ve ölçüm; `rapor/llm_olcum/sonuc.md` sonunda, `DKDS_LLM_MODEL` ortam değişkeniyle; varsayılan
+  `qwen2.5:7b` değişmedi):** uyum / gerçek hata / elenen yanlış alarm / hatasız paragrafta sahte hata / geçerli kelimeli 20 hata / Ay: qwen2.5:7b %71 · 5/10 ·
+  37/49 · %0 · 4/20 · bulunamadı (3 sn); qwen2.5:14b %75 · 6/10 · 38/49 · %3 · 8/20 · bulundu (16 sn; kısmen CPU, soru başına 8-16 sn); gemma2:9b %81 ·
+  8/10 · 40/49 · %20 (sınır üstü) · 7/20 · bulunamadı. Tek koşu, küçük örneklem: farklar gürültü payı taşır.

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import time
 import urllib.error
@@ -19,7 +20,7 @@ import urllib.request
 from pathlib import Path
 
 ADRES = "http://localhost:11434"
-MODEL = "qwen2.5:7b"
+MODEL = os.environ.get("DKDS_LLM_MODEL") or "qwen2.5:7b"  # varsayılan qwen2.5:7b; ortam değişkeni yalnızca model karşılaştırma ölçümü içindir
 TOHUM = 2026
 ISTEK_ZAMAN_ASIMI = 120  # sn (ilk istekte model GPU'ya yüklenir)
 DURUM_ZAMAN_ASIMI = 2

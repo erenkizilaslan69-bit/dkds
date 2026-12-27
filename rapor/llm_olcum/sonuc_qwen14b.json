@@ -1,0 +1,1555 @@
+{
+ "isinma_sn": 13.946548799998709,
+ "ay": {
+  "sayfa": 35,
+  "metin": "Ay yüzeyinde çukurlar ve kraterler oldukça fazladır. Kraterlerle ilgili araştırma yapan bilim insanları, Ay Keşif Yörünge Aracı’nın çektiği Ay görüntüleri üzerinde bir çalışma yapmıştır. Bu çalışmada binlerce görüntü incelenerek görüntülerdeki kraterler sayılmıştır. Sonuç olarak da Ay’ın yüzeyinde son yedi yılda tam 222 yeni krater oluştuğu saplanmıştır.",
+  "hatalar": [
+   {
+    "kelime": "saplanmıştır",
+    "dogrusu": "saptanmıştır",
+    "neden": "kelime içinde harf yanlış"
+   }
+  ],
+  "sure_ilk": 16.290654200000063
+ },
+ "dogrulama": [
+  {
+   "kitap": "fen5",
+   "sayfa": 31,
+   "kelime": "hedeflenmektedi",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "hedeflendi",
+    "aciklama": "Cümlede 'hedeflenmektedi' ifadesi 'hedeflendi' olarak düzeltilebilir."
+   },
+   "sure": 8.262076499999239,
+   "baglam": "Projenin hayata geçmesi ile birlikte uzay ile ilgili daha birçok alanda başarı sağlanması hedeflenmektedi ."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 57,
+   "kelime": "kovalent",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Kovalent, kimya biliminde moleküllerin ve büküm yapılarının oluşturulmasında kullanılan bir terimdir."
+   },
+   "sure": 7.7297056000006705,
+   "baglam": "Bu moleküller monomer adı verilen küçük moleküler birimleri veya bunların kovalent bağlarla birbirlerine bağlanmasıyla oluşturduğu polimerleri içerir."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 137,
+   "kelime": "hiflerin",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Hifler, bitkilerde üreme sırasında rol alan hücrelerdir. Bu cümlede 'hiflerin' kelimesi doğrudur ve bir yazım hatası yoktur."
+   },
+   "sure": 9.119824899999003,
+   "baglam": "Eşeyli üreme ise üreme hücrelerinin, üreme yapılarının veya hiflerin birleşmesine bağlı olarak gerçekleşir."
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 64,
+   "kelime": "inerisi",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "İnerisi, Türkiye'de petrol raf inşaatı veya kurulması anlamında kullanılan bir terimdir."
+   },
+   "sure": 7.482562400000461,
+   "baglam": "1955 Türkiye'nin ilk petrol raf inerisi Batman Raf inerisi kuruldu."
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 44,
+   "kelime": "jpg",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "ozel_ad",
+    "ad": "özel ad",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "jpg uzantılı bir dosyanın adı, özel bir dosya adı olarak kabul edilir."
+   },
+   "sure": 7.1268159999999625,
+   "baglam": "Arkadaşın Hatice Ek: korebe.jpg"
+  },
+  {
+   "kitap": "matematik5",
+   "sayfa": 47,
+   "kelime": "öçüsü",
+   "oneri": "öcüsü",
+   "katman": "Önerili",
+   "kullanici": "gercek",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "ortakligi",
+    "aciklama": "Cümlede geçen 'öçüsü' kelimesi, matematiksel bağlamda 'ortakligi' kelimesiyle değiştirilmelidir."
+   },
+   "sure": 9.063074100000449,
+   "baglam": "İki doğrunun keşistiği noktada oluşan açıların öçüsü 90"
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 101,
+   "kelime": "tabloyı",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "gercek",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Tabloyu doldurmak, bir görev veya alışkanlık ifade eden geçerli bir Türkçe ifadedir."
+   },
+   "sure": 7.593554099999892,
+   "baglam": "Bunun için aşağıdaki tabloyı doldurunuz."
+  },
+  {
+   "kitap": "fen3",
+   "sayfa": 96,
+   "kelime": "sıralamalaya",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "gercek",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "sıralamaya",
+    "aciklama": "Kelime 'sıralamalaya' doğru yazım hali 'sıralamaya' olarak değiştirilmelidir."
+   },
+   "sure": 8.105050599999231,
+   "baglam": "Sorularını merakla sıralamalaya başlar: \"Her canlıdan fosil olur mu?"
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 160,
+   "kelime": "glikan",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Glikan, polisakkarit sınıfına ait bir bileşik ad ve bilim terimidir."
+   },
+   "sure": 7.490036500001224,
+   "baglam": "polisakkarit: Monosakkarit birimlerinin dallı ya da hat şeklinde birleşmesi ile oluşan nişasta, glikojen, glikan gibi yüksek molekül ağırlıklı karbohidrat sınıfı."
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 27,
+   "kelime": "mle",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "cümle",
+    "aciklama": "Cümlenin doğru yazımında 'cümle' yerine 'cümle' yazılmalıdır."
+   },
+   "sure": 7.980450699998983,
+   "baglam": "Metindeki anlamadığınız cümle ya da bölümleri uygun zamanda öğretmen veya arkadaşlarınıza sormak üzere işaretleyiniz."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 133,
+   "kelime": "liyka",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "ozel_ad",
+    "ad": "özel ad",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Liyka, burada bir yer adı olarak kullanıldığından özel ad kategorisine girer."
+   },
+   "sure": 7.182944199999838,
+   "baglam": "Bilimsel adı: Ophrys lycia (Opris liyka, Likya kaş orkidesi) Özellikleri: Likya Kaş orkidesi, sahip olduğu kloroplastlar sayesinde kendi besinini kendi üretir."
+  },
+  {
+   "kitap": "fen7",
+   "sayfa": 141,
+   "kelime": "müdehalede",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Müdehale kelimesi, tıbbi bir işlem veya tedavi anlamında kullanıldığından geçerli bir terimdir."
+   },
+   "sure": 8.18120529999942,
+   "baglam": "Göz, diş, soluk borusu, mesane taşı, fıtık, doğum, çene, burun, omurga ameliyatları başta olmak üzere birçok cerrahi müdehalede yenilikler yapmış ya da önermiştir."
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 127,
+   "kelime": "görmeliyiz",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Cümlede 'görmeliyiz' kelimesi bir eylem fiilidir ve cümledeki anlamı doğru ifade eder. Bu kelime Türkçe'de geçerli bir kelime ve cümle yapısına uygun olarak kullanılmıştır."
+   },
+   "sure": 10.760262000001603,
+   "baglam": "Merhamet duygusunu en kıymetli değerlerimizden biri olarak görmeliyiz çünkü merhamet, insanlığımızın temelini oluşturur ve dünyayı daha yaşanılır kılar."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 98,
+   "kelime": "sürdürülenilmesi",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "emin_degil",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "sürdürüleni",
+    "aciklama": "Kelime 'sürdürülenilmesi' doğru bir Türkçe kelime değildir. Doğrusu 'sürdürüleni' olarak yazılmalıdır."
+   },
+   "sure": 9.183333400000265,
+   "baglam": "Canlılarda yaşamın sürdürülenilmesi, hücre içindeki yapısal bileşenlerin düzenli ve uyumlu biçimde görev yapmasına bağlıdır."
+  },
+  {
+   "kitap": "fen7",
+   "sayfa": 127,
+   "kelime": "mücadaleye",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "gercek",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Mücadale kelimesi Türkçe'de geçerli bir terimdir ve bu bağlamda 'mücadele' anlamına gelir."
+   },
+   "sure": 8.136910400000488,
+   "baglam": "Her yıl 1-7 Mart tarihleri bağımlılıkla mücadaleye dikkat çekmek için Yeşilay Haftası olarak kutlanmaktadır."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 133,
+   "kelime": "smithii",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "ozel_ad",
+    "ad": "özel ad",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Methanobrevibacter smithii, bir türün bilimsel adıdır ve bu nedenle özel ad olarak sınıflandırılır."
+   },
+   "sure": 8.003332300000693,
+   "baglam": "Bilimsel adı: Methanobrevibacter smithii (Metanobırevibakter simiti) Özellikleri: İnsan bağırsağında yaşayan tek hücreli bir canlıdır."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 160,
+   "kelime": "stamenlerde",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Stamenler, tohumlu bitkilerde erkek üreme organıdır. Bu kelime bir biyoloji terimidir ve doğru yazılmıştır."
+   },
+   "sure": 8.532507600000827,
+   "baglam": "polen: Tohumlu bitkilerde üreme organı olan stamenlerde mayoz bölünmeyle meydana gelen erkek üreme hücreleri, çiçek tozu, mikrospor."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 39,
+   "kelime": "nesile",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Nesilden nesile, genetik özelliklerin veya özelliklerin bir nesilden diğerine aktarılmasıyla ilgili bir terimdir."
+   },
+   "sure": 8.498245300001145,
+   "baglam": "Genetik varyasyonlar genellikle kalıtsaldır ve nesilden nesile aktarılır."
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 23,
+   "kelime": "telpek",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Telpek, koyun postundan yapılan bir başlık türüdür ve bu cümlede doğru kullanılmıştır."
+   },
+   "sure": 7.445873699998629,
+   "baglam": "Ülkemdeki erkekler koyun postundan yapılan bir başlık olan telpek takarlar."
+  },
+  {
+   "kitap": "fen7",
+   "sayfa": 63,
+   "kelime": "nivtın",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "yabanci",
+    "ad": "yabancı kelime",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Kelime, İngilizce 'newton' kelimesinin Türkçe karşılığı olarak kullanılmıştır."
+   },
+   "sure": 7.311048399998981,
+   "baglam": "Cisme uygulanan kuvvet birimi newton [nivtın (N)], cismin yer değiştirme birimi metre (m) olarak alınırsa iş birimi “joule” (jul) olarak tanımlanır."
+  },
+  {
+   "kitap": "fen7",
+   "sayfa": 71,
+   "kelime": "pılmıştır",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "yapılmıştır",
+    "aciklama": "Cümlede 'pılmıştır' yerine 'yapılmıştır' yazılması gerekir."
+   },
+   "sure": 7.723789800000304,
+   "baglam": "( ) Cisim, uygulanan kuvvet doğrultusunda yer değiştiriyorsa fiziksel anlamda iş ya- pılmıştır."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 110,
+   "kelime": "dengesibaşka",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "dengesiz",
+    "aciklama": "Kelime 'dengesibaşka' doğru bir Türkçe kelime değildir. Doğru ifade 'dengesiz' olacaktır."
+   },
+   "sure": 8.46399510000083,
+   "baglam": "Bu sayede hücre iç ortamının dengesibaşka bir deyişle homeostazi, korunur."
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 23,
+   "kelime": "nakışı",
+   "oneri": "nakısı",
+   "katman": "Önerili",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Nakış kelime anlamı olarak, el işçiliğiyle yapılan süslemeli işçilik veya desen anlamına gelir. Bu bağlamda 'nakışı' doğru bir kullanım."
+   },
+   "sure": 8.97084519999953,
+   "baglam": "Keten kumaştan yapılan lefkara nakışı geleneksel el sanatımızdır."
+  },
+  {
+   "kitap": "matematik5",
+   "sayfa": 46,
+   "kelime": "karşılatırarak",
+   "oneri": "karşılaştırarak",
+   "katman": "Önerili",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "karşılaştırarak",
+    "aciklama": "Kelime 'karşılaştırarak' olarak yazılmalıdır."
+   },
+   "sure": 6.6986091999988275,
+   "baglam": "Daha sonra tahminlerinizle karşılatırarak aşağıdaki tabloyu doldurunuz."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 65,
+   "kelime": "holoenzimdir",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Holoenzim, biyolojide enzimlerin aktif hali olarak kullanılan bir terimdir."
+   },
+   "sure": 7.576273200000287,
+   "baglam": "Enzimlerin yardımcı yapılar içermeyen ve sadece proteinden oluşan kısmı apoenzim, yardımcı bileşenlerle aktif forma dönüşen bileşik yapı ise holoenzimdir (Görsel 1.51)."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 82,
+   "kelime": "ttabloya",
+   "oneri": "tabloya",
+   "katman": "Önerili",
+   "kullanici": "gercek",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "tabloya",
+    "aciklama": "Kelime 'ttabloya' yerine 'tabloya' yazılmalıdır."
+   },
+   "sure": 7.245208899999852,
+   "baglam": "Yapacağınız deneyde bağımlı, bağımsız ve kontrol değişkenlerini belirleyerek aşağıdaki ttabloya yazınız."
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 79,
+   "kelime": "öğretmlerimiz",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "gercek",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "öğretmenlerimiz",
+    "aciklama": "Kelime 'öğretmenlerimiz' olarak yazılmalıdır."
+   },
+   "sure": 6.933839999999691,
+   "baglam": "Diğer arkadaşlarımız ve öğretmlerimiz de arkadaşımızın fikrine katıldılar."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 160,
+   "kelime": "mayoz",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Mayoz, biyolojide erkek üreme hücrelerinin oluşumunu tanımlayan bir terimdir."
+   },
+   "sure": 7.6038511999995535,
+   "baglam": "polen: Tohumlu bitkilerde üreme organı olan stamenlerde mayoz bölünmeyle meydana gelen erkek üreme hücreleri, çiçek tozu, mikrospor."
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 41,
+   "kelime": "gov",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "ozel_ad",
+    "ad": "özel ad",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "gov, genellikle bir web sitesinin uzantısı olarak kullanılır ve özel bir ad olarak kabul edilir."
+   },
+   "sure": 7.4038032999997085,
+   "baglam": "Geçen hafta, www eba gov tr adresindeki etkinlikleri sınıfta hep birlikte tamamladık."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 115,
+   "kelime": "konsntrasyonda",
+   "oneri": "konsantrasyonda",
+   "katman": "Önerili",
+   "kullanici": "gercek",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "konsantrasyonda",
+    "aciklama": "Kelime 'konsantrasyonda' olarak yazılmalıdır. 'konsntrasyonda' yazım hatasıdır."
+   },
+   "sure": 8.582157000000734,
+   "baglam": "Moleküllerin yoğun konsantrasyonda bulundukları ortamdan düşük konsntrasyonda bulundukları ortama enerji harcamaksızın gerçekleştirdiği geçiş basit difüzyon (yayılma) olarak tanımlanır."
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 102,
+   "kelime": "rel",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "",
+    "aciklama": "Cümlenin bu kısmı bir yazım hatası olarak algılandı çünkü 'rel' kelimesi burada kullanımdan anlaşılamıyor. Ancak, verilen cümle bağlamında 'rel' kelimesinin bir anlamı yok gibi görünüyor. Cümlenin doğru bir Türkçe cümle olmadığına dikkat çekmek gerekir."
+   },
+   "sure": 12.795728000000963,
+   "baglam": "UNESCO, kültürel mirası somut olan ve olmayan olarak sınıflandırmaktadır."
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 41,
+   "kelime": "ayatori",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "ozel_ad",
+    "ad": "özel ad",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Ayatori, bir oyun veya oyuncak türü için kullanılan özel bir isimdir."
+   },
+   "sure": 6.731546200000594,
+   "baglam": "Kedi beşiği, ayatori ya da ip oyunu..."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 129,
+   "kelime": "turkika",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "Termopsis turcica",
+    "aciklama": "Kelime 'Termopsis turcica' olarak yazılmalıdır, 'turkika' yanlış bir yazım."
+   },
+   "sure": 7.887957899998582,
+   "baglam": "ç) Liquidambar orientalis (Likidambar oryentalis, d) Thermopsis turcica (Termopsis turkika, Eber sarısı)"
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 131,
+   "kelime": "kromozomal",
+   "oneri": "kromozoma",
+   "katman": "Önerili",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Kromozomal, biyoloji terimi olarak geçerli bir kelime."
+   },
+   "sure": 6.903420999999071,
+   "baglam": "Neredeyse tamamı dayanıklı bir hücre duvarına sahip bu canlılarda genetik materyal olarak halkasal yapıda büyük ve tek bir kromozomal DNA bulunur (Görsel 2.29)."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 79,
+   "kelime": "kaburmasını",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "gercek",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "kaburu",
+    "aciklama": "Kelime 'kaburun' yerine 'kaburu' olarak yazılmalıdır."
+   },
+   "sure": 7.375137999999424,
+   "baglam": "Reaksiyon durmaz ama hamurun kaburmasını engelleyecek kadar yavaşlar."
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 80,
+   "kelime": "bebekti",
+   "oneri": "bebeğti",
+   "katman": "Önerili",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "",
+    "aciklama": "Cümlede 'bebekti' yerine 'bebekti' doğru yazım kullanılmış olmalıdır."
+   },
+   "sure": 7.900757199999134,
+   "baglam": "Nevreste daha bebekti bizim gözümüzde."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 138,
+   "kelime": "knidosit",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Knidosit, biyolojideki bir terimdir ve canlıların savunma ve av yakalamada görev yapan özel hücrelerini ifade eder."
+   },
+   "sure": 8.70722559999922,
+   "baglam": "Genellikle koloni hâlinde yaşayan bu canlıların en belirgin özellikleri savunma ve av yakalamada görev yapan knidosit hücrelere sahip olmalarıdır."
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 97,
+   "kelime": "bulmalıyız",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Bu bir geçerli Türkçe kelime ve cümlede doğru kullanılmış."
+   },
+   "sure": 6.389042999999219,
+   "baglam": "Kitap, dergi ve görsel kaynaklar bulmalıyız."
+  },
+  {
+   "kitap": "fen7",
+   "sayfa": 120,
+   "kelime": "tutmalısınız",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "",
+    "aciklama": "Cümlede 'tutmalısınız' yerine 'tutmalısınız' doğru yazım kullanılmış olmalıdır."
+   },
+   "sure": 8.398365499999272,
+   "baglam": "• Göğüs kafesiniz yerine diyaframınızı hareket ettirmelisiniz. • Burnunuzdan nefes alırken akciğerlerinizin hava ile dolması için karnınızı şişirmelisiniz. • 3-4 saniye nefesinizi tutmalısınız. • Nefesinizi verirken karnınızı yavaş yavaş içe doğru çekmelisiniz. • Nefes vermeyi genellikle nefes almaktan daha yavaş yapmalısınız."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 72,
+   "kelime": "askorbik",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Askorbat asit, biyokimya ve tıpta kullanılan bir bilim terimidir."
+   },
+   "sure": 7.204262000001108,
+   "baglam": "C vitamini, askorbik asit olarak da bilinen ve suda çözünen kuvvetli bir antioksidan moleküldür."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 66,
+   "kelime": "kimotripsin",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Kimotripsin, bir enzim türüdür ve bilim terimi olarak geçerli bir kelime."
+   },
+   "sure": 7.464801500000249,
+   "baglam": "Enzimler, hücre içinde üretilir ve çoğunlukla hücre içi faaliyetlerde kullanılır ancak pepsin, kimotripsin gibi bazı enzimler üretildikleri hücrelerin dışına salgılanabilir ve hücre dışında da çalışabilir."
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 25,
+   "kelime": "tarabulus",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "ozel_ad",
+    "ad": "özel ad",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Tarabulus, Libya'nın eski başkenti olan Trablus şehrinin adı veya bu şehirle ilgili özel bir bağlamda kullanılan bir terimdir."
+   },
+   "sure": 8.713990399999602,
+   "baglam": "Bu kuşağa halk dilinde tarabulus kuşağı denmektedir."
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 104,
+   "kelime": "bağlılıktı",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Bağlılıktı, bir özne belirtecinin ardından kullanılan bir özne ifadesidir ve cümlede doğru kullanılmıştır."
+   },
+   "sure": 8.051366699999562,
+   "baglam": "Gerek Millî Mücadele sırasında yaşanan büyük zaferlerin, gerekse bağımsızlığın kazanılmasının ardından ekonomide ve sosyal hayatta kat edilen ilerlemelerin temel kaynağı Atamızın vatanına duyduğu derin sevgi ve milletine karşı hissettiği güçlü bağlılıktı."
+  },
+  {
+   "kitap": "fen5",
+   "sayfa": 144,
+   "kelime": "dilbasar",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Dilbасsar, hekimlerin dili bastırmak için kullandıkları araç için kullanılan bir terimdir."
+   },
+   "sure": 7.76994729999933,
+   "baglam": "A-B-C-Ç abeslang: Hekimlerin boğazı görebilmek için dili bastırdıkları araç; dilbasar. âlim: İlim sahibi kişi. astronomi: Gök cisimlerinin konumlarını, hareketlerini inceleyen bilim, gök bilimi. ataş: Kâğıtları birbirine tutturmak için kullanılan, telden yapılmış araç; tutturgaç. cila: Parlatmak için kullanılan madde."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 129,
+   "kelime": "burutiya",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "ozel_ad",
+    "ad": "özel ad",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Pinus burutiya, Kızılçam ağaç türünün bilimsel adıdır."
+   },
+   "sure": 6.995465500000137,
+   "baglam": "b) Pinus brutia (Pinus burutiya, Kızılçam)"
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 108,
+   "kelime": "ksantofil",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Ksantofil, bitkilerde bulunan bir karotenoid pigmentidir."
+   },
+   "sure": 6.836805699998877,
+   "baglam": "Kromoplastlar; bitki hücrelerinde yüksek miktarda ksantofil, beta-karoten, lutein, likopen gibi karotenoid pigmentleri içeren plastit türüdür."
+  },
+  {
+   "kitap": "fen5",
+   "sayfa": 97,
+   "kelime": "elmaaa",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "elma",
+    "aciklama": "Cümlenin doğru hali 'sulu elma' olarak yazılmalıdır."
+   },
+   "sure": 7.133938200000557,
+   "baglam": "sulu elmaaa!\" diye seslenerek sınıfa giriverince herkes hem şaşırdı hem de çok güldü."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 104,
+   "kelime": "porlar",
+   "oneri": "borlar",
+   "katman": "Önerili",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Porlar, hücre zarındaki özel geçitlerdir ve protein, RNA ve iyonların hücrenin iç ve dış ortam arasında geçişini sağlar."
+   },
+   "sure": 8.473211900000024,
+   "baglam": "Sitoplazmada sentezlenmiş proteinler, DNA ve RNA sentezinde görevli enzimler ve küçük iyonlar; bu porlar aracılığıyla çekirdeğin içine geçerken çekirdekte sentezlenen bazı RNA molekülleri de sitoplazmaya geçer."
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 59,
+   "kelime": "şırıldır",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Şırıldır, bir水流下方缺少了中文内容，看起来您需要的是关于土耳其语句子中特定词汇的分类信息。根据提供的句子和词汇，"
+   },
+   "sure": 8.473988300000201,
+   "baglam": "Havuzda su şırıl şırıldır."
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 102,
+   "kelime": "ltu",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "yazim_hatasi",
+    "ad": "yazım hatası",
+    "hata_mi": true,
+    "dogrusu": "kültürel",
+    "aciklama": "Kelime 'ltu' yerine 'kültürel' yazılmalıdır."
+   },
+   "sure": 7.2603424999997515,
+   "baglam": "UNESCO, kültürel mirası somut olan ve olmayan olarak sınıflandırmaktadır."
+  },
+  {
+   "kitap": "fen7",
+   "sayfa": 139,
+   "kelime": "durmalısınız",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Kelime 'durmalısınız' doğru bir Türkçe ifadedir ve cümle bağlamında da doğru kullanılmıştır."
+   },
+   "sure": 7.393636500000866,
+   "baglam": "( ) Aşırı protein alımından uzak durmalısınız."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 170,
+   "kelime": "osteomalazi",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Osteomalazi, kalsiyum ve vitamin D yetersizliğinden dolayı kemiklerde meydana gelen bir hastalıktır."
+   },
+   "sure": 8.300810200000342,
+   "baglam": "Kalsiyum ve D vitamininin yetersizliğinde çocuklarda raşitizm, yetişkin kadınlarda osteomalazi ve yaşlılarda osteoporoz görülmesi"
+  },
+  {
+   "kitap": "matematik5",
+   "sayfa": 142,
+   "kelime": "çarçube",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Çarçube, Türkçede geçerli bir kelime ve genellikle bir tür hayvanı ifade eder."
+   },
+   "sure": 7.8997636000003695,
+   "baglam": "“çarçube” sözcüğüne dayanmaktadır."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 138,
+   "kelime": "parazitik",
+   "oneri": "parazitlik",
+   "katman": "Önerili",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Parazitik, biyolojide canlıların bir başka canlı üzerinde ya da üzerinde yaşayan ya da beslenen durumu ifade eden geçerli bir terimdir."
+   },
+   "sure": 8.858415599999717,
+   "baglam": "Solucanlar; tek bir şubede ele alınmamakla birlikte toprakta, sucul ortamlarda, organik malzemelerde hatta canlı organizmaların içinde parazitik olarak yaşayabilen yumuşak ve segmentli ya da segmentsiz vücut yapısına sahip canlılardır (Görsel 2.40)."
+  },
+  {
+   "kitap": "matematik5",
+   "sayfa": 113,
+   "kelime": "uygularak",
+   "oneri": "uyularak",
+   "katman": "Önerili",
+   "kullanici": "gercek",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Kelime 'uygularak' cümle bağlamında doğru kullanılmıştır ve bir yazım hatası yoktur."
+   },
+   "sure": 7.45072909999908,
+   "baglam": "Ahmet, yıl boyunca her ay en az 2500 TL para biriktirdiğine göre kasım ayında en fazla kaç TL para biriktirdiğini problem çözme adımlarını uygularak bulunuz."
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 131,
+   "kelime": "otlakmaktı",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "gercek",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Otlakmak kelimesi Türkçe'de geçerli bir fiil ve doğrudur."
+   },
+   "sure": 7.005191000000195,
+   "baglam": "Köydeki günlerimde belki de en çok özlem duyduğum şey doğada koyunlarımızı otlakmaktı."
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 35,
+   "kelime": "amiralbattıyı",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Amiralbattı, zekâ oyunlarından biridir ve doğru bir Türkçe ifadedir."
+   },
+   "sure": 7.273282000000108,
+   "baglam": "Yapılan bir anketle okulumuzdaki öğrencilerin sokak oyunlarından saklambaç, körebe, birdirbir ve sekseği çok severken zekâ oyunlarından mangala, dokuztaş ve amiralbattıyı tercih ettikleri belirlendi."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 102,
+   "kelime": "taşınımına",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Taşınım, hücrelerdeki maddenin birbirine veya dışarıya geçişini ifade eden bir biyoloji terimi."
+   },
+   "sure": 8.446702799999912,
+   "baglam": "Hücre içinde madde taşınımına imkân sağlar ve hücresel yapıların hücre içindeki konumunu sabitler."
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 28,
+   "kelime": "köri",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "ozel_ad",
+    "ad": "özel ad",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Köri, Almanya'da özel bir sos türünü ifade eden özel bir ad."
+   },
+   "sure": 7.062491700000464,
+   "baglam": "Almanya'da fast food (fest fut) olarak anılan ve hazır yiyecek kategorisinde bulunan döner, ülkenin meşhur köri soslu sosisi currywurstü (körivörst) geride bırakarak en popüler yemek hâline geldi."
+  },
+  {
+   "kitap": "biyoloji9",
+   "sayfa": 36,
+   "kelime": "katabolik",
+   "oneri": null,
+   "katman": "İnceleme",
+   "kullanici": "yanlis",
+   "llm": {
+    "sinif": "gecerli_terim",
+    "ad": "geçerli terim",
+    "hata_mi": false,
+    "dogrusu": "",
+    "aciklama": "Katabolik, biyolojide proteinlerin ve glikozun parçalanmasıyla enerji üretilmesi gibi süreçleri ifade eden bir bilim terimidir."
+   },
+   "sure": 9.318112700000711,
+   "baglam": "Hücrelerde proteinlerin sindirimiyle amino asitlerin oluşturulması ve glikozun enerji üretimi için parçalanması katabolik reaksiyonlara örnektir."
+  }
+ ],
+ "hatasiz": [
+  {
+   "kitap": "fen5",
+   "sayfa": 26,
+   "paragraf": 7,
+   "metin": "Çevresine ısı ve ışık yayan gök cisimlerine yıldız denir. Güneş de bir yıldızdır. Güneş, milyarlarca yıldız arasından Dünya'ya en yakın olanıdır. Aynı zamanda Dünya’nın ısı ve ışık kaynağıdır. Dünya Güneş'in etrafında dolanır. Güneş lekeleri, Güneş’in yüzeyinde görünen koyu renkli bölgelerdir.",
+   "hatalar": [],
+   "sure": 16.114580399998886
+  },
+  {
+   "kitap": "fen5",
+   "sayfa": 55,
+   "paragraf": 6,
+   "metin": "Ayasofya Medresesine Fatih Sultan Mehmet tarafından müderris olarak görevlendirilen Ali Kuşçu'nun önemli eserlerinden biri \"Fethiye\" adlı kitabıdır. Ali Kuşçu Dünya’nın, Güneş’in ve gezegenlerin konumlarını ayrıntılı olarak irdelemiştir. \"Fethiye\"nin uzun yıllar başvuru kitabı olarak kabul edilmesinin nedenlerinden biri de o dönemde yazılmış en önemli astronomi ve coğrafya kitabı olmasıdır.",
+   "hatalar": [],
+   "sure": 7.511276500001259
+  },
+  {
+   "kitap": "fen5",
+   "sayfa": 89,
+   "paragraf": 3,
+   "metin": "Bir gitar yüzeyinin zamanla eskimesi, makine parçalarındaki aşınmalar, çok sık açılıp kapatılan bir kitabın kapak ve sayfalarının yıpranması ise sürtünme kuvvetinin olumsuz etkilerine örnek verilebilir. Bu durum birbirine temas eden yüzeylerin sürtünüp aşınmasından kaynaklanır.",
+   "hatalar": [],
+   "sure": 6.188308299999335
+  },
+  {
+   "kitap": "fen5",
+   "sayfa": 90,
+   "paragraf": 1,
+   "metin": "Hava ve su, cisimlerin hareketini engelleyici etkiye sahip olabilir. Suyun cisimlerin hareketine karşı gösterdiği zorluğa su direnci, havanın cisimlerin hareketine karşı gösterdiği zorluğa ise hava direnci adı verilir. Araçlar hava ve su direncinden en az etkilenecek şekilde tasarlanır. Böylece hem zamandan hem de enerjiden tasarruf sağlanır. Örneğin otomobillerin, hızlı trenlerin ve uçakların ön kısımlarının sivri şekilde tasarlanması hava direncini azaltmak içindir. Benzer şekilde denizaltıların ön kısımları da yuvarlak ve sivri şekilde tasarlanır. Gemilerin ön kısmının “V” şeklinde tasarlanması ise hem hava hem de su direncini azaltmayı amaçlar.",
+   "hatalar": [],
+   "sure": 13.933051400001204
+  },
+  {
+   "kitap": "fen5",
+   "sayfa": 114,
+   "paragraf": 2,
+   "metin": "Bir binanın tuğlalardan oluşması gibi organizmalar da hücrelerden oluşur. Bu benzetmede tuğlaların oluşturduğu duvar \"doku\"yu, duvarların bir araya gelerek oluşturduğu oda ise \"organ\"ı temsil etmektedir. Odaların bir araya gelmesi ile oluşan ev \"sistem\"lere, evler ve diğer yapıların bir araya gelmesiyle oluşan köy ise \"organizma\"ya benzetilebilir.",
+   "hatalar": [],
+   "sure": 13.556562600000689
+  },
+  {
+   "kitap": "fen5",
+   "sayfa": 26,
+   "paragraf": 4,
+   "metin": "“Güneş Günlüğü” etkinliğinde topladığınız verileri arkadaşlarınıza sunup tartışınız. Tartışma sonucunda ulaştığınız bilgileri öğretmeninize veya bilimsel kaynaklara başvurarak doğrulayınız. Bu bilgilere göre günlüğünüzdeki eksik bilgileri tamamlayınız, hatalı bilgileri düzeltiniz.",
+   "hatalar": [],
+   "sure": 3.2276089000006323
+  },
+  {
+   "kitap": "fen5",
+   "sayfa": 39,
+   "paragraf": 4,
+   "metin": "Ay’ın mevcut görünen evresinin ne kadar zamanda değişeceğini düşününüz. Aynı evrenin tekrar ne kadar zaman sonra görüneceğine ilişkin fikirlerinizi aşağıdaki alana yazarak arkadaşlarınızla tartışınız. Tartışma süresince arkadaşlarınızı etkin bir şekilde dinleyip onların fikirlerini ifade etmelerini destekleyiniz.",
+   "hatalar": [],
+   "sure": 3.0577956000015547
+  },
+  {
+   "kitap": "fen5",
+   "sayfa": 105,
+   "paragraf": 7,
+   "metin": "Robert Hooke (Rabırt Huk), 1665'te bir mikroskop kullanarak şişe mantarından aldığı ince kesitleri inceledi. Gözlemlediği küçük odacıklara “hücre” anlamına gelen “Cellula (Sellula)” adını verdi. Böylelikle hücre kavramının temelini oluşturdu.",
+   "hatalar": [],
+   "sure": 7.596769499999937
+  },
+  {
+   "kitap": "fen5",
+   "sayfa": 111,
+   "paragraf": 1,
+   "metin": "Ne kadar yakından olursa olsun bir yaprağa doğrudan veya büyüteçle bakıldığında yaprağı oluşturan en küçük birimler görülemez. Görülebilen küçük yapılar bile daha küçük birimlerden oluşur. Bir yapraktan alınan örnek, mikroskop ile incelendiğinde ise yaprağın en küçük yapı birimi olan hücreler görülebilir. Canlıların yapısını oluşturan ve canlılık özelliği gösteren en küçük yapı birimine hücre denir.",
+   "hatalar": [],
+   "sure": 3.0780832000000373
+  },
+  {
+   "kitap": "fen5",
+   "sayfa": 97,
+   "paragraf": 6,
+   "metin": "Denizin ortasında var bir boyalı gemi, Etki ediyor ona hem hava hem su direnci. Gemiye binmem dersen uçak, otomobil, tren Ama hepsinin tasarımı etkilenir hava direncinden. Hepsine selamlar olsun sevgili Günce'm ile benden!",
+   "hatalar": [],
+   "sure": 31.620223600000827
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 89,
+   "paragraf": 2,
+   "metin": "PERFORMANS GÖREVİ Adı : Kara Sınırı Komşularımızı Tanıtıyorum Amacı : Ülkemize komşu devletlerle ilgili kaynaklardan bilgi toplama, bilgileri kaydetme ve sunma Beceri : Bilgi toplama Süre : 2 ders saati",
+   "hatalar": [],
+   "sure": 9.933615600000849
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 140,
+   "paragraf": 3,
+   "metin": "Verilen kâğıtlara “Nesi Var?” etkinliğinde belirlediğiniz bilgilerden faydalanarak “Mezopotamya ve Anadolu medeniyetlerinin bilim, kültür, ekonomi ve hukuk alanında ortak mirasa katkıları” hakkındaki görüşlerinizi yazınız. Görüşlerinizi yazdığınız kâğıtları öğretmen masası üzerine ters çevirip koyunuz.",
+   "hatalar": [],
+   "sure": 3.176173599998947
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 116,
+   "paragraf": 4,
+   "metin": "Bununla birlikte Çayönü’nde yaşamın bazı güçlükleri de olmuştur. Neolitik Çağ’da insanlar henüz üretime dayalı yaşamı yeni yeni öğrenmektedir. Bu nedenle tarım ve hayvancılık bugünkü kadar gelişmiş değildir. Kuraklık, aşırı yağış, sel, yabani hayvanlar veya besin kaynaklarının azalması günlük yaşamı zorlaştırmış olabilir. Ayrıca yerleşik yaşama geçmek, insanların ev yapma, yiyecek depolama, güvenliği sağlama ve topluluk içinde düzen kurma gibi yeni sorunlarla karşılaşmasına neden olmuştur.",
+   "hatalar": [],
+   "sure": 3.1292443000002095
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 114,
+   "paragraf": 9,
+   "metin": "Göbeklitepe’de insanlar yaşam sürmemiştir. Başka yerlerde yaşayarak Göbeklitepe’yi ziyaret için gelmişlerdir. Göbeklitepe’ye 50-200 km mesafede yaşayan insanlar, yılın belirli bir döneminde kısa süreli olarak buraya gelmiş, tapınma eylemi bitinceye kadar burada kalmış ve yaşadıkları yerlere dönmüşlerdir.",
+   "hatalar": [],
+   "sure": 3.2426845000009052
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 134,
+   "paragraf": 15,
+   "metin": "Ticarette gelişmiş bir medeniyet olan Asurlular, Anadolu’daki medeniyetlerle ticaret yaparak burada çok sayıda ticaret kolonisi kurmuşlardır. Asurlular, bu ticari faaliyetler ile çivi yazısını Anadolu’ya tanıtmışlardır.",
+   "hatalar": [],
+   "sure": 13.89305019999847
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 138,
+   "paragraf": 6,
+   "metin": "Arkadaşınızın üç defa “Nesi var?” sorusunu sorma hakkı vardır. Arkadaşınızın bildiği kavramı tablodaki ilgili alana yazınız. Arkadaşınız üç hakkında da kavramı bulamazsa başka bir arkadaşınızı dışarı çıkarıp yeni bir kavram belirleyiniz. Bulduğunuz kavramları kültür, hukuk, bilim ve ekonomi başlıkları altında gruplayarak ilgili yere yazınız.",
+   "hatalar": [],
+   "sure": 13.458187399999588
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 137,
+   "paragraf": 1,
+   "metin": "Lidyalılar, sınırları içinde ticaret yapan tüccarların mallarını korumak için devlet güvencesi vermiştir. Böylece tarihte ilk kez sigortacılığı başlatmışlardır. Lidyalılar, parayı icat eden medeniyettir. Paranın icadı ile ticarette değiş tokuş usulü yerine daha çok parayı kullanan Lidyalılar, tarihte önemli bir yere sahiptir.",
+   "hatalar": [],
+   "sure": 9.740236599998752
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 103,
+   "paragraf": 3,
+   "metin": "Bosna Hersek Tarihî Mostar Şehri Eski Köprü Alanı, Mostar şehrini ve birçok kültürel değerin bir arada yaşamasını temsil eder. Mostar Köprüsü, yaşanan felaketlerin ve bunlar karşısında insan dayanışmasının barışçıl ve güçlü birlikteliğinin izlerini taşımaktadır (Görsel 3.6).",
+   "hatalar": [],
+   "sure": 7.791211199999452
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 136,
+   "paragraf": 1,
+   "metin": "Hititlere ait en önemli bilgilere Hattuşa’daki kalıntılardan ulaşılmaktadır. Şehirdeki Aslanlı Kapı, Kral Kapı, Yazılıkaya Açık Hava Tapınağı gibi mimari eserler günümüze ulaşan önemli kalıntılar arasında yer almıştır. Hattuşa, 1986’da UNESCO tarafından Dünya Mirası Listesi’ne alınmıştır.",
+   "hatalar": [],
+   "sure": 19.84918370000014
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 137,
+   "paragraf": 60,
+   "metin": "İyonyalılar, Yunanistan’dan göç edenler tarafından kurulmuş bir medeniyettir. İyonyalılar şehir devletleri hâlinde yaşamış ve özgür düşünceye önem vermişlerdir. Bu durum İyonyalıların bilim ve sanatta gelişerek şehirlerini kültür ve medeniyet merkezi hâline getirmesini sağlamıştır. İyonyalılarda birçok bilim insanı yetişmiştir. Bu bilim insanlarından Hipokrat (tıp), Heredot (tarih), Pisagor (matematik) ilk akla gelenlerdir. Artemis Tapınağı ve Efes Antik Kenti İyonyalılardan günümüze ulaşan en önemli eserlerdir.",
+   "hatalar": [],
+   "sure": 9.633637900000394
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 124,
+   "paragraf": 18,
+   "metin": "› \"Duygularımız\" adlı metinde ilginizi çeken bir konuyla ilgili araştırma yapınız. Araştırmanızda kullanabileceğiniz kaynakları ve bilgiye ulaşım imkânlarını belirleyiniz. Araştırma sürecinizi olumlu ve olumsuz yönleriyle değerlendiriniz.",
+   "hatalar": [],
+   "sure": 3.661248500000511
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 97,
+   "paragraf": 3,
+   "metin": "Mustafa Kemal, öğrenmeyi seven bir çocuktu. Küçük yaşlardan itibaren kitap okuyan, soran, araştıran biri olarak dikkat çekiyordu. Arkadaşlarını dikkatle dinleyen ve farklı düşünceleri değerlendiren yapısı sayesinde çevresindeki insanların güvenini kazanıyordu.",
+   "hatalar": [],
+   "sure": 8.455681199999162
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 58,
+   "paragraf": 7,
+   "metin": "Mehmet'in dedesiyle geçirdiği bir günü, o günü özel kılan detayları dinlediniz. Siz de dinlediğiniz metindeki gibi aile büyüklerinizden biriyle geçirdiğiniz özel bir gününüzü anlatan bir konuşma yapınız. O günü özel kılan komik bir durum, öğrendiğiniz değerli bilgiler veya yaşadığınız bir olay olabilir.",
+   "hatalar": [],
+   "sure": 9.92412080000031
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 9,
+   "paragraf": 49,
+   "metin": "› Gelecek derste yapacağınız konuşma/yazma çalışmasında kullanmak üzere çocuk oyunu ve yarışmaları ile ilgili beğendiniz bir belgesel, kısa film veya çizgi filmi seçip izleyiniz. Seçeceğiniz belgesel, kısa film veya çizgi filmin konuyla ilgili ihtiyaç duyduğunuz yeni bilgileri veya iyi örnekleri içermesine dikkat ediniz. Bu doğrultuda dinleme/izleme sırasında kullanabileceğiniz sözlük, çalışma kâğıdı, not alma gereçlerini seçiniz.",
+   "hatalar": [],
+   "sure": 94.35854119999931
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 129,
+   "paragraf": 12,
+   "metin": "Yazı, ses ve görsel gibi ögelerin bir arada kullanıldığı ortamlar, çoklu ortamlardır. Yazıyla birlikte kullanılan ses ve/veya görseller bazen yazının ilettiği mesajı destekler (anlamı destekleme) bazen yazı olmadan mesajı iletir (tek başına anlam oluşturma). Bazı durumlarda ise ses ve/veya görsellerin ilettiği mesaj, yazınınkiyle aynıdır (eş anlam oluşturma).",
+   "hatalar": [],
+   "sure": 36.587907400000404
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 22,
+   "paragraf": 5,
+   "metin": "— Aç kapıyı bezirgânbaşı, demiş. Kapı açılmış. Adam karşısında anne bülbül ve yavrularını görünce önce şaşırmış, sonra tebessüm etmiş. Anne bülbül hüzünlü bir sesle yalvarmış:",
+   "hatalar": [],
+   "sure": 40.2200243999996
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 27,
+   "paragraf": 18,
+   "metin": "Moni, oyunlarda karşılaştığı problemleri çok seviyordu. Ona göre oyunda bir sorun varsa bir öğrenme fırsatı da vardı. Bir problem varsa bir çözüm de vardı. Problemler onu yıldıramazdı. Pes etmek ona göre değildi. Her zaman, her yerde bir çözüm üretebileceğine inanıyordu.",
+   "hatalar": [],
+   "sure": 35.59778290000031
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 71,
+   "paragraf": 10,
+   "metin": "Mustafa’nın asker üniformalı öğrenciyi ve yanındaki askeri görüp selam verdiği bölümü tekrar izleyiniz. Bu bölümde Mustafa, asker üniformalı öğrenci ve askerin neler hissetmiş olabileceğine dair ipuçlarını bulup aşağıya yazınız.",
+   "hatalar": [],
+   "sure": 6.938233600001695
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 170,
+   "paragraf": 8,
+   "metin": "\"Özgüven kazanılır mı, öğrenilir mi, yoksa doğuştan mıdır?\" diye sorabilirsin. Hemen cevap vereyim. Özgüven doğuştan gelmez! Yavaş yavaş gelişen bir özelliktir. Tıpkı parçaları zamanla tamamlanan bir yap-boz gibi. İşte sana özgüven duygunu geliştirebileceğin bazı ipuçları:",
+   "hatalar": [
+    {
+     "kelime": "duygunu",
+     "dogrusu": "duygusu",
+     "neden": "kelime içinde iki harf yer değiştirmiş"
+    }
+   ],
+   "sure": 44.199724800000695
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 25,
+   "paragraf": 5,
+   "metin": "Yine derenin suyunun azaldığı bir yaz günü, karşıdan gelen hayvanlar ağaç parkına gitmişler. Minik kanguru ve arkadaşları da parka gitmiş, hep birlikte köşe kapmaca oynayıp eğlenmişler.",
+   "hatalar": [],
+   "sure": 8.16263699999945
+  }
+ ],
+ "gecerli": [
+  {
+   "kitap": "turkce5",
+   "sayfa": 113,
+   "tur": "harf_silme",
+   "once": "yerden",
+   "sonra": "yeden",
+   "bulundu": false,
+   "dogru_oneri": false,
+   "hatalar": [],
+   "sure": 39.19582629999968
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 163,
+   "tur": "harf_degistirme",
+   "once": "sormuş",
+   "sonra": "sopmuş",
+   "bulundu": true,
+   "dogru_oneri": true,
+   "hatalar": [
+    {
+     "kelime": "sopmuş",
+     "dogrusu": "sormuş",
+     "neden": "iki harf yer değiştirmiş"
+    }
+   ],
+   "sure": 37.25492049999957
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 17,
+   "tur": "harf_yer_degistirme",
+   "once": "olduğunu",
+   "sonra": "odluğunu",
+   "bulundu": true,
+   "dogru_oneri": true,
+   "hatalar": [
+    {
+     "kelime": "odluğunu",
+     "dogrusu": "olduğunu",
+     "neden": "iki harf yer değiştirmiş"
+    }
+   ],
+   "sure": 39.47707269999955
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 131,
+   "tur": "harf_silme",
+   "once": "karşı",
+   "sonra": "kaşı",
+   "bulundu": false,
+   "dogru_oneri": false,
+   "hatalar": [],
+   "sure": 8.232603000000381
+  },
+  {
+   "kitap": "fen5",
+   "sayfa": 88,
+   "tur": "harf_degistirme",
+   "once": "yüzeyde",
+   "sonra": "yüzerde",
+   "bulundu": false,
+   "dogru_oneri": false,
+   "hatalar": [],
+   "sure": 7.375902900001165
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 125,
+   "tur": "harf_yer_degistirme",
+   "once": "başka",
+   "sonra": "başak",
+   "bulundu": true,
+   "dogru_oneri": true,
+   "hatalar": [
+    {
+     "kelime": "başak",
+     "dogrusu": "başka",
+     "neden": "kelime iki harf farkla başka bir kelimeye dönüşmüş ve cümlede anlamsız kalan kelime."
+    }
+   ],
+   "sure": 31.98780699999952
+  },
+  {
+   "kitap": "fen5",
+   "sayfa": 134,
+   "tur": "harf_silme",
+   "once": "destek",
+   "sonra": "desek",
+   "bulundu": false,
+   "dogru_oneri": false,
+   "hatalar": [],
+   "sure": 19.378547100001015
+  },
+  {
+   "kitap": "fen5",
+   "sayfa": 20,
+   "tur": "harf_degistirme",
+   "once": "yapınız",
+   "sonra": "yatınız",
+   "bulundu": false,
+   "dogru_oneri": false,
+   "hatalar": [],
+   "sure": 3.0424643000005744
+  },
+  {
+   "kitap": "fen5",
+   "sayfa": 49,
+   "tur": "harf_yer_degistirme",
+   "once": "açıklanır",
+   "sonra": "açkılanır",
+   "bulundu": true,
+   "dogru_oneri": true,
+   "hatalar": [
+    {
+     "kelime": "açkılanır",
+     "dogrusu": "açıklanır",
+     "neden": "kelime iki harf farkla anlamsız bir şekilde yazılmış"
+    }
+   ],
+   "sure": 13.01779820000047
+  },
+  {
+   "kitap": "fen5",
+   "sayfa": 119,
+   "tur": "harf_silme",
+   "once": "görevleri",
+   "sonra": "grevleri",
+   "bulundu": true,
+   "dogru_oneri": true,
+   "hatalar": [
+    {
+     "kelime": "grevleri",
+     "dogrusu": "görevleri",
+     "neden": "grev yerine görev kelimesi kullanılmalı"
+    }
+   ],
+   "sure": 12.384157700000287
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 25,
+   "tur": "harf_degistirme",
+   "once": "hasırdan",
+   "sonra": "hasırlan",
+   "bulundu": false,
+   "dogru_oneri": false,
+   "hatalar": [],
+   "sure": 12.20509420000053
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 30,
+   "tur": "harf_yer_degistirme",
+   "once": "sesli",
+   "sonra": "selsi",
+   "bulundu": false,
+   "dogru_oneri": false,
+   "hatalar": [],
+   "sure": 5.998663500000475
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 113,
+   "tur": "harf_silme",
+   "once": "olduğu",
+   "sonra": "oluğu",
+   "bulundu": true,
+   "dogru_oneri": true,
+   "hatalar": [
+    {
+     "kelime": "oluğu",
+     "dogrusu": "olduğu",
+     "neden": "Kelimenin doğru yazımına sahip olmayan 'oluğu' kelimesi yanlış yazılmış."
+    }
+   ],
+   "sure": 23.031023699999423
+  },
+  {
+   "kitap": "fen5",
+   "sayfa": 78,
+   "tur": "harf_degistirme",
+   "once": "panoda",
+   "sonra": "pagoda",
+   "bulundu": false,
+   "dogru_oneri": false,
+   "hatalar": [],
+   "sure": 7.266516599998795
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 140,
+   "tur": "harf_yer_degistirme",
+   "once": "herkesin",
+   "sonra": "hereksin",
+   "bulundu": true,
+   "dogru_oneri": true,
+   "hatalar": [
+    {
+     "kelime": "hereksin",
+     "dogrusu": "herkesin",
+     "neden": "kelime içinde harf yer değiştirmiş"
+    }
+   ],
+   "sure": 12.148689399999057
+  },
+  {
+   "kitap": "sosyalbilgiler5",
+   "sayfa": 29,
+   "tur": "harf_silme",
+   "once": "önemli",
+   "sonra": "öneli",
+   "bulundu": true,
+   "dogru_oneri": true,
+   "hatalar": [
+    {
+     "kelime": "öneli",
+     "dogrusu": "önemli",
+     "neden": "kelime iki harf farkıyla başka bir kelimeye dönüşmüş ve cümlede anlamsız kalan kelime"
+    }
+   ],
+   "sure": 13.625754400000005
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 92,
+   "tur": "harf_degistirme",
+   "once": "alırsanız",
+   "sonra": "ahırsanız",
+   "bulundu": false,
+   "dogru_oneri": false,
+   "hatalar": [],
+   "sure": 6.092177000000447
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 128,
+   "tur": "harf_yer_degistirme",
+   "once": "metin",
+   "sonra": "metni",
+   "bulundu": false,
+   "dogru_oneri": false,
+   "hatalar": [],
+   "sure": 5.829599400000006
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 77,
+   "tur": "harf_silme",
+   "once": "sarılması",
+   "sonra": "sarılası",
+   "bulundu": false,
+   "dogru_oneri": false,
+   "hatalar": [],
+   "sure": 5.784247499999765
+  },
+  {
+   "kitap": "turkce5",
+   "sayfa": 37,
+   "tur": "harf_degistirme",
+   "once": "konulur",
+   "sonra": "konuşur",
+   "bulundu": false,
+   "dogru_oneri": false,
+   "hatalar": [],
+   "sure": 6.251632900000914
+  }
+ ]
+}

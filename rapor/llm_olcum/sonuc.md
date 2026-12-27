@@ -105,3 +105,38 @@ Bulunan: **4/20** (%20, %8–%42); doğru düzeltmeyle: 3. Aynı paragraflarda a
 - Ay paragrafı («saplanmıştır», fen5 s.35): 3.0 sn; bulunan: hiçbir şey
 - Paragraf başına «Yapay zekâya sor» (50 istek): ortalama 4.6 sn, ortanca 3.1, en uzun 15.3
 - Kelime başına görüş (60 istek): ortalama 3.4 sn, ortanca 3.3, en uzun 4.5
+
+---
+
+## Üç model karşılaştırması (27.12.2026)
+
+Aynı istemler (`PROMPT_SURUMU` 5), aynı üç aşamalı `hata_ara`, aynı ölçüm betiği (`olcum.py`), aynı 60 işaretli bulgu, aynı 30 hatasız paragraf ve
+aynı 20 yapay hata (tohum 2026); istemlerde test cümlesi/örnek sızıntısı yok. Yalnızca model değişti (`DKDS_LLM_MODEL` ortam değişkeni; varsayılan
+model `qwen2.5:7b` olarak kaldı). Ham sonuçlar: `sonuc_qwen7b.json`, `sonuc_qwen14b.json`, `sonuc_gemma9b.json`; tablo `karsilastir.py` ile üretildi.
+Donanım: RTX 4060 Laptop 8 GB; 7B ve 9B tamamen GPU'da, 14B (≈ 9 GB) kısmen CPU'ya taşıyor (en uzun yanıt bu yüzden 94 sn).
+
+| Ölçüt | qwen2.5:7b | qwen2.5:14b | gemma2:9b |
+|---|---|---|---|
+| İşaretinle uyum (kesin karar) | 42/59 (%71) | 44/59 (%75) | 48/59 (%81) |
+| Gerçek hatayı «hata» sayan | 5/10 | 6/10 | 8/10 |
+| Elenen yanlış alarm | 37/49 | 38/49 | 40/49 |
+| Hatasız 30 paragrafta sahte hata | 0/30 (%0) | 1/30 (%3) | 6/30 (%20) |
+| Geçerli kelimeye dönüşen 20 hata | 4/20 (doğru düzeltme 3) | 8/20 (doğru düzeltme 8) | 7/20 (doğru düzeltme 5) |
+| Ay paragrafı | bulunamadı (3.0 sn) | bulundu (16.3 sn) | bulunamadı (2.7 sn) |
+| Soru başına ortalama süre (kelime / paragraf) | 3.4 / 4.6 sn | 7.9 / 15.9 sn | 4.0 / 6.7 sn |
+| Soru başına ortanca / en uzun | 3.2 / 15 sn | 8.0 / 94 sn | 4.0 / 22 sn |
+| Yanıtsız soru | 0 | 0 | 0 |
+
+**Okuma:**
+- **İşaretinle uyum / gerçek hatayı tanıma:** gemma2:9b en iyi (%81; 8/10 gerçek hatayı «hata» dedi, 49 yanlış alarmın 40'ını eledi). Ama bu 59 kesin
+  kararlık küçük bir örneklem: %71 ile %81 arasındaki fark istatistiksel olarak ayırt edilemez (Wilson aralıkları ≈ ±%11 ve çakışıyor).
+- **Hatasız paragrafta sahte hata:** gemma2:9b %20 (6/30; çoğu «tartışınız → tartışın» gibi emir kipi eki ve «kâğıt» yazımı); belirlenen %10 sınırının
+  üstünde, yani **bu haliyle «Yapay zekâya sor» için uygun değil**. qwen2.5:14b 1/30 (%3, «duygunu → duygusu»), qwen2.5:7b 0/30 (%0).
+- **Geçerli kelimeye dönüşen 20 hata:** 14B 8/20 (hepsi doğru düzeltmeyle), gemma 7/20 (5 doğru düzeltme), 7B 4/20 (3 doğru). Her model hâlâ yarıdan
+  fazlasını kaçırıyor.
+- **Ay paragrafı («saplanmıştır» → «saptanmıştır»):** yalnızca qwen2.5:14b buldu (16,3 sn).
+- **Süre:** 7B ≈ 3-5 sn, gemma ≈ 4-7 sn, 14B ≈ 8-16 sn (GPU'ya sığmadığı için); 14B ile 60 bulguluk toplu görüş ≈ 8 dk sürer.
+- **Karar için özet (karar sende, varsayılan değiştirilmedi):** sahte hata sınırını ve duyarlılığı birlikte düşününce qwen2.5:14b en dengeli
+  (sahte hata %3, 8/20, Ay bulundu) ama 2-3 kat yavaş; qwen2.5:7b en hızlı ve en az sahte hata verir ama duyarlılığı düşük; gemma2:9b kelime
+  görüşünde iyi ama hata aramada sahte hata sınırını aşıyor. Kelime görüşü (İnceleme katmanı) için gemma, hata arama için 14B/7B ayrı ayrı
+  seçilebilir; bu ölçümde model başına tek koşu yapıldı, farklar küçük örneklemlerde gürültü payı taşır (hatasız 30, yapay hata 20).
