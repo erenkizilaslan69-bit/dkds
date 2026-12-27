@@ -308,3 +308,85 @@ def baglam_cumlesi(paragraf: str | None, sorunlu: str, en_cok: int = 400) -> str
         if aranan and aranan in cumle:
             return cumle if len(cumle) <= en_cok else cumle[:en_cok].rstrip() + "…"
     return duz if len(duz) <= en_cok else duz[:en_cok].rstrip() + "…"
+
+
+# ------------------------------------------------------------------ K2 için tabakalı örneklem (ön değerlendirmeye göre)
+
+ON_DEGERLENDIRME_YOLU = Path(__file__).resolve().parent.parent / "rapor" / "karsilastirma" / "on_degerlendirme.json"
+TABAKALI_KITAP = "edebiyat12"
+YANLIS_ORNEK_SAYISI = 40
+ON_YANLIS = "olası yanlış alarm"
+TABAKA_KESIN, TABAKA_YANLIS = "gercek_belirsiz", "yanlis"
+TABAKA_ADLARI = {TABAKA_KESIN: "Olası gerçek + belirsiz (hepsi)", TABAKA_YANLIS: "Olası yanlış alarm (rastgele örnek)"}
+
+
+def on_degerlendirme_oku(kitap: str, yol: Path | None = None) -> dict[tuple, str]:
+    """{(sayfa, paragraf, tür, sorunlu metin): ön değerlendirme kararı}; dosya ya da kitap yoksa boş."""
+    try:
+        veri = json.loads(Path(yol or ON_DEGERLENDIRME_YOLU).read_text(encoding="utf-8"))
+        return {(r["sayfa"], r["paragraf"], r["tur"], r["sorunlu_metin"]): r["karar"] for r in veri.get(kitap, [])}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return {}
+
+
+def tabakali_kitap_ornegi(kitap: str, kayit: dict, on_deg: dict[tuple, str], yanlis_sayisi: int = YANLIS_ORNEK_SAYISI,
+                          tohum: int = TOHUM) -> tuple[list[dict], dict[str, int]]:
+    """Kitabın görünen bulgularından tabakalı örneklem: «olası gerçek» ve «belirsiz» ön değerlendirmeli bulguların HEPSİ
+    (tabaka 1, sayım) + «olası yanlış alarm» olanlardan sabit tohumla rastgele `yanlis_sayisi` tane (tabaka 2).
+    Ön değerlendirmesi bulunmayan bulgu tabaka 2'ye (yanlış alarm havuzuna) girer. Dönüş: (öğeler sayfa sırasıyla, her öğede
+    "tabaka" anahtarı; {tabaka: evren büyüklüğü})."""
+    ogeler = kitap_bulgulari(kitap, kayit)
+    kesin, yanlis = [], []
+    for o in ogeler:
+        b = o["bulgu"]
+        karar = on_deg.get((b["sayfa"], b["paragraf"], b["tur"], b["sorunlu_metin"]), ON_YANLIS)
+        (yanlis if karar == ON_YANLIS else kesin).append(o)
+    secilen = random.Random(tohum).sample(sorted(yanlis, key=lambda o: o["id"]), min(yanlis_sayisi, len(yanlis)))
+    secilen_idler = {o["id"] for o in secilen}
+    sonuc = []
+    for o in ogeler:
+        if o in kesin:
+            sonuc.append({**o, "tabaka": TABAKA_KESIN})
+        elif o["id"] in secilen_idler:
+            sonuc.append({**o, "tabaka": TABAKA_YANLIS})
+    return sonuc, {TABAKA_KESIN: len(kesin), TABAKA_YANLIS: len(yanlis)}
+
+
+def agirlikli_kesinlik(ornek: list[dict], isaretler: dict[str, dict], evren: dict[str, int]) -> dict:
+    """Tabakalı örneklemden kitabın kesinliğini (Gerçek / (Gerçek + Yanlış), «Emin değilim» dışarıda) tahmin eder.
+
+    Her tabakada işaretlenen kesin kararlardan oran p_h bulunur; kitap kesinliği evren büyüklüğüyle ağırlıklı ortalamadır:
+    P = Σ N_h·p_h / Σ N_h. Tabaka 1 sayımdır (tüm bulgular işaretlenince p_1 tam), tabaka 2 örneklemdir. Aralık: tabaka 2
+    oranının %95 Wilson aralığı aynı ağırlıkla P'ye taşınır (tabaka 1 işaretlenmişse belirsizlik yalnızca tabaka 2'den gelir;
+    sonlu evren düzeltmesi uygulanmaz, aralık biraz geniş kalır)."""
+    sayac = {t: {GERCEK: 0, YANLIS: 0, EMIN_DEGIL: 0, "isaretsiz": 0} for t in evren}
+    for o in ornek:
+        k = isaretler.get(o["id"], {}).get("karar")
+        sayac[o["tabaka"]][k if k in KARARLAR else "isaretsiz"] += 1
+    toplam = sum(evren.values())
+    p, alt, ust, tamam = {}, 0.0, 0.0, True
+    for t, n_h in evren.items():
+        g, y = sayac[t][GERCEK], sayac[t][YANLIS]
+        kesin = g + y
+        if not kesin:
+            return {"sayac": sayac, "evren": evren, "oran": None, "alt": None, "ust": None, "tabaka_orani": {}, "eksik": True}
+        p[t] = g / kesin
+        a, u = wilson_araligi(g, kesin) if t == TABAKA_YANLIS else (p[t], p[t])
+        alt += n_h * a
+        ust += n_h * u
+        tamam = tamam and sayac[t]["isaretsiz"] == 0
+    oran = sum(evren[t] * p[t] for t in evren) / toplam
+    return {"sayac": sayac, "evren": evren, "oran": oran, "alt": alt / toplam, "ust": ust / toplam, "tabaka_orani": p,
+            "eksik": not tamam}
+
+
+YONTEM_METNI = (
+    "Yöntem: bulgular ön değerlendirmeye göre iki tabakaya ayrıldı. Tabaka 1 («olası gerçek» + «belirsiz») küçük olduğu için "
+    "hepsi işaretlenir (sayım). Tabaka 2 («olası yanlış alarm») büyük olduğu için sabit tohumla (2026) rastgele 40 bulgu "
+    "işaretlenir. Her tabakada kesinlik p = Gerçek / (Gerçek + Yanlış) bulunur («Emin değilim» dışarıda). Kitap kesinliği "
+    "tabakaların TÜM bulgu sayısıyla (N) ağırlıklı ortalamadır: P = (N1·p1 + N2·p2) / (N1 + N2); yani 40'lık örneklemdeki oran "
+    "tabakanın tamamına yaygınlaştırılır. %95 aralık, p2'nin Wilson aralığının aynı ağırlıkla P'ye çevrilmesiyle bulunur "
+    "(p1 sayım olduğundan belirsizlik yalnızca tabaka 2'den gelir; sonlu evren düzeltmesi yok, aralık biraz geniş kalır). "
+    "Sınır: tabakalama, ön değerlendirmenin (geliştirici + yapay zekâ) isabetine bağlıdır; ön değerlendirmede «yanlış» denen "
+    "bulgular arasında gerçek hata çıkarsa p2 bunu yansıtır, ama tabaka 1 dışındaki gerçek hatalar için örneklem yalnızca 40 bulgudur."
+)

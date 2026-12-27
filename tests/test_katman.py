@@ -183,3 +183,50 @@ class KatmanKesinligiTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TabakaliOrnekTest(unittest.TestCase):
+    def kur(self):
+        bulgular = [bulgu(i, metin=f"k{i}") for i in range(1, 101)]
+        on = {(i, 1, "bilinmeyen_kelime", f"k{i}"): ("olası gerçek hata" if i <= 5 else "belirsiz" if i <= 8 else "olası yanlış alarm")
+              for i in range(1, 101)}
+        return {"bulgular": bulgular}, on
+
+    def test_tabaka_kesin_hepsi_yanlis_40_sabit_tohum(self):
+        kayit, on = self.kur()
+        ornek, evren = dg.tabakali_kitap_ornegi("k", kayit, on)
+        self.assertEqual(evren, {dg.TABAKA_KESIN: 8, dg.TABAKA_YANLIS: 92})
+        self.assertEqual(sum(o["tabaka"] == dg.TABAKA_KESIN for o in ornek), 8)
+        self.assertEqual(sum(o["tabaka"] == dg.TABAKA_YANLIS for o in ornek), 40)
+        again, _ = dg.tabakali_kitap_ornegi("k", kayit, on)
+        self.assertEqual([o["id"] for o in ornek], [o["id"] for o in again])  # sabit tohum: aynı örneklem
+        self.assertEqual([o["bulgu"]["sayfa"] for o in ornek], sorted(o["bulgu"]["sayfa"] for o in ornek))
+
+    def test_on_degerlendirmesiz_bulgu_yanlis_havuzuna_girer(self):
+        kayit, _ = self.kur()
+        _, evren = dg.tabakali_kitap_ornegi("k", kayit, {})
+        self.assertEqual(evren, {dg.TABAKA_KESIN: 0, dg.TABAKA_YANLIS: 100})
+
+    def test_agirlikli_kesinlik(self):
+        kayit, on = self.kur()
+        ornek, evren = dg.tabakali_kitap_ornegi("k", kayit, on)
+        kararlar = {}
+        for o in ornek:
+            if o["tabaka"] == dg.TABAKA_KESIN:
+                kararlar[o["id"]] = {"karar": dg.GERCEK if o["bulgu"]["sayfa"] <= 4 else dg.YANLIS}  # 4 gerçek, 4 yanlış
+            else:
+                kararlar[o["id"]] = {"karar": dg.GERCEK if len(kararlar) % 10 == 0 else dg.YANLIS}
+        s = dg.agirlikli_kesinlik(ornek, kararlar, evren)
+        g2 = s["sayac"][dg.TABAKA_YANLIS][dg.GERCEK]
+        p2 = g2 / 40
+        self.assertAlmostEqual(s["tabaka_orani"][dg.TABAKA_KESIN], 0.5)
+        self.assertAlmostEqual(s["oran"], (8 * 0.5 + 92 * p2) / 100)  # evren büyüklüğüyle ağırlıklı
+        self.assertLessEqual(s["alt"], s["oran"])
+        self.assertGreaterEqual(s["ust"], s["oran"])
+        self.assertFalse(s["eksik"])
+        self.assertIsNone(dg.agirlikli_kesinlik(ornek, {}, evren)["oran"])
+
+    def test_gercek_on_degerlendirme_dosyasi_okunur(self):
+        on = dg.on_degerlendirme_oku("edebiyat12")
+        self.assertGreater(len(on), 300)
+        self.assertIn("olası gerçek hata", set(on.values()))

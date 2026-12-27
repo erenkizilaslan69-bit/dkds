@@ -575,17 +575,54 @@ def _dogrulama_kitap_modu() -> None:
         return
     kitap = st.selectbox("Kitap", list(hazir), key="dgk_kitap")
     kayit = _kayit(str(hazir[kitap]), hazir[kitap].stat().st_mtime)
-    ornek = dogrulama.kitap_bulgulari(kitap, kayit)
+    tabakali, evren = False, {}
+    on_deg = dogrulama.on_degerlendirme_oku(kitap) if kitap == dogrulama.TABAKALI_KITAP else {}
+    if on_deg:
+        tabakali = st.radio("Kapsam", ["Tabakalı örneklem (ön değerlendirmeye göre)", "Bütün bulgular"], key=f"dgk_kapsam_{kitap}",
+                            horizontal=True) != "Bütün bulgular"
+    if tabakali:
+        ornek, evren = dogrulama.tabakali_kitap_ornegi(kitap, kayit, on_deg)
+        aciklama = (f"{kitap}: tabakalı örneklem ({len(ornek)} bulgu): ön değerlendirmesi «olası gerçek» ya da «belirsiz» olan "
+                    f"{evren[dogrulama.TABAKA_KESIN]} bulgunun hepsi + «olası yanlış alarm» olan {evren[dogrulama.TABAKA_YANLIS]} "
+                    f"bulgudan sabit tohumla (2026) rastgele {len(ornek) - evren[dogrulama.TABAKA_KESIN]} tanesi, sayfa sırasıyla. "
+                    f"İşaretler `{dogrulama.KITAP_DOSYASI}` dosyasında tutulur.")
+    else:
+        ornek = dogrulama.kitap_bulgulari(kitap, kayit)
+        aciklama = (f"{kitap}: varsayılan süzgeçte görünen bütün bulgular ({len(ornek)}), sayfa sırasıyla. İşaretler "
+                    f"`{dogrulama.KITAP_DOSYASI}` dosyasında tutulur (100'lük örneklemin işaretlerinden ayrıdır).")
     if not ornek:
         st.info("Bu kitapta varsayılan süzgeçte görünen bulgu yok.")
         return
-    _isaretleme_arayuzu(ornek, dogrulama.dosya_yolu(CIKTI, dogrulama.KITAP_DOSYASI), f"dgk_sira_{kitap}",
-                        f"{kitap}: varsayılan süzgeçte görünen bütün bulgular ({len(ornek)}), sayfa sırasıyla. İşaretler "
-                        f"`{dogrulama.KITAP_DOSYASI}` dosyasında tutulur (100'lük örneklemin işaretlerinden ayrıdır).",
-                        sonuc_goster=False)
+    yol = dogrulama.dosya_yolu(CIKTI, dogrulama.KITAP_DOSYASI)
+    _isaretleme_arayuzu(ornek, yol, f"dgk_sira_{kitap}" + ("_t" if tabakali else ""), aciklama, sonuc_goster=False)
     st.divider()
     st.subheader("Sonuç (bu kitap)")
-    _dogrulama_sonuc_goster(ornek, dogrulama.isaretleri_oku(dogrulama.dosya_yolu(CIKTI, dogrulama.KITAP_DOSYASI)))
+    isaretler = dogrulama.isaretleri_oku(yol)
+    if tabakali:  # tabakalı örneklemde ağırlıksız genel oran yanıltıcı olur; yalnızca ağırlıklı tahmin gösterilir
+        _tabakali_sonuc_goster(ornek, isaretler, evren)
+    else:
+        _dogrulama_sonuc_goster(ornek, isaretler)
+
+
+def _tabakali_sonuc_goster(ornek: list[dict], isaretler: dict, evren: dict) -> None:
+    """Tabakalı örneklemde kitap kesinliğinin ağırlıklı tahmini ve yöntemi."""
+    s = dogrulama.agirlikli_kesinlik(ornek, isaretler, evren)
+    st.markdown("**Kitap kesinliği tahmini (tabakalı, ağırlıklı)**")
+    if s["oran"] is None:
+        st.info("Her iki tabakada da en az birer «Gerçek hata» / «Yanlış alarm» işareti gelince tahmin görünür.")
+    else:
+        t1, t2 = dogrulama.TABAKA_KESIN, dogrulama.TABAKA_YANLIS
+        kutular = [
+            gorunum.kart("Tahmini kesinlik", dogrulama.yuzde(s["oran"]), f"%95 aralık %{s['alt'] * 100:.0f} – %{s['ust'] * 100:.0f}"),
+            gorunum.kart("Tabaka 1 (gerçek+belirsiz)", dogrulama.yuzde(s["tabaka_orani"][t1]),
+                         f"{s['sayac'][t1][dogrulama.GERCEK]} gerçek / {s['sayac'][t1][dogrulama.YANLIS]} yanlış · N={evren[t1]}"),
+            gorunum.kart("Tabaka 2 (yanlış alarm örneği)", dogrulama.yuzde(s["tabaka_orani"][t2]),
+                         f"{s['sayac'][t2][dogrulama.GERCEK]} gerçek / {s['sayac'][t2][dogrulama.YANLIS]} yanlış · N={evren[t2]}"),
+        ]
+        st.markdown('<div class="dk-sayilar">' + "".join(kutular) + "</div>", unsafe_allow_html=True)
+        if s["eksik"]:
+            st.warning("Bazı örneklem bulguları henüz işaretlenmedi; tahmin işaretlenenlerle hesaplandı, işaretleme bitince değişir.")
+    st.caption(dogrulama.YONTEM_METNI)
 
 
 def _isaretleme_arayuzu(ornek: list[dict], yol, sira_anahtari: str, aciklama: str, sonuc_goster: bool = True) -> None:

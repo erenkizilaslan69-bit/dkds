@@ -633,3 +633,8 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   (eski imla, Orhun yazıtı s.246-253) ve sözlükçe/boşluk doldurma biçimi, K3 geçerli İngilizce sözcük ve tireyle bölünmüş sözcüğün birleşmesi («yes-no» → yesno).
   Düzeltme yapılmadı (kural değişikliği yasak; karar kullanıcıda).
 - **Gözlem:** panelde `cikti\` içindeki bu üç kitabın taze kayıtları ve kullanıcının eskiden yüklediği kayıtlar birlikte listelenir (14 kitap).
+- **K2 tabakalı örneklem modu (27.12.2026):** `cikti\` içinde eski yükleme kopyaları silindi (11 kitap kaldı). Doğrulama › «Kitap seç» modunda edebiyat12 için «Tabakalı
+  örneklem» (varsayılan) ve «Bütün bulgular» seçeneği var; K1 ve K3'te hep bütün bulgular. Tabaka 1 = `rapor/karsilastirma/on_degerlendirme.json`'da «olası gerçek»
+  ya da «belirsiz» olanların hepsi, tabaka 2 = «olası yanlış alarm»dan sabit tohumla (2026) 40 bulgu. Kitap kesinliği = (N1·p1 + N2·p2)/(N1+N2) (N = tabakanın tüm
+  bulgu sayısı; Emin değilim paydada yok), aralık p2'nin Wilson aralığından; yöntem ekranda yazar (`dogrulama.agirlikli_kesinlik`, `YONTEM_METNI`). İşaretler
+  `dogrulama_3kitap.json`'da, «Bütün bulgular» modunla paylaşılır. Ön değerlendirme tahmindir: tabakalama onun isabetine bağlı.

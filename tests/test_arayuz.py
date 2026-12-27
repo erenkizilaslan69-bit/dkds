@@ -126,6 +126,28 @@ class PanelAkisiTest(unittest.TestCase):
         veri = json.loads(kitap_dosyasi.read_text(encoding="utf-8"))
         self.assertEqual([v["karar"] for v in veri["isaretler"].values()], ["yanlis"])
 
+    def test_edebiyat12_tabakali_ornek_modu(self):
+        gercek = Path(APP).parent / "cikti" / "edebiyat12_bulgular.json"  # git'e girmeyen gerçek analiz; yoksa test atlanır
+        if not gercek.exists():
+            self.skipTest("edebiyat12 analizi yok")
+        hedef = self.kok / "cikti" / "edebiyat12_bulgular.json"
+        hedef.write_bytes(gercek.read_bytes())
+        self.addCleanup(lambda: hedef.unlink(missing_ok=True))
+        kitap_dosyasi = self.kok / "cikti" / "dogrulama_3kitap.json"
+        self.addCleanup(lambda: kitap_dosyasi.unlink(missing_ok=True))
+        kitap_dosyasi.unlink(missing_ok=True)
+        at = self.ac()
+        at.radio(key="dg_mod").set_value("Kitap seç, bütün bulguları işaretle").run()
+        at.selectbox(key="dgk_kitap").select("edebiyat12").run()
+        self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+        self.assertIn("tabakalı örneklem", " ".join(c.value for c in at.caption))
+        at.button(key="dg_gercek").click().run()
+        self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+        self.assertIn("Kitap kesinliği tahmini", self.metinler(at))
+        at.radio(key="dgk_kapsam_edebiyat12").set_value("Bütün bulgular").run()
+        self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+        self.assertIn("varsayılan süzgeçte görünen bütün bulgular", " ".join(c.value for c in at.caption))
+
     def test_acilista_ozet_ve_uc_sekme(self):
         at = self.ac()
         self.assertEqual([t.label for t in at.tabs],
