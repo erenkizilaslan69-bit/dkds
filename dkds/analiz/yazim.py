@@ -162,6 +162,14 @@ _ROMA_RAKAMI = re.compile(r"[IVXLC]+")
 # Sözlükçe maddesi: küçük harfli madde başı (en fazla üç kelime) ve hemen ardından ":"
 _SOZLUK_MADDESI = re.compile(r"(?:\s+[^\s.:;!?]+){0,2}:")
 _FORM_ETIKETI = re.compile(r"[^\W\d_]+\s+:")
+# "Cümle :", "ham madde : tanım", "Belirlenmesi :" - iki nokta öncesinde boşluk bırakan (Fransız usulü) etiket/tanım yazımı:
+# iki noktadan önceki tümce parçası en çok bu kadar kelimeyse etikettir, bulgu değildir
+ETIKET_EN_FAZLA_KELIME = 4
+_TUMCE_BASI = re.compile(r"(?:^|[.!?]\s+|\n)([^.!?\n]*)$")
+# Konuşma bildirimi: "Siz anlatınız! dedim.", "…dersiniz? diye sorduğum zaman" (! ve ? sonrası küçük harf doğru)
+_KONUSMA_FIILI = ("ded", "diye", "diyo", "sord", "söyled", "bağırd", "haykırd", "fısıldad", "cevap", "karşılık")
+# Aynı sayfada bu kadar «küçük harfle cümle» bulgusu varsa sayfa özeldir (oyun/diyalog metni, sözlükçe, tablo) ve hiçbiri bulgu değildir
+KUCUK_HARF_SAYFA_ESIGI = 3
 # Kelime: harflerden oluşur, kesme işareti ve kısa çizgiyle bağlanmış parçaları olabilir
 # ("Dünya’nın", "e-içerik"). Rakama veya kesme işaretine bitişik başlayan parçalar
 # ("10’uncu" içindeki "uncu") kelime sayılmaz.
@@ -316,7 +324,9 @@ class YazimAnalizoru:
                 ilerleme(i / len(denetlenenler))
             bulgular.extend(self.paragraf_incele(p))
         self._alan_terimlerini_isaretle(bulgular)
-        return bulgular
+        # Aynı sayfada çok sayıda küçük harfle başlayan cümle: oyun/diyalog metni, sözlükçe ya da tablo; sayfa özeldir
+        sayfa_sayisi = Counter(b.sayfa for b in bulgular if b.tur == "kucuk_harfle_cumle")
+        return [b for b in bulgular if not (b.tur == "kucuk_harfle_cumle" and sayfa_sayisi[b.sayfa] >= KUCUK_HARF_SAYFA_ESIGI)]
 
     def _alan_terimlerini_isaretle(self, bulgular: list[Bulgu]) -> None:
         """Kitapta çok geçen bilinmeyen kelimeleri (alan terimi olasılığı) düşük güvenle işaretler.
@@ -452,6 +462,14 @@ class YazimAnalizoru:
                 continue
             if gosterim or (kisa_etiket and m.group(3) in "?!"):
                 continue
+            if m.group(3) == ":":
+                parca = _TUMCE_BASI.search(metin[:m.start(2)])
+                sonraki = metin[m.end():].lstrip()[:1]
+                if (parca and len(_KELIME.findall(parca.group(1))) + 1 <= ETIKET_EN_FAZLA_KELIME
+                        and not sonraki.islower()):
+                    continue  # etiket/tanım: "Cümle :", "ham madde : Bir maddenin..." (iki noktadan sonra küçük harf: düz cümle)
+            if m.group(3) == "." and m.group(1).isdigit():
+                continue  # madde numarası: "10 . Destek ve hareket sistemi..."
             sonuc.append(bulgu("noktalama_oncesi_bosluk", m.group(),
                                f"'{m.group(3)}' işaretinden önce boşluk bırakılmaz.",
                                m.group(1) + m.group(3)))
@@ -496,6 +514,10 @@ class YazimAnalizoru:
                 continue  # ad baş harfi: "Konyar, E. ve Ergin, G. (2011)"
             if len(kelime) == 1:
                 continue  # şık harfi ya da kısaltma: "? b. Ay’ın", "(2006). s. 72"
+            if not any(c.isalpha() for c in onceki):
+                continue  # "9 3=? çarpma": önünde yalnızca sayı/simge var
+            if m.group(2) in "!?" and kelime.lower().startswith(_KONUSMA_FIILI):
+                continue  # "Siz anlatınız! dedim.", "…istek göstermiyorsun? diye sorduğum"
             if _SOZLUK_MADDESI.match(metin, m.end(3)):
                 continue  # sözlükçe maddesi: "... gök bilimi. ataş: Kâğıtları ..."
             sonuc.append(bulgu("kucuk_harfle_cumle", f"{m.group(2)} {kelime}",
