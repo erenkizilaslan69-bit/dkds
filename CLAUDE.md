@@ -638,3 +638,26 @@ rından" diye bölünmüş). Eskiden U+00AD silinip satır sonu boşluğa çevri
   ya da «belirsiz» olanların hepsi, tabaka 2 = «olası yanlış alarm»dan sabit tohumla (2026) 40 bulgu. Kitap kesinliği = (N1·p1 + N2·p2)/(N1+N2) (N = tabakanın tüm
   bulgu sayısı; Emin değilim paydada yok), aralık p2'nin Wilson aralığından; yöntem ekranda yazar (`dogrulama.agirlikli_kesinlik`, `YONTEM_METNI`). İşaretler
   `dogrulama_3kitap.json`'da, «Bütün bulgular» modunla paylaşılır. Ön değerlendirme tahmindir: tabakalama onun isabetine bağlı.
+
+## İsteğe bağlı yerel yapay zekâ desteği (`dkds/llm.py`, Ollama + qwen2.5:7b; 27.12.2026)
+
+- **Kurallar:** ana kitap analizine GİRMEZ (analiz kodu, bulgu sayıları, test seti oranları, «yanlış alarm 0» değişmedi; `tests/test_llm.py`
+  analiz modüllerinin `llm`/ollama içermediğini denetler). Panelde kenar çubuğu anahtarı «Yapay zekâ desteği», varsayılan KAPALI; Ollama yoksa
+  «kullanılamıyor» der, panel normal çalışır. Yalnızca standart kütüphane (`urllib`), `localhost:11434/api/chat`, sıcaklık 0, tohum 2026, top_k 1,
+  JSON şeması (`format`) ile yapılandırılmış çıktı; bozuk JSON sessizce yok sayılır (None). Sonuçlar `cikti\llm_onbellek.json`'da önbelleklenir
+  (anahtar: model + `PROMPT_SURUMU` + istem; istem değişirse `PROMPT_SURUMU` artırılır). Testler `llm._istek` taklidiyle Ollama'sız geçer.
+- **Üç iş:** (1) İnceleme katmanı bulgularına «Yapay zekâ görüşü» (`kelime_gorusu`: geçerli terim / özel ad / yabancı / eski yazım / yazım hatası),
+  tabloda sütun + toplu düğme + seçili bulgu ayrıntısı; bulgu asla silinmez. (2) Canlı Meydan Okuma «🤖 Yapay zekâya sor» (`hata_ara`).
+  (3) Belirsiz tutarlılık adayları için «Yapay zekâ ile değerlendir» (`celiski_gorusu`; Özet sekmesi ve Meydan Okuma).
+- **`hata_ara` üç aşamalıdır** (yanlış alarmı düşürmek için): 7B model ilk denemede hatasız paragrafların %40'ında sahte hata bildirdi. Aşamalar:
+  aday listesi; kural süzgeci (kelime metinde geçmeli, «doğrusu» farklı, ≤ 2 harf uzak, aynı ilk harf, yalnızca harf, ≥ 4 harf); iki cümlenin (özgün ↔
+  düzeltilmiş) A/B karşılaştırması, iki sırayla da düzeltilmiş cümle seçilmeli (sıra yanlılığı). Tek cümleli «evet/hayır» doğrulaması işe yaramadı.
+  Ölçümde istemdeki örnek cümle test cümlesiyle çakıştığı için örnek değiştirildi (örnek sızıntısı sonuçları şişiriyordu).
+- **Ölçüm** (`rapor/llm_olcum/olcum.py`, `ozet.py`, çıktı `sonuc.md/json`; `dogrulama.json` yalnızca okunur; 27.12.2026, işaretli 60 «bilinmeyen kelime»
+  bulgusu o anki işaretlerle): (a) yapay zekânın «hata mı» kararı ↔ kullanıcı işareti: doğru %71 (42/59); gerçek hatanın 5/10'unu «hata» dedi, 5'ini
+  terim/eski yazım saydı («öğretmlerimiz», «tabloyı»…); yanlış alarmların 37/49'unu eledi. «Hata değil» diyenleri gizleseydik kesinlik %17 → %29
+  (5/17) olurdu ama gerçek hataların %50'si kaybolurdu: GİZLEME ÖNERİLMEZ, yalnızca görüş gösterilir. (b) Hatasız 30 paragrafta sahte hata: 0/30
+  (%0, %95 üst sınır %11; ilk sürümde 12/30 = %40). (c) Geçerli kelimeye dönüşen 20 yapay hata: 4/20 bulundu (%20; ilk sürümde 8/20 ama 8 sahte
+  hatayla). (d) Süre: model yükleme ≈ 3 sn; Ay paragrafı ≈ 3 sn; paragraf başına ortalama 4,6 sn (ortanca 3,1; en uzun 15), kelime başına 3,4 sn.
+  **Ay örneği («saplanmıştır» → «saptanmıştır») bulunamadı** (örnek sızıntısı giderilince; tek cümlede de bulunamıyor): 7B model bu tür anlam
+  hatalarında güvenilir değil. Yanlış alarm ↔ duyarlılık dengesinde yanlış alarm tercih edildi.

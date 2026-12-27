@@ -148,6 +148,49 @@ class PanelAkisiTest(unittest.TestCase):
         self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
         self.assertIn("varsayılan süzgeçte görünen bütün bulgular", " ".join(c.value for c in at.caption))
 
+    def test_yapay_zeka_destegi_varsayilan_kapali_ve_ollama_yoksa_bozulmaz(self):
+        import streamlit as st
+        from dkds import llm
+
+        st.cache_data.clear()
+        at = self.ac()
+        self.assertFalse(at.toggle(key="ai_destek").value)  # varsayılan kapalı
+        self.assertTrue(at.button(key="md_yz_sor").disabled)
+        self.assertNotIn("Yapay zekâ görüşü", self.metinler(at))
+        with mock.patch.object(llm, "_istek", return_value=None):  # Ollama çalışmıyor
+            st.cache_data.clear()
+            at.toggle(key="ai_destek").set_value(True).run()
+            self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+            self.assertIn("kullanılamıyor", " ".join(w.value for w in at.sidebar.warning))
+            self.assertTrue(at.button(key="md_yz_sor").disabled)  # panel normal çalışır, düğme pasif
+            at.button(key="md_denetle").click().run()
+            self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+
+    def test_yapay_zekaya_sor_ve_bozuk_cevap(self):
+        import json as _json
+
+        import streamlit as st
+        from dkds import llm
+
+        def sahte(yol, veri, zaman):
+            if yol == "/api/tags":
+                return {"models": [{"name": llm.MODEL}]}
+            if veri["messages"][-1]["content"].startswith("Aşağıdaki iki cümle"):
+                return {"message": {"content": _json.dumps({"dogru": "B" if "fethetmştir" in veri["messages"][-1]["content"].split("A: «")[1].split("»")[0] else "A"})}}
+            return {"message": {"content": _json.dumps({"hatalar": [{"kelime": "fethetmştir", "dogrusu": "fethetmiştir", "neden": "harf eksik"}]})}}
+
+        st.cache_data.clear()
+        with mock.patch.object(llm, "_istek", sahte):
+            at = self.ac()
+            at.toggle(key="ai_destek").set_value(True).run()
+            at.text_area(key="md_metin").set_value("II. Mehmet İstanbul'u 1453'te fethetmştir.").run()
+            at.button(key="md_yz_sor").click().run()
+            self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+            self.assertIn("«fethetmştir» → «fethetmiştir»", " ".join(w.value for w in at.warning))
+        with mock.patch.object(llm, "_istek", lambda y, v, z: {"models": [{"name": llm.MODEL}]} if y == "/api/tags" else {"message": {"content": "bozuk"}}):
+            at.button(key="md_yz_sor").click().run()
+            self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])  # bozuk JSON sessizce yok sayılır
+
     def test_acilista_ozet_ve_uc_sekme(self):
         at = self.ac()
         self.assertEqual([t.label for t in at.tabs],

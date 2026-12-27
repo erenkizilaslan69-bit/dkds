@@ -11,7 +11,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from dkds import dogrulama, gorunum
+from dkds import dogrulama, gorunum, llm
 from dkds import meydan_okuma as md
 from dkds import panel
 from dkds.is_akisi import OkunamayanPdfHatasi, kitabi_analiz_et, sinifi_dosya_adindan_bul
@@ -29,6 +29,67 @@ st.markdown(gorunum.css(), unsafe_allow_html=True)  # tema (.streamlit/config.to
 
 
 # ------------------------------------------------------------------ yardımcılar
+
+
+@st.cache_data(ttl=10, show_spinner=False)
+def _yz_durum() -> tuple[bool, str]:
+    return llm.durum()
+
+
+@st.cache_resource(show_spinner=False)
+def _yz_onbellek(yol: str) -> llm.Onbellek:
+    return llm.Onbellek(Path(yol))
+
+
+def _yz_onbellegi() -> llm.Onbellek:
+    return _yz_onbellek(str(CIKTI / llm.ONBELLEK_DOSYASI))
+
+
+def yz_destegi() -> None:
+    """Kenar çubuğunda «Yapay zekâ desteği» anahtarı (varsayılan kapalı). Ollama yoksa «kullanılamıyor» der, panel normal çalışır.
+    Sonuç `st.session_state["yz_hazir"]`da: anahtar açık VE Ollama/model hazır."""
+    st.sidebar.markdown('<div class="dk-yan-baslik">Yapay zekâ desteği</div>', unsafe_allow_html=True)
+    acik = st.sidebar.toggle("🤖 Yapay zekâ desteği (isteğe bağlı)", value=False, key="ai_destek",
+                             help="Yerel Ollama modeliyle bulgulara ek görüş verir. Kitap analizini ve bulgu sayılarını değiştirmez; "
+                                  "hiçbir bulguyu gizlemez. İnternet gerekmez.")
+    hazir = False
+    if acik:
+        hazir, mesaj = _yz_durum()
+        (st.sidebar.caption if hazir else st.sidebar.warning)(mesaj)
+    st.session_state["yz_hazir"] = hazir
+
+
+def _yz_hazir() -> bool:
+    return bool(st.session_state.get("yz_hazir"))
+
+
+@st.cache_data(show_spinner=False)
+def _paragraf_metinleri(kitap: str, degisim: float) -> dict:
+    return dogrulama.paragraf_metinleri(CIKTI, kitap)
+
+
+def _yz_inceleme_mi(b: dict) -> bool:
+    """İnceleme katmanı: önerisiz «bilinmeyen kelime» (yapay zekâ görüşü yalnızca bunlar için istenir)."""
+    return panel.katman(b) == panel.KATMAN_INCELEME
+
+
+def _yz_baglam(kitap: str, b: dict) -> str:
+    yol = CIKTI / f"{kitap}_meydan.json"
+    metinler = _paragraf_metinleri(kitap, yol.stat().st_mtime) if yol.exists() else {}
+    return dogrulama.baglam_cumlesi(metinler.get((b["sayfa"], b["paragraf"])), b["sorunlu_metin"], 400) or b["sorunlu_metin"]
+
+
+def _yz_kelime_gorusu(kitap: str, b: dict, sadece_onbellek: bool = False) -> dict | None:
+    return llm.kelime_gorusu(b["sorunlu_metin"], _yz_baglam(kitap, b), _yz_onbellegi(), sadece_onbellek=sadece_onbellek)
+
+
+def _yz_gorus_kutusu(g: dict | None) -> None:
+    if g is None:
+        st.caption("🤖 Yapay zekâ görüş veremedi (yanıt alınamadı ya da biçimi bozuktu); bulgu olduğu gibi duruyor.")
+        return
+    (st.warning if g["hata_mi"] else st.info)(
+        f"**🤖 Yapay zekâ görüşü:** {llm.gorus_metni(g)}" + (f" — {g['aciklama']}" if g["aciklama"] else "")
+        + "\n\nBu görüş bir model tahminidir; yanılabilir ve bulguyu silmez.")
 
 
 @st.cache_data(show_spinner=False)
@@ -202,6 +263,16 @@ def ozet_goster(kayit: dict) -> None:
                  delta_color="off")
         b.metric("Aday çelişki", tut["aday_celiski"])
         c.metric("Belirsiz çift", tut["belirsiz"], "LLM adımına gidecek" if tut["belirsiz"] else None, delta_color="off")
+    belirsiz = kayit.get("tutarlilik_belirsiz") or []
+    if belirsiz:
+        with st.expander(f"Belirsiz tutarlılık adayları ({len(belirsiz)}) – bulgu sayılmaz; isteğe bağlı yapay zekâ ile değerlendirilebilir"):
+            for n, x in enumerate(belirsiz):
+                st.markdown(f"**{n + 1}. {x.get('varlik') or 'varlık belli değil'}** ({x.get('boyut', '')}) — {x.get('neden', '')}")
+                st.write(f"Sayfa {x['sayfa_1']}: «{x['cumle_1']}»  \nSayfa {x['sayfa_2']}: «{x['cumle_2']}»")
+                _yz_celiski_dugmesi(f"ozet_{n}_{kayit.get('kaynak', '')}",
+                                    f"Varlık: {x.get('varlik')} ({x.get('boyut')}). Denetçinin çekincesi: {x.get('neden')}.\n"
+                                    f"1) Sayfa {x['sayfa_1']}: «{x['cumle_1']}» (ifade: {x['ifade_1']})\n"
+                                    f"2) Sayfa {x['sayfa_2']}: «{x['cumle_2']}» (ifade: {x['ifade_2']})")
     uyarilar = kayit.get("uyarilar") or []
     if uyarilar:
         with st.expander(f"Çıkarım uyarıları ({len(uyarilar)})"):
@@ -251,7 +322,20 @@ def bulgular_sekmesi(kayit: dict, kitap_adi: str) -> None:
         st.info("Bu süzgeçle bulgu yok. Süzgeçleri gevşetin.")
         return
 
+    yz = _yz_hazir() and kitap_adi in panel.hazir_kayitlar(CIKTI)
     gosterilen = [{k: v for k, v in s.items() if k != "Kitap"} for s in satirlar]
+    if yz:
+        uygun = [i for i, b in enumerate(suzulen) if _yz_inceleme_mi(b)]
+        bekleyen = [i for i in uygun if _yz_kelime_gorusu(kitap_adi, suzulen[i], True) is None]
+        if bekleyen and st.button(f"🤖 Yapay zekâ görüşlerini getir ({len(bekleyen)} inceleme katmanı bulgusu)", key="yz_toplu"):
+            cubuk = st.progress(0.0, text="Yapay zekâ görüşleri alınıyor…")
+            for n, i in enumerate(bekleyen, 1):
+                _yz_kelime_gorusu(kitap_adi, suzulen[i])
+                cubuk.progress(n / len(bekleyen), text=f"Yapay zekâ görüşleri alınıyor… {n}/{len(bekleyen)}")
+            cubuk.empty()
+        for i, s in enumerate(gosterilen):
+            g = _yz_kelime_gorusu(kitap_adi, suzulen[i], True) if i in set(uygun) else None
+            s["Yapay zekâ görüşü"] = llm.gorus_metni(g)
     secim = st.dataframe(gosterilen, on_select="rerun", selection_mode="single-row", hide_index=True,
                          width="stretch", height=320, key="bulgu_tablosu",
                          column_config={"Güven": st.column_config.NumberColumn(format="%.2f"),
@@ -263,6 +347,9 @@ def bulgular_sekmesi(kayit: dict, kitap_adi: str) -> None:
         st.info("Ayrıntıyı görmek için tablodan bir satır seçin: sayfa görüntüsünde bulgu kırmızı kutuyla işaretlenir.")
         return
     bulgu_detayi(kayit, suzulen[satir[0]], f"tablo_{satir[0]}_{kitap_adi}")
+    if yz and _yz_inceleme_mi(suzulen[satir[0]]):
+        with st.spinner("Yapay zekâ görüşü alınıyor…"):
+            _yz_gorus_kutusu(_yz_kelime_gorusu(kitap_adi, suzulen[satir[0]]))
 
 
 def one_cikanlar_sekmesi() -> None:
@@ -402,6 +489,7 @@ def meydan_okuma_sekmesi() -> None:
     b2.button("🎲 Rastgele hata yerleştir", key="md_hata_yerlestir", on_click=_md_hata_yerlestir, args=(kitap,),
               width="stretch", help="Paragrafın özgün metnine değerlendirme setindeki yerleştiricilerle 3-5 hata koyar ve denetler.")
 
+    _md_yz_bolumu()
     denetim = st.session_state.get("md_sonuc")
     if denetim is None:
         return
@@ -430,8 +518,53 @@ def meydan_okuma_sekmesi() -> None:
         st.success("Bu metinde yazım, tutarlılık ya da okunabilirlik bulgusu yok.")
     _md_kartlar(denetim.kartlar, "")
     if denetim.belirsizler:  # bulgu sayılmaz; varsayılan olarak kapalı
-        with st.expander(f"Belirsiz adaylar ({len(denetim.belirsizler)}) – ileride yapay zekâ ile değerlendirilecek"):
+        with st.expander(f"Belirsiz adaylar ({len(denetim.belirsizler)}) – isteğe bağlı yapay zekâ ile değerlendirilebilir"):
             _md_kartlar(denetim.belirsizler, "belirsiz-")
+
+
+def _md_yz_bolumu() -> None:
+    """«Yapay zekâya sor»: kural tabanlı sistemin kaçırabileceği kelime hatalarını (ör. saplanmıştır → saptanmıştır) sorar."""
+    yz = _yz_hazir()
+    sor = st.button("🤖 Yapay zekâya sor", key="md_yz_sor", disabled=not yz,
+                    help="Kural tabanlı denetimin kaçırabileceği hataları yerel yapay zekâya sorar (birkaç saniye sürer). "
+                         + ("" if yz else "Kenar çubuğundan «Yapay zekâ desteği»ni açın."))
+    metin = st.session_state.get("md_metin", "")
+    if sor and yz:
+        with st.spinner("Yapay zekâ metni okuyor…"):
+            hatalar, sure = llm.sure_olc(llm.hata_ara, metin, _yz_onbellegi())
+        st.session_state["md_yz"] = {"metin": metin, "hatalar": hatalar, "sure": sure}
+    sonuc = st.session_state.get("md_yz")
+    if not sonuc or not yz:
+        return
+    if sonuc["metin"] != metin:
+        st.caption("Metin değişti; güncel görüş için yeniden «Yapay zekâya sor»a basın.")
+        return
+    if sonuc["hatalar"] is None:
+        st.caption("🤖 Yapay zekâ görüş veremedi (yanıt alınamadı ya da biçimi bozuktu).")
+    elif not sonuc["hatalar"]:
+        st.info(f"**🤖 Yapay zekâ görüşü:** hata bulunamadı ({sonuc['sure']:.1f} sn). Bu bir model tahminidir; yanılabilir.")
+    else:
+        satirlar = "\n".join(f"- «{h['kelime']}» → «{h['dogrusu']}»" + (f" ({h['neden']})" if h["neden"] else "") for h in sonuc["hatalar"])
+        st.warning(f"**🤖 Yapay zekâ görüşü** ({sonuc['sure']:.1f} sn): kural tabanlı sistemin görmediği olası hatalar:\n\n{satirlar}\n\n"
+                   "Bu bir model tahminidir; yanılabilir.")
+
+
+def _yz_celiski_dugmesi(anahtar: str, bilgi: str) -> None:
+    """Belirsiz tutarlılık adayı için «Yapay zekâ ile değerlendir» düğmesi ve görüşü."""
+    yz = _yz_hazir()
+    sakla = st.session_state.setdefault("yz_celiski", {})
+    if st.button("🤖 Yapay zekâ ile değerlendir", key=f"yzc_{anahtar}", disabled=not yz,
+                 help=None if yz else "Kenar çubuğundan «Yapay zekâ desteği»ni açın."):
+        with st.spinner("Yapay zekâ değerlendiriyor…"):
+            sakla[anahtar] = llm.celiski_gorusu(bilgi, _yz_onbellegi())
+        sakla[anahtar] = sakla[anahtar] or {"celiski": None}
+    g = sakla.get(anahtar)
+    if g and yz:
+        if g["celiski"] is None:
+            st.caption("🤖 Yapay zekâ görüş veremedi (yanıt alınamadı ya da biçimi bozuktu).")
+        else:
+            ad = {"evet": "çelişki olabilir", "hayir": "çelişki değil", "belirsiz": "karar verilemedi"}[g["celiski"]]
+            st.info(f"**🤖 Yapay zekâ görüşü:** {ad}" + (f" — {g['aciklama']}" if g.get("aciklama") else "") + "\n\nModel tahminidir; bulgu sayılmaz.")
 
 
 def _md_kartlar(kartlar: list, onek: str) -> None:
@@ -448,6 +581,9 @@ def _md_kartlar(kartlar: list, onek: str) -> None:
             orta.write(kart.aciklama)
             if kart.oneri:
                 orta.success(kart.oneri)
+            if onek:  # belirsiz tutarlılık adayı: yapay zekâ ile değerlendirilebilir
+                with orta:
+                    _yz_celiski_dugmesi(f"md_{sira}", f"İfade: {kart.sorunlu}\n{kart.ek}\n{kart.aciklama}")
 
 
 def _md_skor_tablosu(hata) -> None:
@@ -883,6 +1019,7 @@ def rapor_dugmesi(kayit: dict, kitap_adi: str) -> None:
 
 def main() -> None:
     kayit, kitap_adi = kitabi_sec()
+    yz_destegi()
     st.markdown(gorunum.ust_bant(kitap_adi if kayit else None, kayit.get("sinif") if kayit else None,
                                  len(panel.hazir_kayitlar(CIKTI))), unsafe_allow_html=True)
     sekme_genel, sekme_ozet, sekme_bulgu, sekme_one, sekme_meydan, sekme_dogrulama = st.tabs(

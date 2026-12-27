@@ -124,13 +124,28 @@ Her bulguda şunlar yazar:
 
 Rapor; kapak, özet, her kriter için bulgular (sayfadan kırpılmış, kırmızı kutulu görüntülerle), yöntem ve sınırlamalar bölümlerinden oluşur. Rapora panelin varsayılan süzgecindeki bulgular girer; her kriterden en çok 50 bulgu gösterilir.
 
+### 🤖 Yapay zekâ desteği (isteğe bağlı)
+Kenar çubuğundaki **«Yapay zekâ desteği»** anahtarı varsayılan olarak **kapalıdır**. Açıldığında panel, bilgisayarınızda çalışan [Ollama](https://ollama.com) üzerindeki yerel bir modele (`qwen2.5:7b`) soru sorar. İnternet gerekmez, veri bilgisayardan çıkmaz.
+
+**Kurulum (bir kez):** Ollama'yı kurun, sonra `ollama pull qwen2.5:7b` komutuyla modeli indirin (≈ 4,7 GB; 8 GB ekran kartında rahat çalışır). Ollama kurulu değilse ya da kapalıysa panel hata vermez; kenar çubuğunda «Yapay zekâ desteği kullanılamıyor» yazar ve sistem yapay zekâ olmadan normal çalışır.
+
+**Ne yapar?**
+- **Bulgular sekmesi:** «İnceleme gerekiyor» katmanındaki (düzeltme önerisi olmayan «bilinmeyen kelime») bulgular için **«Yapay zekâ görüşü»** gösterir: terim mi, özel ad mı, yabancı kelime mi, eski yazım mı, yoksa yazım hatası mı (hata ise doğrusu). **«Yapay zekâ görüşlerini getir»** düğmesi tabloda hepsini doldurur (kelime başına ≈ 3 sn); bulgu seçilince görüş de görünür.
+- **Canlı Meydan Okuma:** **«🤖 Yapay zekâya sor»** düğmesi, yazdığınız metinde kural tabanlı denetimin kaçırdığı kelime hatalarını sorar (≈ 3-15 sn).
+- **Belirsiz tutarlılık adayları** (Özet sekmesi ve Meydan Okuma): **«Yapay zekâ ile değerlendir»** düğmesi iki cümlenin çelişip çelişmediğine görüş verir.
+
+**Neye dikkat edin:**
+- Yapay zekâ görüşü **model tahminidir, yanılabilir**; ayrıca **hiçbir bulguyu silmez, gizlemez ve bulgu sayılarını, doğruluk ve test seti oranlarını değiştirmez**. Ana kitap analizi yapay zekâsızdır.
+- Sonuçlar belirlenimcidir (sıcaklık 0, sabit tohum) ve `cikti\llm_onbellek.json` dosyasına kaydedilir; aynı soru ikinci kez sorulmaz.
+- Başarım sınırlıdır: yapay zekâ gerçek hataları yakalamakta da, terimleri elemekte de kusursuz değildir (ölçüm: `rapor/llm_olcum/sonuc.md`). Özellikle **geçerli kelimeye dönüşen hataların yalnızca küçük bir kısmını** bulur.
+
 ---
 
 ## 6. Sistemin sınırları
 
 Sistemi doğru yorumlamak için şunları bilin:
 
-- **Geçerli kelimeye dönüşen hatalar bulunamaz.** "kutularının" yerine "kutlarının" yazılması gibi hata, çıkan kelime Türkçede geçerli olduğu için yakalanmaz. Sistem anlama değil, sözlük ve kurallara dayanır.
+- **Geçerli kelimeye dönüşen hatalar bulunamaz** (isteğe bağlı yapay zekâ desteği bunların yalnızca küçük bir kısmını yakalar). "kutularının" yerine "kutlarının" yazılması gibi hata, çıkan kelime Türkçede geçerli olduğu için yakalanmaz. Sistem anlama değil, sözlük ve kurallara dayanır.
 - **Taranmış (resim) PDF'ler.** PDF'te metin katmanı yoksa (sayfa fotoğraf gibiyse) sistem metni okuyamaz; o sayfalar için uyarı verir ve denetleyemez. Kapak ve iç kapak gibi görsel sayfalarda bu normaldir.
 - **Bozuk metin katmanı.** Bazı sayfalarda (harita, süslü yazı tipi, eski yazı tipli İstiklal Marşı) harfler yanlış kodlanmıştır. Bu çoğu zaman kitabın hatası değil, PDF'ten metin çıkarma sorunudur; böyle bulgular "olası metin çıkarma sorunu" olarak ayrılır ve gizlenir. Şüphede basılı sayfaya bakın.
 - **Belirsiz adaylar.** Tutarlılık denetimi iki yerdeki sayının gerçekten aynı şeyi anlatıp anlatmadığından emin olamazsa ("Ay 27 gün" ile "Ay 30 gün gözlem") bunu bulgu saymaz, "belirsiz" olarak ayırır. Yani bazı gerçek çelişkiler kaçabilir; sistem yanlış alarm üretmemeyi tercih eder.
